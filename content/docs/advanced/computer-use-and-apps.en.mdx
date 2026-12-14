@@ -1,0 +1,86 @@
+---
+title: Computer Use, Space Apps & Public Publishing
+description: Choose among Mira Computer Use's three browser modes (embedded, cloned-session standalone, and Chrome Extension Mira tab-group isolation with allow/block lists), verify macOS app permissions, build Space Apps in plain language, and publish to mira.pro/explore with 0% commission.
+icon: Globe
+miraVersion: "0.0.893"
+updatedAt: "2026-12-14"
+readingTime: 7 min
+level: advanced
+---
+
+<Callout type="info" title="Safety First: Tab-Group Isolation & Allow/Block Lists">
+When automating authenticated web dashboards, prefer the **Chrome Extension (Mira tab-group isolation)** paired with explicit **site allow/block lists** so agents never wander into banking or personal tabs.
+</Callout>
+
+## 🎯 Objectives
+
+- Choose the right **Computer Use browser mode** for local testing vs authenticated workflows.
+- Inspect **macOS TCC permissions** and annotate live web/HTML previews (`v0.0.854` / `v0.0.880`).
+- Build internal **Space Apps** from prompts and ship public tools with `mirasim publish` (`0%` platform fee).
+
+## 📋 Prerequisites
+
+- Mira Computer Use enabled (`ui-cli computer-use`).
+- A Spaces Plus plan or publishing eligibility when submitting public `mira.pro/@<space>/<item>` releases.
+
+## 🛠️ Step-by-Step
+
+<Steps>
+  <Step>
+    ### Comparing the 3 Computer Use Browser Modes
+
+    | Mode | Session & Isolation | Best For | Safety Practice |
+    | --- | --- | --- | --- |
+    | **1. Embedded Browser** | Bound to Workbench, isolated from daily Chrome profile | `localhost` QA & HTML element annotations | Zero exposure to personal cookies |
+    | **2. Standalone Browser** | Dedicated browser that can copy Chrome login state | Authenticated SaaS automation & scraping | Scope to dedicated test profiles |
+    | **3. Chrome Extension** | Operates inside an isolated **Mira tab group** in your Chrome | Leveraging existing extensions & active logins | Enforce strict **domain allow/block lists** |
+
+    ```bash
+    "$HOME/.mirasim/bin/mirasim" ui-cli computer-use
+    "$HOME/.mirasim/bin/mirasim" ui-cli permissions
+    ```
+  </Step>
+
+  <Step>
+    ### Web Annotations & Natural-Language Space Apps
+
+    Describe an internal workflow tool in plain language and Mira builds a working **Space App** mounted directly in your sidebar—replacing scattered SaaS seat licenses. Manage them cleanly with `ui-cli publish app`:
+
+    ```bash
+    "$HOME/.mirasim/bin/mirasim" ui-cli publish app list
+    "$HOME/.mirasim/bin/mirasim" ui-cli publish app check my-app
+    ```
+  </Step>
+
+  <Step>
+    ### Publishing Public Spaces (`0%` Commission)
+
+    Publish static sites, HTML5 games, docs, loopback services, or agents to `https://mira.pro/@<space>/<item>` with open access, allowlists, one-time purchase, or per-page credit billing (`0%` Mira take rate):
+
+    ```bash
+    "$HOME/.mirasim/bin/mirasim" publish init --kind static --id my-tool --title "My Dev Tool" --workspace ~/code/my-tool
+    "$HOME/.mirasim/bin/mirasim" publish check my-tool
+    "$HOME/.mirasim/bin/mirasim" publish preview my-tool --share
+    "$HOME/.mirasim/bin/mirasim" publish submit my-tool --wait
+    "$HOME/.mirasim/bin/mirasim" publish stats my-tool --since 7d
+    ```
+  </Step>
+</Steps>
+
+## ⚠️ Common Pitfalls
+
+- **macOS native app control fails silently**: Run `ui-cli permissions` to verify Accessibility and Screen Recording grants under macOS Privacy & Security.
+- **`mirasim publish` needs a running host**: Keep the Mira desktop app or server active when running `check`, `preview`, or `submit`.
+
+## ✅ Mastery Checklist
+
+<InteractiveChecklist
+  docId="computer-use-and-apps"
+  lang="en"
+  items={[
+    "Selected the appropriate Computer Use mode (embedded vs standalone vs Chrome Extension tab group)",
+    "Verified TCC readiness with ui-cli computer-use and ui-cli permissions",
+    "Used web or HTML preview annotations to feed exact DOM context to an agent",
+    "Walked through mirasim publish init, check, preview, and submit",
+  ]}
+/>

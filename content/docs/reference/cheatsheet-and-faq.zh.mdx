@@ -1,0 +1,74 @@
+---
+title: 全量 CLI / 快捷键速查与避坑 FAQ
+description: 一站式检索 mirasim 与 ui-cli 全量高频命令、快捷键、隐私遥测彻底关闭三件套，以及三源不回落、Mira Bot 引擎限制、脏 Worktree、Windows Goal/沙盒、Linux bubblewrap 与网络连通排查 FAQ。
+icon: Terminal
+miraVersion: "0.0.893"
+updatedAt: "2026-12-14"
+readingTime: 8 分钟
+level: reference
+---
+
+<Callout type="info" title="按关键词秒级定位命令">
+下方交互式速查器收录了 `mirasim 0.0.893` 与 `ui-cli` 实测可用子命令、macOS / Win-Linux 快捷键与隐私诊断指令，支持点击一键复制。
+</Callout>
+
+## 🎯 本节目标
+
+- 通过关键词检索直达任意 `mirasim` / `ui-cli` 实战命令与快捷键。
+- 一次性排查 7 个最高频卡点（路由不回落、Bot 不应答、脏树删不掉、沙盒缺包、网络探测与彻底关遥测）。
+
+## 🔍 交互式命令与快捷键速查器
+
+<MiraCheatSheetExplorer lang="zh" />
+
+## 🩺 高频避坑 FAQ（开发者实测汇总）
+
+### 1. 为什么自有 Claude 账号限流后，Mira 不自动切去花我充的 Mira Credits？
+三大计费路线（自有订阅 / BYO Key / Mira Credits）**严格隔离、互不自动回落**。触限时同路线内部可轮换备用号或重置自动续跑；需要用平台额度请显式切路由：
+
+```bash
+"$HOME/.mirasim/bin/mirasim" ui-cli --port 4970 session route --session sess_xxx --to platform
+```
+
+### 2. 为什么在频道 `@Mira Bot` 没法跑 Kimi Code 或 Pi？
+**Mira Bot 协调器底座仅限 Claude Code 或 Codex**。建议将主协调保持为 Claude Code / Codex，在 `成员 › 助手` 把具体专长助手指派给其它模型或由其接管单会话。
+
+### 3. 删了会话为什么磁盘上还留着 Worktree 目录？
+如果该 Worktree 下仍有未提交或未追踪的文件，Mira 默认保护数据**不连带删树**。先核查 `ui-cli session delete-info --session <key>`，整理完后跑 `ui-cli workspace upkeep --path <repo> --apply`。
+
+### 4. Windows 用户找不到 `/goal` 任务图看板和工作区沙盒怎么办？
+这是当前平台边界：**Windows 客户端暂不支持 `/goal` 看板与工作区沙盒**。建议用 `ui-cli schedule` 定时自动化跑本地检查，或将需要 `/goal` / 强隔离的任务通过 **Space Network** 转发到远端 Linux 或托管云空间节点。
+
+### 5. Linux 开启工作区沙盒报缺少依赖怎么修？
+需要 `root` 权限一次装齐三个底层二进制：`bubblewrap`、`socat` 与 `util-linux`（含 `setpriv`）：
+
+```bash
+sudo apt-get update && sudo apt-get install -y bubblewrap socat util-linux
+```
+
+### 6. 如何验证网络是否通畅，以及生成给官方排错的支持包？
+不要盲目改系统代理——先用内置探测命令测到中继边缘节点的真实延迟与备用路径，再一键生成脱敏诊断包（**不包含密钥**）：
+
+```bash
+"$HOME/.mirasim/bin/mirasim" ui-cli egress
+"$HOME/.mirasim/bin/mirasim" doctor --bundle
+```
+
+### 7. 如何彻底关闭本地元数据记录与遥测？
+记住关闭三件套（仅本地元数据记录也会完全停写）：
+1. 环境变量设置 `export MIRASIM_RECORD=0`；
+2. 创建空标记文件 `touch "$HOME/.mirasim/capture.off"`；
+3. 在客户端设置界面关闭 **「帮助改进 Mira（Help improve Mira）」**。
+
+## ✅ 本篇通关清单
+
+<InteractiveChecklist
+  docId="cheatsheet-and-faq"
+  lang="zh"
+  items={[
+    "用速查器检索并复制过一条 mirasim 或 ui-cli 高频命令",
+    "记住三大计费源不回落、Bot 仅限 Claude/Codex 与脏 Worktree 护栏规则",
+    "掌握 Linux 沙盒依赖与 ui-cli egress / mirasim doctor --bundle 诊断命令",
+    "知道隐私关闭三件套（MIRASIM_RECORD=0 / capture.off / 设置开关）",
+  ]}
+/>

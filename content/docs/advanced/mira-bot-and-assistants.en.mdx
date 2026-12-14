@@ -1,0 +1,86 @@
+---
+title: Mira Bot Triage, Assistants & Session Handoff
+description: Understand Mira Bot's channel orchestration (Claude Code or Codex engine only), named assistants and Assistant Market packs, T-1… issue drill-down into real underlying sessions, and local assistant group chats (v0.0.859).
+icon: Bot
+miraVersion: "0.0.893"
+updatedAt: "2026-12-14"
+readingTime: 7 min
+level: advanced
+---
+
+<Callout type="warn" title="Critical Constraint: Mira Bot Runs Only on Claude Code or Codex">
+While Mira Workbench supports 11 native coding CLIs for direct sessions, the **Mira Bot** coordinator that triages channel requests and splits work **runs exclusively on Claude Code or Codex**. Other agents (Pi, Kimi Code, DSH, Qwen Code) can execute delegated subtasks as named assistants.
+</Callout>
+
+## 🎯 Objectives
+
+- Understand how **Mira Bot** splits channel requests into parallel threads and `T-1…` issues.
+- Create custom assistants with scoped workdirs/skills or install prebuilt teams from the **Assistant Market**.
+- Drill down into underlying live sessions, run local assistant group chats (`v0.0.859`), and pass session cards across threads.
+
+## 📋 Prerequisites
+
+- At least one active **Claude Code** or **Codex** subscription/key (or Mira Credits route).
+- A local workspace ready for `Messages` channel or DM delegation.
+
+## 🛠️ Step-by-Step
+
+<Steps>
+  <Step>
+    ### How `@Mira Bot` Splits Work Into Real Sessions
+
+    When you DM Mira Bot or `@Mira Bot` in a channel:
+    1. **Task decomposition**: It inspects your space's assistant roster and splits the request into parallel work items (`T-1`, `T-2`…).
+    2. **Thread = real underlying session**: Replying in a subtask thread routes directly to that subtask's live agent session; you can drill into the full session pane anytime.
+    3. **Hand-off visibility (`v0.0.867+`)**: Handed-off turns clearly display the target assistant and destination thread.
+  </Step>
+
+  <Step>
+    ### Named Assistants & Assistant Market Packs
+
+    Configure specialized assistants via **Members > Assistants** (`v0.0.873` multi-column settings) or script them with `ui-cli chat assistants`:
+
+    ```bash
+    "$HOME/.mirasim/bin/mirasim" ui-cli chat assistants options --agent claude
+    "$HOME/.mirasim/bin/mirasim" ui-cli chat assistants list
+
+    "$HOME/.mirasim/bin/mirasim" ui-cli chat assistants save pr-reviewer \
+      --name "PR Reviewer" \
+      --agent claude \
+      --effort high \
+      --workdir ~/code/my-app \
+      --skills pr-precheck \
+      --credit auto
+    ```
+  </Step>
+
+  <Step>
+    ### Local Assistant Group Chats (`v0.0.859`) & Cross-Session Linking
+
+    - **Local group chats**: Spin up multi-assistant group chats directly on your laptop (`v0.0.859`) so frontend, backend, and QA assistants review a change together without needing a team cloud space.
+    - **Anchored comments & hand-offs**:
+
+    ```bash
+    "$HOME/.mirasim/bin/mirasim" ui-cli chat share engineering --session sess_xxx "Hand off auth edge review to @PR Reviewer"
+    "$HOME/.mirasim/bin/mirasim" ui-cli chat assist-retry engineering#42 --assistant ai-pr-reviewer
+    ```
+  </Step>
+</Steps>
+
+## ⚠️ Common Pitfalls
+
+- **`@Mira Bot` stalls when only Pi/Kimi are authenticated**: Keep Claude Code or Codex authenticated as the coordinator engine.
+- **Debugging long tracebacks inside chat summaries**: Drill straight into the underlying session view (or inspect via `ui-cli history`) for full tool output and Git diffs.
+
+## ✅ Mastery Checklist
+
+<InteractiveChecklist
+  docId="mira-bot-and-assistants"
+  lang="en"
+  items={[
+    "Verified that Mira Bot's coordinator engine requires Claude Code or Codex",
+    "Created or inspected a scoped assistant with ui-cli chat assistants save",
+    "Drilled down from a Mira Bot subtask thread into its underlying live session",
+    "Tested local assistant group chat or cross-session sharing via chat share",
+  ]}
+/>

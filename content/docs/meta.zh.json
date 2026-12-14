@@ -5,6 +5,12 @@
     "---导览与起手---",
     "getting-started",
     "---核心并行工程---",
-    "core"
+    "core",
+    "---协作、扩展与 CLI---",
+    "advanced",
+    "---实战剧本---",
+    "recipes",
+    "---雷达与速查---",
+    "reference"
   ]
 }

@@ -1,0 +1,103 @@
+---
+title: Skills、自定义 MCP 与 35 平台 Live Data
+description: 掌握全局与工作区 .mirasim/skills 编写与 / 触发、ui-cli skill sync 同步各 Agent 技能、自定义 MCP 添加与 mcp health 实时探活、60+ 连接器直搜官方 MCP Registry 及内置 35 平台全网数据 Live Data 模板。
+icon: Plug
+miraVersion: "0.0.893"
+updatedAt: "2026-12-14"
+readingTime: 8 分钟
+level: advanced
+---
+
+<Callout type="info" title="Plugins 统一入口（v0.0.886 – v0.0.889）">
+从 `v0.0.886` 起，`设置 › 插件` 重构为双 Tab 与品牌卡片并带分步配置引导（装完即开设置向导）；`v0.0.889` 支持 **通过链接一键导入带 Skills 的连接器**，直接在卡片上独立启停已就绪的连接器。
+</Callout>
+
+## 🎯 本节目标
+
+- 区分全局 `~/.mirasim/skills` 与项目级 `.mirasim/skills`，用 `/` 快捷触发工作流。
+- 用 `ui-cli mcp add` 接入自定义 stdio/HTTP MCP 并执行 `mcp health` 实时握手探活。
+- 利用 **60+ 精选连接器**（直搜官方 MCP Registry）与 **35 平台免 API Key Live Data** 提升调研/增长/工程效率。
+
+## 📋 前置条件
+
+- 已安装 Mira 客户端并确认目标工作区路径。
+- 若使用 Live Data（35 平台全网数据），需开启个人 Plus 会员或按 Mira Credits 计费路由。
+
+## 🛠️ 交互式模板生成器
+
+<SkillMcpGenerator lang="zh" />
+
+## 🛠️ 分步实操
+
+<Steps>
+  <Step>
+    ### Skills：全局 vs 项目 `.mirasim/skills` 与跨 Agent 同步
+
+    Mira 的 Skills 既支持放在全局 `~/.mirasim/skills/<name>/SKILL.md`，也可以直接随 Git 仓库提交在项目目录 `.mirasim/skills/<name>/SKILL.md` 下，在会话输入框输入 `/` 即可像斜杠命令一样唤醒。
+
+    如果你以前已经在 Claude Code（`~/.claude/skills`）或 Codex 写过不少 Skill，可以直接一键同步过来，也可一键打包导出备份：
+
+    ```bash
+    # 查看当前工作区可见的全部 Skills（与 / 菜单对齐）
+    "$HOME/.mirasim/bin/mirasim" ui-cli skill list --cwd ~/code/my-app
+
+    # 从某个仓库链接一键安装 Skill，或从 Claude 仓库把现成 Skill 同步进 Mira
+    "$HOME/.mirasim/bin/mirasim" ui-cli skill install --source https://github.com/org/skills --skill pr-check --scope workspace
+    "$HOME/.mirasim/bin/mirasim" ui-cli skill sync --agent claude --names pr-check,release-notes
+
+    # 打包全部 Skills 为压缩包
+    "$HOME/.mirasim/bin/mirasim" ui-cli skill export
+    ```
+  </Step>
+
+  <Step>
+    ### 自定义 MCP、60+ 连接器与 `mcp health` 探活
+
+    `ui-cli` 把自定义 MCP（`mcp`）与 60+ 精选连接器/官方 MCP Registry（`connectors`）做成了可直接验证的工具集：
+
+    ```bash
+    # 1. 扫描导入 Claude Code / Codex / Antigravity 里现成的 MCP 配置（先 --scan 预览）
+    "$HOME/.mirasim/bin/mirasim" ui-cli connectors import --scan
+
+    # 2. 添加项目级自定义 MCP 并立刻做实时握手探活
+    "$HOME/.mirasim/bin/mirasim" ui-cli mcp add \
+      --name sentry-mcp \
+      --url "https://mcp.sentry.dev/mcp" \
+      --scope workspace \
+      --cwd ~/code/my-app
+
+    "$HOME/.mirasim/bin/mirasim" ui-cli mcp health --name sentry-mcp --scope workspace --cwd ~/code/my-app
+
+    # 3. 从官方 MCP Registry 长尾库直搜并安装连接器，然后按需启停单 Agent 注入
+    "$HOME/.mirasim/bin/mirasim" ui-cli connectors search "postgres"
+    "$HOME/.mirasim/bin/mirasim" ui-cli connectors validate my-connector
+    "$HOME/.mirasim/bin/mirasim" ui-cli connectors enable my-connector --agent claude
+    ```
+  </Step>
+
+  <Step>
+    ### 内置 35 平台 Live Data（免申请 Key、单账单）
+
+    不需要单独去申请 Semrush、Ahrefs、YouTube、Reddit、X、App Store 等 API Key：个人 Plus 或 Mira Credits 下，用自然语言即可让 Agent 调用内置 **35 平台全网数据（Live Data）** 与 **60+ 工具** 抓取真实流量、竞品趋势、社媒舆情与社区热议，全部合并在同一份账单里结算。
+
+    此外，当需要接入独立内部 API 时，配合 **Space Vault（`connectors vault <id>`）** 可把连接器密钥加密托管进空间保险库，避免把明文 Token 留在个人配置文件。
+  </Step>
+</Steps>
+
+## ⚠️ 常见错误与避坑
+
+- **MCP 配好了但对话里 Agent 调不到工具**：务必跑一次 `ui-cli mcp health` 或 `connectors validate`，很多时候是 OAuth 授权链接未点开（用 `mcp oauth` / `connectors auth` 拿授权 URL）或未在指定 Agent 上开启注入（`connectors enable --agent ...`）。
+- **把私密环境配置写进项目 `.mirasim/skills` 并误提交到公开仓**：`.mirasim/skills` 适合存放团队共享的工作流指令，API Key / Token 一律走环境变量或 `connectors vault`。
+
+## ✅ 本篇通关清单
+
+<InteractiveChecklist
+  docId="skills-mcp-and-live-data"
+  lang="zh"
+  items={[
+    "区分工作区级 .mirasim/skills 与全局 ~/.mirasim/skills，并用 / 触发过一次 Skill",
+    "用 ui-cli skill sync 或 connectors import --scan 复用原有 Agent 资产",
+    "添加一条自定义 MCP 并执行 ui-cli mcp health 验证工具握手正常",
+    "了解 35 平台免 Key Live Data 适用场景与 connectors vault 密钥托管命令",
+  ]}
+/>

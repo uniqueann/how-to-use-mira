@@ -1,0 +1,85 @@
+---
+title: Skills, Custom MCP & 35-Platform Live Data
+description: Author workspace and global .mirasim/skills invoked via /, sync existing agent skills, probe custom MCP servers with mcp health, search the official MCP Registry across 60+ connectors, and query 35-platform Live Data without external API keys.
+icon: Plug
+miraVersion: "0.0.893"
+updatedAt: "2026-12-14"
+readingTime: 8 min
+level: advanced
+---
+
+<Callout type="info" title="Unified Plugins Hub (v0.0.886 – v0.0.889)">
+`Settings > Plugins` now splits cleanly into two tabs with guided brand cards (`v0.0.886`), supports **importing connectors with their bundled skills straight from a link**, and toggles ready connectors right from their cards (`v0.0.889`).
+</Callout>
+
+## 🎯 Objectives
+
+- Organize workspace `.mirasim/skills` vs global `~/.mirasim/skills` triggered via `/` commands.
+- Add custom stdio/HTTP MCP servers and verify live handshakes using `ui-cli mcp health`.
+- Leverage **60+ curated connectors** (plus official MCP Registry search) and **35-platform Live Data**.
+
+## 📋 Prerequisites
+
+- Installed Mira app and an active workspace.
+- Personal Plus or Mira Credits enabled if calling hosted 35-platform Live Data tools.
+
+## 🛠️ Interactive Template Generator
+
+<SkillMcpGenerator lang="en" />
+
+## 🛠️ Step-by-Step
+
+<Steps>
+  <Step>
+    ### Workspace vs Global `.mirasim/skills` & Syncing
+
+    ```bash
+    "$HOME/.mirasim/bin/mirasim" ui-cli skill list --cwd ~/code/my-app
+    "$HOME/.mirasim/bin/mirasim" ui-cli skill install --source https://github.com/org/skills --skill pr-check --scope workspace
+    "$HOME/.mirasim/bin/mirasim" ui-cli skill sync --agent claude --names pr-check,release-notes
+    "$HOME/.mirasim/bin/mirasim" ui-cli skill export
+    ```
+  </Step>
+
+  <Step>
+    ### Custom MCP, Registry Search & `mcp health`
+
+    ```bash
+    "$HOME/.mirasim/bin/mirasim" ui-cli connectors import --scan
+
+    "$HOME/.mirasim/bin/mirasim" ui-cli mcp add \
+      --name sentry-mcp \
+      --url "https://mcp.sentry.dev/mcp" \
+      --scope workspace \
+      --cwd ~/code/my-app
+
+    "$HOME/.mirasim/bin/mirasim" ui-cli mcp health --name sentry-mcp --scope workspace --cwd ~/code/my-app
+    "$HOME/.mirasim/bin/mirasim" ui-cli connectors search "postgres"
+    "$HOME/.mirasim/bin/mirasim" ui-cli connectors validate my-connector
+    ```
+  </Step>
+
+  <Step>
+    ### 35-Platform Live Data & Space Vault Secrets
+
+    Skip managing dozens of external analytics, SEO, and social API keys: agents query **35 platforms across 60+ live tools** on one unified credit bill. Move sensitive connector credentials into your Space Vault with `ui-cli connectors vault <id>`.
+  </Step>
+</Steps>
+
+## ⚠️ Common Pitfalls
+
+- **Configured MCP exposes 0 tools**: Always run `ui-cli mcp health` or `connectors validate`, and check `mcp oauth` / `connectors enable --agent <name>` if OAuth or per-agent binding is pending.
+- **Hardcoding secrets in `.mirasim/skills`**: Keep checked-in `SKILL.md` files secret-free; store tokens in environment variables or Space Vault.
+
+## ✅ Mastery Checklist
+
+<InteractiveChecklist
+  docId="skills-mcp-and-live-data"
+  lang="en"
+  items={[
+    "Created or triggered a workspace .mirasim/skills command via /",
+    "Imported existing skills or MCP configs using skill sync / connectors import --scan",
+    "Validated a custom MCP endpoint with ui-cli mcp health",
+    "Reviewed 35-platform Live Data templates and connectors vault storage",
+  ]}
+/>

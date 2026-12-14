@@ -1,0 +1,96 @@
+---
+title: Computer Use 浏览器隔离、空间应用与公开变现
+description: 深度对比 Mira Computer Use 三种浏览器模式（内嵌 / 独立复态 / Chrome 扩展 Mira 标签组隔离与站点黑白名单）、macOS 原生应用控制、自然语言生成空间应用（Space Apps）与公开空间 0 抽成发布流程。
+icon: Globe
+miraVersion: "0.0.893"
+updatedAt: "2026-12-14"
+readingTime: 7 分钟
+level: advanced
+---
+
+<Callout type="info" title="安全先行：用标签组与黑白名单管住浏览器自动操作">
+在让 Agent 帮你跑 E2E 回归、抓竞品网页或做表单提交时，优先采用 **Chrome 扩展（Mira 标签组隔离）+ 站点黑白名单**，避免让模型误碰你的网银、个人邮箱或生产后台标签页。
+</Callout>
+
+## 🎯 本节目标
+
+- 根据任务是否需要登录态与人工接管，选对 **Computer Use 三种浏览器模式**。
+- 核查 **macOS TCC 系统权限**，驱动本地桌面应用与网页标注（`v0.0.854` / `v0.0.880`）。
+- 用自然语言生成 **空间应用（Space Apps）** 并用 `mirasim publish` 上架公开空间（**0 抽成**）。
+
+## 📋 前置条件
+
+- 已启用 Mira Computer Use 功能（可用 `ui-cli computer-use` 查状态）。
+- 如需发布公开空间作品，需具备空间 Plus 或对应发布权限，并准备静态目录、本地服务或智能体包。
+
+## 🛠️ 分步实操
+
+<Steps>
+  <Step>
+    ### Computer Use 三种浏览器模式对比选型
+
+    | 浏览器模式 | 登录态与隔离机制 | 最佳适用场景 | 安全注意点 |
+    | --- | --- | --- | --- |
+    | **1. 内嵌浏览器（Embedded）** | 与工作台绑定，无你个人日常 Chrome 隐私数据 | `localhost` 联调、文档/HTML 预览框选批注 | 无外部敏感 Cookie 暴露风险 |
+    | **2. 独立浏览器（可复制 Chrome 登录态）** | 按需导入并保留常用 Chrome 登录状态 | 需登录 SaaS 后台做自动化、无感拉取报表 | 注意清理临时会话或限定专用账号 Profile |
+    | **3. Chrome 扩展（Mira 标签组隔离）** | 直接在你的 Chrome 内新建专用 **Mira 标签组** 隔离操作范围 | 结合个人日常浏览器插件与现成登录态协同调试 | 务必配置 **站点黑白名单** 限制可访问域名 |
+
+    通过命令一行查看当前 Computer Use 开关与 macOS 辅助功能/录屏权限状态：
+
+    ```bash
+    "$HOME/.mirasim/bin/mirasim" ui-cli computer-use
+    "$HOME/.mirasim/bin/mirasim" ui-cli permissions
+    ```
+  </Step>
+
+  <Step>
+    ### 网页标注与自然语言构建「空间应用（Space Apps）」
+
+    - **网页标注（`v0.0.854` / `v0.0.880`）**：在内置浏览器或 HTML 预览里直接点选页面元素或拖框标注，把精确坐标与节点信息转交 Agent 改前端或修脚本。
+    - **空间应用（Space Apps）**：直接向 Agent 描述你的内部工作流（例如「帮我做一个 PR 延迟看板 + 发布前检查清单小工具」），几分钟内即可生成可直接挂在空间侧栏的小程序，替代按人头收费的外部 SaaS 工具。
+
+    ```bash
+    # 查看 / 校验 / 安装空间内 Space Apps（ui-cli publish app 子命令）
+    "$HOME/.mirasim/bin/mirasim" ui-cli publish app list
+    "$HOME/.mirasim/bin/mirasim" ui-cli publish app check my-app
+    ```
+  </Step>
+
+  <Step>
+    ### 公开空间（`mira.pro/explore`）与 `mirasim publish` 0 抽成发布
+
+    写完的静态站点、HTML5 小游戏、文档、本地回环 Web 服务或智能体，只需通过 `mirasim publish` 审核即可上架 `https://mira.pro/@<space>/<item>` 并进入首页公开空间广场（支持公开访问、名单白名单、**一次买断或页内额度付费**，目前官方 **0 抽成**）：
+
+    ```bash
+    # 1. 初始化静态页 / 服务 / 智能体发布清单
+    "$HOME/.mirasim/bin/mirasim" publish init --kind static --id my-tool --title "My Dev Tool" --workspace ~/code/my-tool
+
+    # 2. 本地静态规范检查与预览链接测试
+    "$HOME/.mirasim/bin/mirasim" publish check my-tool
+    "$HOME/.mirasim/bin/mirasim" publish preview my-tool --share
+
+    # 3. 提交审核并追踪上线状态、日志与访问统计
+    "$HOME/.mirasim/bin/mirasim" publish submit my-tool --wait
+    "$HOME/.mirasim/bin/mirasim" publish status my-tool
+    "$HOME/.mirasim/bin/mirasim" publish stats my-tool --since 7d
+    ```
+  </Step>
+</Steps>
+
+## ⚠️ 常见错误与避坑
+
+- **macOS 原生应用控制没反应**：在系统设置隐私与安全性里若未放行辅助功能（Accessibility）或屏幕录制权限，`ui-cli permissions` 会显示缺失项——先补齐 TCC 授权再跑桌面自动化。
+- **`mirasim publish` 提示找不到应用进程**：发布命令需要与运行中的 Mira 桌面端或本地服务配合工作；确认宿主运行正常且 `publish check` 零错误后再提交。
+
+## ✅ 本篇通关清单
+
+<InteractiveChecklist
+  docId="computer-use-and-apps"
+  lang="zh"
+  items={[
+    "掌握 Computer Use 三种浏览器模式（内嵌 / 独立复态 / Chrome 标签组+黑白名单）的取舍",
+    "运行 ui-cli computer-use 与 ui-cli permissions 确认宿主权限就绪",
+    "了解在内置浏览器/HTML 预览直接框选标注元素并转交 Agent 修复",
+    "跑通 mirasim publish init / check / preview 发布静态页或空间应用流程",
+  ]}
+/>

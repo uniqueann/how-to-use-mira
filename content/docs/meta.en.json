@@ -5,6 +5,12 @@
     "---Getting Started---",
     "getting-started",
     "---Core Engineering---",
-    "core"
+    "core",
+    "---Advanced & Extensibility---",
+    "advanced",
+    "---Playbooks---",
+    "recipes",
+    "---Reference---",
+    "reference"
   ]
 }

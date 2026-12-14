@@ -1,0 +1,108 @@
+---
+title: mirasim CLI、ui-cli 脚本化与手机端闭环
+description: 全面解析桌面端 ~/.mirasim/bin/mirasim 与无头端 ~/.local/bin/mirasim 核心命令、ui-cli 端口接入规则（:4970 / :4939 / :4950）与 JSON 协议原子命令、声明式 config 设置树、以及 Web（mira.pro/spaces）与 iOS/iPad/Android 手机端闭环。
+icon: Terminal
+miraVersion: "0.0.893"
+updatedAt: "2026-12-14"
+readingTime: 8 分钟
+level: advanced
+---
+
+<Callout type="info" title="桌面、无头与编码 Agent 的统一协议孪生体">
+`mirasim ui-cli` 是桌面端与手机端的无头脚本孪生体——它通过与客户端完全相同的 Host 协议发帧（每个命令在 stdout 返回一行 JSON，退出码 0/1），因此它改动的设置、拉起的会话与触发的弹窗会**实时同步显示在打开的 Mira 窗口里**。
+</Callout>
+
+## 🎯 本节目标
+
+- 分清桌面内置 `mirasim` 与无头 `install.sh` 路径及两套核心子命令。
+- 用 `mirasim ui-cli` 在脚本和 CI 中控制会话、队列、Issue/PR、设置树与窗口。
+- 打通 `mira.pro/spaces` 网页端与 iOS / iPad（双侧栏）/ Android 手机端 `mirachannel` 远程审批闭环。
+
+## 📋 前置条件
+
+- 已安装 Mira 桌面端（`~/.mirasim/bin/mirasim`）或无头端（`~/.local/bin/mirasim`）。
+- 如需脚本接入已运行中的客户端，确保桌面版或 `mirasim serve` 正在运行。
+
+## 🛠️ 分步实操
+
+<Steps>
+  <Step>
+    ### `mirasim` 基础 CLI 与端口接入规范
+
+    | 使用环境 | 二进制路径 | `ui-cli` 默认目标端口 |
+    | --- | --- | --- |
+    | **在 Mira 启动的会话内部运行** | `mirasim`（自动注入环境） | 读取 `MIRASIM_HOST_PORT` 直连当前宿主 |
+    | **外部终端连已安装的桌面端** | `~/.mirasim/bin/mirasim` | `--port 4970`（冲突时查 `ls ~/.mirasim/run/`） |
+    | **外部终端连无头 `serve`** | `~/.local/bin/mirasim` | `--port 4939`（`serve` 默认回环端口） |
+    | **不传 `--port` 外部调用** | 上述任一 | 自动启停一个临时私有一次性的本地 server |
+
+    高频基础命令一览（实测 `mirasim 0.0.893`）：
+
+    ```bash
+    mirasim doctor [--bundle]          # 体检 + 本地脱敏诊断压缩包
+    mirasim agents / update [agent]    # 查 11 种 Agent 状态或就地升级
+    mirasim accounts / relay           # 账号池与 local/cloud 中继探活
+    mirasim statusline [--json]        # 注入或读取运行中 TUI 状态行
+    mirasim serve --host 127.0.0.1     # 仅本机回环启动 Web 工作台与 IM 通道（适合 SSH 转发）
+    mirasim ssh <user@host>            # 通过 SSH 隧道连接远程 Linux 服务器
+    mirasim eval / checks [session]    # 回放技能评测录制与确定性检查
+    ```
+  </Step>
+
+  <Step>
+    ### `ui-cli` 声明式设置树、协议原子与 Git / Issue 联动
+
+    不需要背几十个 JSON 文件路径——所有界面开关都映射成了一棵可检视、可 `--dry-run` 预演的**声明式配置树（`config`）**；还可以直接操作仓库 Git、GitHub/GitLab/Gitee/Gitea 议题与 PR：
+
+    ```bash
+    # 1. 列出所有可配置叶子路径，并预演设置修改
+    "$HOME/.mirasim/bin/mirasim" ui-cli --port 4970 config paths
+    "$HOME/.mirasim/bin/mirasim" ui-cli --port 4970 config set relay.mode=local agents.claude.effort=high --dry-run
+
+    # 2. 用语义命令直接控制打开中的桌面或手机窗口（不依赖脆性像素坐标）
+    "$HOME/.mirasim/bin/mirasim" ui-cli --port 4970 ui settings.open --value agents
+    "$HOME/.mirasim/bin/mirasim" ui-cli --port 4970 screenshot --out /tmp/mira-check.png
+
+    # 3. 在脚本里读取/合并 PR（自动复用本地 gh / glab / tea 登录态）
+    "$HOME/.mirasim/bin/mirasim" ui-cli --port 4970 issues connect --provider github
+    "$HOME/.mirasim/bin/mirasim" ui-cli --port 4970 changes
+    ```
+
+    如果需要探查尚未封装成子命令的底层能力，还可以运行 `ui-cli atoms [QUERY]` 搜索全部协议帧并通过 `ui-cli call NAME --args '{...}'` 调用。
+  </Step>
+
+  <Step>
+    ### Web 端 `mira.pro/spaces` 与手机端 `mirachannel` 远程审批闭环
+
+    1. **Web 端（`mira.pro/spaces`）**：出门只带轻量笔记本或借用浏览器时免安装直登，实时接续本机或云端空间会话。
+    2. **手机与平板端**：支持 iOS（App Store / TestFlight）、**iPad 双侧栏视图** 与 Android（Play / APK）；`v0.0.864` 起进一步收紧了顶部安全区与统一输入栏。
+    3. **配对与局域网直连**：用手机扫码配对主机后，外出吃饭或通勤途中即可收到权限审批推送、查看图片/视频预览、用 `ui-cli shell --shell mobile` 观察手机当前视图并批准 PR 合入：
+
+    ```bash
+    # 生成配对二维码并开启局域网直连加速
+    "$HOME/.mirasim/bin/mirasim" ui-cli mirachannel pair
+    "$HOME/.mirasim/bin/mirasim" ui-cli mirachannel lan-direct on
+
+    # 远程通知已配对设备检查更新
+    "$HOME/.mirasim/bin/mirasim" ui-cli host-update --check
+    ```
+  </Step>
+</Steps>
+
+## ⚠️ 常见错误与避坑
+
+- **忘了加 `--port 4970` 导致修改未出现在桌面 App 上**：从系统普通终端调 `ui-cli` 时若不指定 `--port 4970`（或实际 `~/.mirasim/run/` 里的端口），它会自己拉起一个临时独立服务实例，而不是连到你桌面正在看的窗口。
+- **在脚本里直接解构标准输出失败**：`ui-cli` 约定**只向 stdout 输出单行合法 JSON**，所有进度日志或错误提示全走 stderr；用 `jq` 解析时直接接管道即可。
+
+## ✅ 本篇通关清单
+
+<InteractiveChecklist
+  docId="cli-uicli-and-mobile"
+  lang="zh"
+  items={[
+    "分清会话内、桌面端（:4970）与无头 serve（:4939）连接 ui-cli 的端口差异",
+    "用 ui-cli config paths 查看并 --dry-run 修改声明式配置树",
+    "尝试用 ui-cli issues / changes 与 ui settings.open 做自动化联动",
+    "完成 mirachannel pair 配对并通过手机端或 mira.pro/spaces 远程接管一次审批",
+  ]}
+/>

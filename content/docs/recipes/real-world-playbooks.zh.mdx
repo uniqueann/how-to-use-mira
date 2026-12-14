@@ -1,0 +1,137 @@
+---
+title: 五大真实代码仓实战剧本（Playbooks）
+description: 补齐官网缺少的代码级端到端 SOP：三路竞速与分叉试错、/goal 大型架构重构验收、无头服务器+手机端审批交付 PR、ui-cli+Cron 夜间自动巡检、以及 Skills+Live Data+空间应用发布。
+icon: BookOpen
+miraVersion: "0.0.893"
+updatedAt: "2026-12-14"
+readingTime: 10 分钟
+level: playbook
+---
+
+<Callout type="info" title="直接复制即用的工程级标准作业程序（SOP）">
+官网文档偏菜单说明，很少串起完整代码仓工程流。下面 5 套剧本全部基于 `mira.pro`（`v0.0.893`）真实命令编写，按需套用即可在团队或个人项目落地。
+</Callout>
+
+## 🎯 本节目标
+
+- 掌握从开题、隔离运行、试错回退、审阅交付到公开上线的一整套可复用脚本。
+- 按不同研发场景灵活组合 Worktree、`/goal`、Cron、`ui-cli`、Skills 与 Space Network。
+
+## 📋 前置条件
+
+- 已装好 Mira 桌面端或无头服务端，且仓库内已完成 `git init` 与远端关联（可选 `gh` / `glab` CLI）。
+
+## 🎬 五大端到端剧本
+
+<Steps>
+  <Step>
+    ### 剧本 1：三路竞速（Claude + Codex + Pi）+ 分叉试错 + Worktree 择优提 PR
+
+    **适用场景**：复杂 Bug 定位或性能优化有多种方案时，3 路同时开跑比结果。
+
+    ```bash
+    # 1. 同时起三个隔离 Worktree 会话
+    mirasim ui-cli --port 4970 prompt --agent claude --cwd ~/code/app --worktree --branch exp/claude-fix --text "排查并发竞态并写修复测试"
+    mirasim ui-cli --port 4970 prompt --agent codex  --cwd ~/code/app --worktree --branch exp/codex-fix  --text "排查并发竞态并写修复测试"
+    mirasim ui-cli --port 4970 prompt --agent pi     --cwd ~/code/app --worktree --branch exp/pi-fix     --text "排查并发竞态并写修复测试"
+
+    # 2. 若 Pi 半路理解偏了，v0.0.893 不用中断重跑，直接引导纠偏
+    mirasim ui-cli --port 4970 queue steer --session sess_pi --ref q_1
+
+    # 3. 胜出方案先在 Git 面板审查 Diff，再发 PR；落选目录用 upkeep 清理（注意先处理未提交改动）
+    mirasim ui-cli --port 4970 changes create --cwd ~/code/app --head exp/claude-fix --base main --title "fix: resolve race condition" --body "Verified via parallel run"
+    mirasim ui-cli --port 4970 workspace upkeep --path ~/code/app --apply
+    ```
+  </Step>
+
+  <Step>
+    ### 剧本 2：`/goal` 大型架构重构（对齐 → 确认 → 看板 → 证据验收）
+
+    **适用场景**：跨越 10+ 文件且需同步改测试和迁移脚本的重构（Windows 用户请通过 Space Network 连 Linux 或云端运行）。
+
+    1. 在 Sessions 输入 `/goal 把鉴权中间件从 Cookie Session 迁移至 OAuth2 PKCE + JWT`。
+    2. **对齐阶段**：明确写清约束（「保持 `/api/health` 与老客户端兼容 14 天，所有单测与 `npm run build` 必须全绿」）。
+    3. **确认阶段**：核对生成的任务图依赖节点与 `T-1…` 事项挂接，并将进度同步绑定到一个临时频道（`v0.0.850`）。
+    4. **验收与兜底**：若中途某节点破坏构建，立即对子会话执行干跑回退：
+
+    ```bash
+    mirasim ui-cli --port 4970 session rewind-preview --session sess_sub --turn turn_4
+    mirasim ui-cli --port 4970 session rewind-files --session sess_sub --turn turn_4
+    ```
+  </Step>
+
+  <Step>
+    ### 剧本 3：远程服务器 `install.sh` + 手机端实时审批交付 PR
+
+    **适用场景**：在公司内网或云上大内存 Linux 机编译跑测试，人离开工位用手机接管收尾。
+
+    ```bash
+    # 1. 在远端 Linux 服务器安装（确保 glibc 环境，不加 sudo）
+    curl -fsSL https://mira.pro/install.sh | sh -s -- --no-browser
+
+    # 2. 手机端扫码配对（或在另一台桌面连 Space Network）
+    "$HOME/.local/bin/mirasim" ui-cli --port 4939 mirachannel pair
+
+    # 3. 远端长跑完成后，直接在手机端预览改动与测试截图，并合入 PR
+    "$HOME/.local/bin/mirasim" ui-cli --port 4939 changes checks --key pr_42
+    ```
+  </Step>
+
+  <Step>
+    ### 剧本 4：`ui-cli` + Cron 夜间自动巡检（低成本零打扰）
+
+    **适用场景**：每天凌晨自动拉取主干、扫依赖漏洞与构建产物，仅在报错时唤醒 AI 分析。
+
+    ```bash
+    # 02:00 零 Token 纯 Shell 预检
+    mirasim ui-cli --port 4970 schedule add \
+      --cwd ~/code/app \
+      --name "nightly-gate" \
+      --cron "0 2 * * *" \
+      --command "git fetch origin && npm audit --audit-level=high && npm run build"
+
+    # 08:30 工作日前用 Claude 复用固定会话输出晨间风险简报
+    mirasim ui-cli --port 4970 schedule add \
+      --cwd ~/code/app \
+      --name "morning-brief" \
+      --cron "30 8 * * 1-5" \
+      --agent claude \
+      --reuse-session \
+      --prompt "读取昨晚 git log 与 CI 状态，用 5 条 bullet 总结今日高优先风险"
+    ```
+  </Step>
+
+  <Step>
+    ### 剧本 5：`.mirasim/skills` + Live Data + 空间应用发布闭环
+
+    **适用场景**：把团队竞品情报收集做成可一键触发的 Skill，再打包成空间应用公开发布。
+
+    1. 在项目提交 `.mirasim/skills/competitor-pulse/SKILL.md`，内含调用 **35 平台 Live Data** 拉取流量和 Reddit/X 舆情的提示词。
+    2. 在工作台输入 `/competitor-pulse` 验证输出格式后，对 Agent 说：「基于这份数据模型生成一个可交互竞品雷达空间应用」。
+    3. 本地检查并上架 `mira.pro/explore`（0 抽成）：
+
+    ```bash
+    mirasim publish check my-radar
+    mirasim publish preview my-radar --share
+    mirasim publish submit my-radar --wait
+    ```
+  </Step>
+</Steps>
+
+## ⚠️ 常见错误与避坑
+
+- **多路竞速开 5+ 个 Worktree 忘了设端口变量**：如项目启动本地 dev server 测试，务必在各分支启动命令里指定不同 `PORT` 或只让最终胜出分支跑集成预览，防止端口抢占假失败。
+
+## ✅ 本篇通关清单
+
+<InteractiveChecklist
+  docId="real-world-playbooks"
+  lang="zh"
+  items={[
+    "实操过剧本 1：多 Agent Worktree 并发 + 择优提 PR + upkeep 清理",
+    "熟悉剧本 2：/goal 四阶段与 rewind-preview 兜底回滚命令",
+    "配通剧本 3：远程 install.sh 与手机端远程查 PR Checks",
+    "创建过剧本 4：零 Token --command 夜间巡检或晨间 AI 简报 Cron",
+    "走通剧本 5：.mirasim/skills + Live Data 联动空间应用校验命令",
+  ]}
+/>

@@ -1,0 +1,73 @@
+---
+title: CLI & Shortcut Cheat Sheet + FAQ
+description: Filter every mirasim and ui-cli command, macOS/Windows-Linux shortcuts, local telemetry opt-out switches, and troubleshooting FAQs covering no-fallback billing, Mira Bot engine limits, dirty worktrees, Windows Goal/sandbox limits, and Linux bubblewrap.
+icon: Terminal
+miraVersion: "0.0.893"
+updatedAt: "2026-12-14"
+readingTime: 8 min
+level: reference
+---
+
+<Callout type="info" title="Instant Search Across Verified v0.0.893 Commands">
+Use the interactive explorer below to filter verified `mirasim 0.0.893` and `ui-cli` commands, keyboard shortcuts, and privacy toggles with one-click copy.
+</Callout>
+
+## 🎯 Objectives
+
+- Look up any `mirasim`, `ui-cli`, or workspace shortcut in seconds.
+- Resolve the 7 most common operational gotchas without guesswork.
+
+## 🔍 Interactive Command & Shortcut Explorer
+
+<MiraCheatSheetExplorer lang="en" />
+
+## 🩺 High-Frequency Pitfalls & FAQ
+
+### 1. Why doesn't a rate-limited Claude account fall back to my Mira Credits?
+All three billing routes (**Own Subscriptions / BYO Keys / Mira Credits**) are strictly isolated and **never auto-fallback**. Switch an individual session explicitly when needed:
+
+```bash
+"$HOME/.mirasim/bin/mirasim" ui-cli --port 4970 session route --session sess_xxx --to platform
+```
+
+### 2. Why won't `@Mira Bot` run on Pi or Kimi Code?
+The **Mira Bot channel coordinator** requires **Claude Code or Codex**. Keep one of those two active for triage and delegate specialized tasks to named assistants.
+
+### 3. Why did deleting a session leave its Git worktree on disk?
+Mira protects modified or untracked diffs from accidental deletion. Inspect with `ui-cli session delete-info --session <key>`, commit or stash what matters, then clean up via `ui-cli workspace upkeep --path <repo> --apply`.
+
+### 4. Where are `/goal` boards and workspace sandboxes on Windows?
+Windows does not currently support `/goal` boards or local workspace sandboxing. Use `ui-cli schedule` locally or offload `/goal` and sandboxed workloads via **Space Network** to a Linux or Managed Cloud Space.
+
+### 5. Linux workspace sandboxes fail to start—what's missing?
+Install `bubblewrap`, `socat`, and `util-linux` (`setpriv`) as `root`:
+
+```bash
+sudo apt-get update && sudo apt-get install -y bubblewrap socat util-linux
+```
+
+### 6. How do I probe relay connectivity and generate a support bundle?
+
+```bash
+"$HOME/.mirasim/bin/mirasim" ui-cli egress
+"$HOME/.mirasim/bin/mirasim" doctor --bundle
+```
+
+### 7. How do I completely turn off local metadata capture?
+Apply all three:
+1. Export `MIRASIM_RECORD=0`.
+2. Run `touch "$HOME/.mirasim/capture.off"`.
+3. Toggle off **"Help improve Mira"** in desktop Settings.
+
+## ✅ Mastery Checklist
+
+<InteractiveChecklist
+  docId="cheatsheet-and-faq"
+  lang="en"
+  items={[
+    "Filtered and copied a verified mirasim or ui-cli command from the explorer",
+    "Reviewed no-fallback billing, Mira Bot engine limits, and dirty worktree guards",
+    "Noted Linux sandbox dependencies and ui-cli egress / mirasim doctor --bundle",
+    "Verified the 3-part local metadata capture opt-out controls",
+  ]}
+/>

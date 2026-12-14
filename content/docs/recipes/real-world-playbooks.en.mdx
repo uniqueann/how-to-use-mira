@@ -1,0 +1,119 @@
+---
+title: 5 Real-World Engineering Playbooks
+description: Copy-ready end-to-end repository SOPs missing from menu docs—3-way agent races with live steer, /goal refactors, headless Linux + mobile PR approval, zero-token Cron + ui-cli night watches, and Skills + Live Data + Space App publishing.
+icon: BookOpen
+miraVersion: "0.0.893"
+updatedAt: "2026-12-14"
+readingTime: 10 min
+level: playbook
+---
+
+<Callout type="info" title="Copy-Ready Repository SOPs (v0.0.893)">
+Official feature docs focus on UI screens. These 5 battle-tested playbooks combine worktrees, `/goal`, Cron, `ui-cli`, `.mirasim/skills`, and Space Network into complete developer pipelines.
+</Callout>
+
+## 🎯 Objectives
+
+- Run repeatable multi-agent workflows from kickoff through PR merge or public deployment.
+- Keep token burn deterministic by pairing `--command` checks with targeted AI runs.
+
+## 📋 Prerequisites
+
+- Mira desktop or headless server linked to a Git repository (optional `gh` / `glab` CLI).
+
+## 🎬 Five End-to-End Playbooks
+
+<Steps>
+  <Step>
+    ### Playbook 1: 3-Way Agent Race + Live Steer + Worktree PR
+
+    ```bash
+    mirasim ui-cli --port 4970 prompt --agent claude --cwd ~/code/app --worktree --branch exp/claude-fix --text "Diagnose race condition and add regression test"
+    mirasim ui-cli --port 4970 prompt --agent codex  --cwd ~/code/app --worktree --branch exp/codex-fix  --text "Diagnose race condition and add regression test"
+    mirasim ui-cli --port 4970 prompt --agent pi     --cwd ~/code/app --worktree --branch exp/pi-fix     --text "Diagnose race condition and add regression test"
+
+    # Steer Pi mid-turn in v0.0.893 without restarting
+    mirasim ui-cli --port 4970 queue steer --session sess_pi --ref q_1
+
+    # Ship winner & clean clean/stashed losers
+    mirasim ui-cli --port 4970 changes create --cwd ~/code/app --head exp/claude-fix --base main --title "fix: resolve race condition" --body "Verified via parallel run"
+    mirasim ui-cli --port 4970 workspace upkeep --path ~/code/app --apply
+    ```
+  </Step>
+
+  <Step>
+    ### Playbook 2: `/goal` Large Refactor with Evidence & Rewind Safety
+
+    1. Launch `/goal Migrate auth middleware from cookie sessions to OAuth2 PKCE + JWT` (run on macOS/Linux/Cloud).
+    2. Lock constraints in **Align** (preserve `/api/health`, require passing tests + `npm run build`).
+    3. Review the task graph in **Confirm** and link a tracking channel (`v0.0.850`).
+    4. Roll back any broken leg safely with dry-run checkpoints:
+
+    ```bash
+    mirasim ui-cli --port 4970 session rewind-preview --session sess_sub --turn turn_4
+    mirasim ui-cli --port 4970 session rewind-files --session sess_sub --turn turn_4
+    ```
+  </Step>
+
+  <Step>
+    ### Playbook 3: Headless `install.sh` + Mobile PR Approval Loop
+
+    ```bash
+    curl -fsSL https://mira.pro/install.sh | sh -s -- --no-browser
+    "$HOME/.local/bin/mirasim" ui-cli --port 4939 mirachannel pair
+    "$HOME/.local/bin/mirasim" ui-cli --port 4939 changes checks --key pr_42
+    ```
+  </Step>
+
+  <Step>
+    ### Playbook 4: Nightly Zero-Token Audit + Morning Brief Cron
+
+    ```bash
+    mirasim ui-cli --port 4970 schedule add \
+      --cwd ~/code/app \
+      --name "nightly-gate" \
+      --cron "0 2 * * *" \
+      --command "git fetch origin && npm audit --audit-level=high && npm run build"
+
+    mirasim ui-cli --port 4970 schedule add \
+      --cwd ~/code/app \
+      --name "morning-brief" \
+      --cron "30 8 * * 1-5" \
+      --agent claude \
+      --reuse-session \
+      --prompt "Summarize overnight git log and CI status in 5 actionable bullets"
+    ```
+  </Step>
+
+  <Step>
+    ### Playbook 5: `.mirasim/skills` + Live Data + Space App Publishing
+
+    1. Commit `.mirasim/skills/competitor-pulse/SKILL.md` invoking 35-platform **Live Data**.
+    2. Trigger `/competitor-pulse`, then ask Mira to turn the table into an interactive sidebar **Space App**.
+    3. Validate and publish publicly (`0%` commission):
+
+    ```bash
+    mirasim publish check my-radar
+    mirasim publish preview my-radar --share
+    mirasim publish submit my-radar --wait
+    ```
+  </Step>
+</Steps>
+
+## ⚠️ Common Pitfalls
+
+- **Port collisions across 3+ parallel worktrees**: Assign unique `PORT` env vars when running concurrent dev servers during verification.
+
+## ✅ Mastery Checklist
+
+<InteractiveChecklist
+  docId="real-world-playbooks"
+  lang="en"
+  items={[
+    "Ran Playbook 1: parallel worktrees + PR creation + workspace upkeep",
+    "Walked through Playbook 2: /goal stages and rewind-preview checkpoint recovery",
+    "Reviewed Playbook 3: headless install.sh + mobile mirachannel PR check",
+    "Configured Playbook 4: zero-token --command audit + morning Cron brief",
+    "Tested Playbook 5: .mirasim/skills + Live Data + publish check",
+  ]}
+/>

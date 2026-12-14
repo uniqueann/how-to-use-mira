@@ -1,0 +1,93 @@
+---
+title: Mira Bot 协调器、助手团与事项下钻
+description: 深入解析 Mira Bot 频道自动拆单协调器（仅限 Claude Code 或 Codex 底层驱动）、自定义助手与助手市场一键装团、事项 T-1… 绑定下钻真实会话、会话互联与本机助手群聊（v0.0.859）。
+icon: Bot
+miraVersion: "0.0.893"
+updatedAt: "2026-12-14"
+readingTime: 7 分钟
+level: advanced
+---
+
+<Callout type="warn" title="先看核心限制：Mira Bot 底层仅支持 Claude Code 或 Codex">
+Mira 工作台跑单会话时支持 11 种原生 Agent，但空间内负责拆解需求并派活的协调器 **Mira Bot** 目前**只能运行在 Claude Code 或 Codex 上**。其它模型（如 Pi、Kimi Code、DSH、Qwen Code）可以配置为具体执行某项任务的具名助手。
+</Callout>
+
+## 🎯 本节目标
+
+- 理解 **Mira Bot** 如何把一条频道需求拆成多条并行子线程与事项（`T-1…`）。
+- 学会单建自定义助手，或从 **助手市场** 一键安装一整套「助手团」（如前端/后端/QA/运维）。
+- 随时从事项或话题**下钻介入**底层真实会话、开启本机助手群聊（`v0.0.859`）与「会话互联」。
+
+## 📋 前置条件
+
+- 已在本机或空间配置好至少一个 **Claude Code** 或 **Codex** 账号（或 Mira Credits 路由）。
+- 了解基础工作区目录，并准备在「消息（Messages）」频道或私信测试派活。
+
+## 🛠️ 分步实操
+
+<Steps>
+  <Step>
+    ### `@Mira Bot` 派活拆单与底层真实会话
+
+    在频道输入需求并 `@Mira Bot`（或私信 Mira Bot）时，它会按以下链路工作：
+    1. **拆分任务并分配助手**：结合空间里的助手列表与工作区目录，把复杂任务拆分成多个并行事项（`T-1`、`T-2`…）。
+    2. **每项任务 = 一条独立话题 + 一条真实底层会话**：在话题里追问，信息直接送进该项任务对应的会话上下文；开发者也可以在右侧栏点击下钻直接接管终端/会话面板。
+    3. **随时向 Mira Bot 问进展**：它会在后台聚合各子任务状态与交接记录（`handed-off turns` 自 `v0.0.867` 起还会标明目标助手与线程）。
+  </Step>
+
+  <Step>
+    ### 定义自定义助手与从助手市场装「助手团」
+
+    打开 **成员 › 助手** 可单建具名助手（`v0.0.873` 起提供多栏设置界面与可选职责描述），也可以用 `mirasim ui-cli chat assistants` 脚本化定义它的 Agent、模型、思考强度、Skill、MCP、默认工作目录与额度路由（`auto / account / credit / space`）：
+
+    ```bash
+    # 查看可用助手配置项与现有具名助手列表
+    "$HOME/.mirasim/bin/mirasim" ui-cli chat assistants options --agent claude
+    "$HOME/.mirasim/bin/mirasim" ui-cli chat assistants list
+
+    # 保存一个专职 Code Review 的助手（限制默认工作目录与 Skills）
+    "$HOME/.mirasim/bin/mirasim" ui-cli chat assistants save pr-reviewer \
+      --name "PR Reviewer" \
+      --agent claude \
+      --effort high \
+      --workdir ~/code/my-app \
+      --skills pr-precheck \
+      --credit auto
+    ```
+
+    需要快速搭架子时，直接打开 **助手市场（Assistant Market）** 可一键批量导入「产研运助手团」，省去逐个编写 System Prompt。
+  </Step>
+
+  <Step>
+    ### 助手群聊（`v0.0.859`）、引用转交与会话互联
+
+    - **本机助手群聊（`v0.0.859`）**：你可以在本地直接拉起多个助手同处一个群聊，让前后端与 QA 助手围绕同一段接口变更互相补充验收意见，而无需上云开团队空间。
+    - **会话互联与引用批注**：使用 `chat comment` 可以把讨论精确锚定到某一轮的某个 `tool-call` 或交付物（`artifact`），也能把当前对话卡片直接分享到团队频道让另一位助手接手。
+
+    ```bash
+    # 把某一轮的会话卡片分享至工程频道并指派特定助手复检
+    "$HOME/.mirasim/bin/mirasim" ui-cli chat share engineering --session sess_xxx "请 @PR Reviewer 检查认证边界改动"
+
+    # 若某个助手卡在权限问题上，用 CLI 回答或让其重试
+    "$HOME/.mirasim/bin/mirasim" ui-cli chat assist-retry engineering#42 --assistant ai-pr-reviewer
+    ```
+  </Step>
+</Steps>
+
+## ⚠️ 常见错误与避坑
+
+- **频道里 `@Mira Bot` 没反应或报错找不到引擎**：检查 `设置 › Agent` 中 Claude Code 与 Codex 是否均未登录/未选路由；即使你平时只用 Kimi/Pi，协调器也必须由 Claude Code 或 Codex 承载。
+- **想看具体报错堆栈却只在频道对话里追问**：直接点开该话题关联的底层会话（或 `ui-cli sessions` 查找对应 sessionKey），在 Sessions 视图看完整工具输出与 Git Diff 效率高得多。
+
+## ✅ 本篇通关清单
+
+<InteractiveChecklist
+  docId="mira-bot-and-assistants"
+  lang="zh"
+  items={[
+    "牢记 Mira Bot 底层仅支持 Claude Code 或 Codex 的架构限制",
+    "用 ui-cli chat assistants save 创建或自定义一个限定工作区与 Skill 的助手",
+    "理解每项 Mira Bot 派活都对应独立底层会话与 T-1… 事项并能随时下钻",
+    "试过本机助手群聊或通过 chat share / comment 实现多会话协同",
+  ]}
+/>

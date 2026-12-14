@@ -114,11 +114,11 @@ export default async function LangLandingPage({
                 </Link>
               </div>
 
-              <h1 className="text-3xl font-bold tracking-tight text-fd-foreground sm:text-5xl sm:leading-[1.12]">
+              <h1 className="text-3xl font-bold tracking-tight text-fd-foreground sm:text-4xl sm:leading-[1.15] lg:text-[44px]">
                 {isZh ? (
                   <>
                     用多 Agent 并行工作台驾驭{' '}
-                    <span className="text-fd-primary">真实工程交付</span>
+                    <span className="inline-block text-fd-primary">真实工程交付</span>
                   </>
                 ) : (
                   <>

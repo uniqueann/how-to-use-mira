@@ -1,0 +1,74 @@
+---
+title: What's New Radar (v0.0.859 → v0.0.893)
+description: Plain-language changelog radar from the Mirasim → Mira rebrand (v0.0.859 / 863) through v0.0.893—covering Pi mid-turn steering, 80%–200% scaling, two-tab Plugins, paste-to-clone Git URLs, HTML preview comments, and the Panorama canvas.
+icon: Sparkles
+miraVersion: "0.0.893"
+updatedAt: "2026-12-14"
+readingTime: 6 min
+level: reference
+---
+
+<Callout type="info" title="Verified Against mira.pro/changelog">
+This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.893`) into practical workflow upgrades for developers.
+</Callout>
+
+## 🎯 Objectives
+
+- Catch up on the major UI, Agent, and Git upgrades shipped through `v0.0.893`.
+- Understand backward compatibility following the Dec 2026 **Mirasim -> Mira** rebrand.
+
+## 📋 Prerequisites
+
+- Run `"$HOME/.mirasim/bin/mirasim" version` (desktop) or `"$HOME/.local/bin/mirasim" upgrade` (headless) to check your current release.
+
+## 📡 Release Radar
+
+<Steps>
+  <Step>
+    ### `v0.0.893` (Current Stable): Pi Live Steer & In-Chat Video
+
+    - **Live steering for Pi**: Send corrections while Pi is running without waiting for the current turn to settle.
+    - **In-chat file icons & video playback**: Preview files with type icons and play videos directly in chat with first-frame thumbnails; downloads persist even after closing the preview modal.
+  </Step>
+
+  <Step>
+    ### `v0.0.886 – v0.0.891`: Sidebar Panels, `80%–200%` Scaling & Backup Models
+
+    - **`v0.0.891`**: Open Files, Git, and Deliverables straight from the sidebar on any session that has them; adjust desktop text size **`80%–200%`**; get notified on backup-model fallback.
+    - **`v0.0.889`**: Import connectors with their skills from a single link, toggle connectors from their cards, and assign per-agent backup models (including signed-in accounts).
+    - **`v0.0.886`**: Two-tab **Plugins** with step-by-step brand cards; right bar folds under *More* with pinning and drag-to-reorder synced across menus.
+  </Step>
+
+  <Step>
+    ### `v0.0.875 – v0.0.883`: Paste-to-Clone, HTML Comments & OAuth
+
+    - **`v0.0.883`**: Paste any Git repo URL to clone and create a workspace directly; collapsed archived channels reappear only on `@mention`; interactive Mermaid diagrams.
+    - **`v0.0.881`**: Flat conversation view option; sub-agents nested directly beneath their spawning turn; **OpenCode Go** 5-hour/weekly/monthly usage tracking.
+    - **`v0.0.880`**: Mouse side-button back/forward navigation; element and region commenting inside HTML previews.
+    - **`v0.0.875`**: One-click GitHub and GitLab OAuth sign-in.
+  </Step>
+
+  <Step>
+    ### `v0.0.859 – v0.0.874`: Mirasim -> Mira Rebrand & Panorama Canvas
+
+    - **`v0.0.868 – v0.0.874`**: Infinite **Panorama** canvas (`v0.0.868`), standalone document share links with watermarks, expiry, and copy protection (`v0.0.873`), and stacked image cards.
+    - **`v0.0.859 – v0.0.863` (Dec 2, 2026+)**: Rebranded from **Mirasim to Mira** (`mira.pro`), migrating desktop installs in place while preserving `~/.mirasim/` and `mirasim` CLI compatibility, adding Git branch commit graphs, local assistant group chats, and `/btw` side questions.
+  </Step>
+</Steps>
+
+## ⚠️ Common Pitfalls
+
+- **Looking for `~/.mira/` after the rename**: The CLI binary (`mirasim`) and local directory (`~/.mirasim/`) intentionally retain their names so existing scripts stay intact.
+
+## ✅ Mastery Checklist
+
+<InteractiveChecklist
+  docId="whats-new"
+  lang="en"
+  items={[
+    "Confirmed v0.0.893 is installed and noted Pi live steering + in-chat video",
+    "Tested 80%–200% desktop UI scaling or right-bar pinning/reordering",
+    "Tried paste-to-clone Git URLs or HTML preview element comments",
+    "Understood why ~/.mirasim/ and mirasim CLI names remain compatible post-rebrand",
+  ]}
+/>

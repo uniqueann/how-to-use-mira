@@ -1,0 +1,89 @@
+---
+title: mirasim CLI, ui-cli Scripting & Mobile Loop
+description: Master ~/.mirasim/bin/mirasim vs headless ~/.local/bin/mirasim, ui-cli host attachment ports (:4970 / :4939 / :4950), declarative config trees, protocol atoms, Web (mira.pro/spaces), and iOS/iPad/Android mirachannel approval loops.
+icon: Terminal
+miraVersion: "0.0.893"
+updatedAt: "2026-12-14"
+readingTime: 8 min
+level: advanced
+---
+
+<Callout type="info" title="Headless Twin of Desktop & Mobile">
+`mirasim ui-cli` speaks the exact same host protocol frames as the desktop and mobile apps—emitting one JSON object to stdout per call. Effects show up live inside your open Mira window.
+</Callout>
+
+## 🎯 Objectives
+
+- Distinguish desktop vs headless `mirasim` binaries and `ui-cli` connection ports.
+- Drive sessions, PRs/issues, semantic UI commands, and declarative `config` trees from scripts.
+- Pair iOS / iPad (dual-sidebar) / Android devices via `mirachannel` or resume from `mira.pro/spaces`.
+
+## 📋 Prerequisites
+
+- Installed Mira desktop (`~/.mirasim/bin/mirasim`) or headless server (`~/.local/bin/mirasim`).
+- Running host process when attaching to an active desktop (`:4970`) or `serve` (`:4939`).
+
+## 🛠️ Step-by-Step
+
+<Steps>
+  <Step>
+    ### Core `mirasim` Commands & Port Rules
+
+    | Context | Binary | Target Port for `ui-cli` |
+    | --- | --- | --- |
+    | **Inside a Mira session** | `mirasim` | Auto-reads `MIRASIM_HOST_PORT` |
+    | **External shell -> Desktop app** | `~/.mirasim/bin/mirasim` | `--port 4970` (check `ls ~/.mirasim/run/`) |
+    | **External shell -> `serve`** | `~/.local/bin/mirasim` | `--port 4939` (loopback default) |
+    | **Omitted `--port` outside session** | Either | Spawns a private ephemeral one-shot server |
+
+    ```bash
+    mirasim doctor [--bundle]
+    mirasim agents / accounts / relay
+    mirasim serve --host 127.0.0.1 --port 4939 --no-open
+    mirasim ssh <user@host>
+    ```
+  </Step>
+
+  <Step>
+    ### Declarative `config` Tree, Protocol Atoms & Tracker Verbs
+
+    ```bash
+    "$HOME/.mirasim/bin/mirasim" ui-cli --port 4970 config paths
+    "$HOME/.mirasim/bin/mirasim" ui-cli --port 4970 config set relay.mode=local agents.claude.effort=high --dry-run
+    "$HOME/.mirasim/bin/mirasim" ui-cli --port 4970 ui settings.open --value agents
+    "$HOME/.mirasim/bin/mirasim" ui-cli --port 4970 screenshot --out /tmp/mira-check.png
+    "$HOME/.mirasim/bin/mirasim" ui-cli --port 4970 issues connect --provider github
+    "$HOME/.mirasim/bin/mirasim" ui-cli --port 4970 changes
+    ```
+  </Step>
+
+  <Step>
+    ### Web (`mira.pro/spaces`) & Mobile `mirachannel` Loop
+
+    ```bash
+    "$HOME/.mirasim/bin/mirasim" ui-cli mirachannel pair
+    "$HOME/.mirasim/bin/mirasim" ui-cli mirachannel lan-direct on
+    "$HOME/.mirasim/bin/mirasim" ui-cli host-update --check
+    ```
+
+    From `v0.0.864+`, the mobile shell uses a unified bottom composer and safe-area header, while iPad adds a dual-sidebar layout for monitoring long-running builds and approving PRs away from your desk.
+  </Step>
+</Steps>
+
+## ⚠️ Common Pitfalls
+
+- **Omitting `--port 4970` from an external terminal**: Without `--port`, `ui-cli` spins up a private one-shot server instead of updating your visible desktop window.
+- **Parsing stderr instead of stdout**: `ui-cli` streams progress to stderr and emits clean JSON strictly on stdout.
+
+## ✅ Mastery Checklist
+
+<InteractiveChecklist
+  docId="cli-uicli-and-mobile"
+  lang="en"
+  items={[
+    "Connected ui-cli cleanly to the active desktop (:4970) or headless serve (:4939) port",
+    "Previewed declarative config changes with ui-cli config paths and --dry-run",
+    "Listed open PRs or issues using ui-cli changes / issues",
+    "Paired mobile via mirachannel pair or opened a session on mira.pro/spaces",
+  ]}
+/>
