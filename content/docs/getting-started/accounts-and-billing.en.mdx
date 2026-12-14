@@ -1,0 +1,99 @@
+---
+title: Account Rotation, BYO Keys & Mira Credits
+description: Master Mira's three strictly isolated billing sources, cache-aware multi-account rotation for Claude/Codex/Antigravity, 2x–10x live bidding credits, Personal Plus break-even math, and 5-dimension Traffic ledgers.
+icon: Calculator
+miraVersion: "0.0.893"
+updatedAt: "2026-12-14"
+readingTime: 8 min
+level: beginner
+---
+
+<Callout type="warn" title="Hard Rule: The Three Billing Sources Never Auto-Fallback">
+Mira supports three per-session routes: **Own Subscriptions**, **BYO API Keys / Local Models**, and **Mira Platform Credits**. They never silently drain one another—if your Claude subscription hits a cap, Mira rotates within your own account pool or waits for reset rather than spending your BYO key or Credits.
+</Callout>
+
+## 🎯 Objectives
+
+- Calculate the exact break-even point for **Personal Plus (`$19/30d`, +50% top-up bonus)**.
+- Pool multiple Claude Code, Codex, and Antigravity accounts with cache- and reset-aware rotation.
+- Export 5-dimension per-call ledgers from `Settings > Traffic` and `ui-cli traffic`.
+
+## 📋 Prerequisites
+
+- Signed-in Mira desktop app or headless server.
+- At least one subscription pool, BYO API key, or pay-as-you-go Mira Credits (`$10` minimum pack).
+
+## 🧮 Interactive Billing & Break-Even Calculator
+
+<BillingQuotaCalculator lang="en" />
+
+## 🛠️ Step-by-Step
+
+<Steps>
+  <Step>
+    ### Route 1: Multi-Account Rotation (`$0` Mira Fee)
+
+    - **Auto-rotating CLIs**: **Claude Code**, **Codex**, and **Antigravity** balance sessions by prompt-cache affinity and rate-limit reset timers (with auto-resume after reset). **DSH** supports pooling multiple DeepSeek API keys.
+
+    ```bash
+    "$HOME/.mirasim/bin/mirasim" ui-cli accounts --fresh
+    "$HOME/.mirasim/bin/mirasim" ui-cli account use --agent claude --id auto
+    "$HOME/.mirasim/bin/mirasim" ui-cli codex-reset --yes
+    ```
+  </Step>
+
+  <Step>
+    ### Route 2: BYO API Keys & Local Ollama / `mlx-lm`
+
+    Connect Anthropic, OpenAI, Google, OpenAI-compatible (including Magpie auto-sync with no model limit since `v0.0.856`), OpenRouter, or managed Ollama / `mlx-lm` backends:
+
+    ```bash
+    "$HOME/.mirasim/bin/mirasim" ui-cli provider save \
+      --kind openai-compatible \
+      --name "MyRelay" \
+      --base-url "https://api.example.com/v1" \
+      --api-key "$MY_API_KEY"
+
+    "$HOME/.mirasim/bin/mirasim" ui-cli local probe
+    "$HOME/.mirasim/bin/mirasim" ui-cli model bind --agent codex --profile my_profile
+    ```
+  </Step>
+
+  <Step>
+    ### Route 3: Live Bidding Credits & Personal Plus Break-Even
+
+    - **Pay-As-You-Go**: `$1 = 1 credit`, `$10` minimum pack, 6-month validity, 9 providers / 23+ models. Live bidding delivers **Claude Opus/Sonnet 2×**, **GPT-6.2/6.3 promo 10×**, and **Gemini 4 promo 2×**.
+    - **Plan Tiers**:
+      - **Free `$0`**: Full local workbench, all 3 routes, and free local E2EE collab spaces (owner + 3 collaborators + 100 observers).
+      - **Personal Plus `$19 / 30 days`**: Includes **10 credits** (`$9` net membership cost) + **50% bonus credits on every top-up** + 10-machine Space Network + 35-platform Live Data + priority lane. **Break-even math: buying `$18+` in extra credit packs (`+9` bonus credits) pays back the net `$9` cost.**
+      - **Enterprise `$30+/seat/mo`**: Pooled credits, audit logs, SSO/SCIM, and private vLLM deployment.
+  </Step>
+
+  <Step>
+    ### Explicit Route Switching & Traffic Auditing
+
+    ```bash
+    "$HOME/.mirasim/bin/mirasim" ui-cli session route --session sess_xxx --to platform
+    "$HOME/.mirasim/bin/mirasim" ui-cli traffic --days 7 --group-by agent
+    "$HOME/.mirasim/bin/mirasim" ui-cli traffic calls --limit 20
+    ```
+  </Step>
+</Steps>
+
+## ⚠️ Common Pitfalls
+
+- **Buying Credits while `relay.mode` stays `local`**: Check `mirasim relay` if sessions still hit local accounts.
+- **OpenAI-compatible wire mismatches**: Pass `--wire-api responses|chat|auto` and verify with `ui-cli provider validate`.
+
+## ✅ Mastery Checklist
+
+<InteractiveChecklist
+  docId="accounts-and-billing"
+  lang="en"
+  items={[
+    "Understand that own subscriptions, BYO keys, and Mira Credits never auto-fallback",
+    "Used the calculator to verify whether Personal Plus (+50% top-up bonus) breaks even for your volume",
+    "Configured auto rotation across Claude / Codex accounts via ui-cli",
+    "Inspected per-call cost and cache hit rate using ui-cli traffic",
+  ]}
+/>

@@ -1,0 +1,186 @@
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), 'PingFang SC', 'Noto Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --mira-bg: #F8F6F2;
+  --mira-surface: #FFFFFF;
+  --mira-ink: #16181A;
+  --mira-muted-ink: #585A5C;
+  --mira-accent: #2A58C0;
+  --mira-mint: #2F6A44;
+  --mira-amber: #B47812;
+  --mira-coral: #C2413B;
+  --mira-cta-bg: #1B1D1E;
+  --mira-cta-fg: #FFFFFF;
+
+  --color-fd-background: #F8F6F2;
+  --color-fd-foreground: #16181A;
+  --color-fd-muted: #EFECE6;
+  --color-fd-muted-foreground: #585A5C;
+  --color-fd-popover: #FFFFFF;
+  --color-fd-popover-foreground: #16181A;
+  --color-fd-card: #FFFFFF;
+  --color-fd-card-foreground: #16181A;
+  --color-fd-border: rgba(22, 24, 26, 0.11);
+  --color-fd-primary: #2A58C0;
+  --color-fd-primary-foreground: #FFFFFF;
+  --color-fd-secondary: #EAE6DE;
+  --color-fd-secondary-foreground: #16181A;
+  --color-fd-accent: rgba(42, 88, 192, 0.08);
+  --color-fd-accent-foreground: #2A58C0;
+  --color-fd-ring: #2A58C0;
+  --color-fd-info: #2A58C0;
+  --color-fd-success: #2F6A44;
+  --color-fd-warning: #B47812;
+  --color-fd-error: #C2413B;
+}
+
+.dark {
+  --mira-bg: #1B1B1B;
+  --mira-surface: #212121;
+  --mira-ink: #ECEBE7;
+  --mira-muted-ink: #B4B3AE;
+  --mira-accent: #7499F2;
+  --mira-mint: #7FC29A;
+  --mira-amber: #F2C661;
+  --mira-coral: #FF9991;
+  --mira-cta-bg: #ECEBE7;
+  --mira-cta-fg: #1B1B1B;
+
+  --color-fd-background: #1B1B1B;
+  --color-fd-foreground: #ECEBE7;
+  --color-fd-muted: #262523;
+  --color-fd-muted-foreground: #B4B3AE;
+  --color-fd-popover: #212121;
+  --color-fd-popover-foreground: #ECEBE7;
+  --color-fd-card: #212121;
+  --color-fd-card-foreground: #ECEBE7;
+  --color-fd-border: rgba(236, 234, 229, 0.11);
+  --color-fd-primary: #7499F2;
+  --color-fd-primary-foreground: #1B1B1B;
+  --color-fd-secondary: #2A2927;
+  --color-fd-secondary-foreground: #ECEBE7;
+  --color-fd-accent: rgba(116, 153, 242, 0.12);
+  --color-fd-accent-foreground: #A5BEFA;
+  --color-fd-ring: #7499F2;
+  --color-fd-info: #7499F2;
+  --color-fd-success: #7FC29A;
+  --color-fd-warning: #F2C661;
+  --color-fd-error: #FF9991;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+body {
+  background-color: var(--color-fd-background);
+  color: var(--color-fd-foreground);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+/* Smooth warm scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(88, 90, 92, 0.28);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(236, 234, 229, 0.18);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(116, 153, 242, 0.45);
+}
+
+/* Mira editorial warm glow & subtle paper grid */
+.mira-hero-glow {
+  background-image:
+    radial-gradient(ellipse 68% 52% at 50% 0%, rgba(42, 88, 192, 0.08), transparent 70%),
+    radial-gradient(ellipse 42% 38% at 86% 18%, rgba(47, 106, 68, 0.06), transparent 70%);
+}
+
+.dark .mira-hero-glow {
+  background-image:
+    radial-gradient(ellipse 68% 52% at 50% 0%, rgba(116, 153, 242, 0.11), transparent 70%),
+    radial-gradient(ellipse 42% 38% at 86% 18%, rgba(127, 194, 154, 0.07), transparent 70%);
+}
+
+.mira-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(22, 24, 26, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 24, 26, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.dark .mira-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(236, 234, 229, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(236, 234, 229, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Soft spotlight-like card sheen */
+.mira-card {
+  position: relative;
+  background-color: var(--color-fd-card);
+  border: 1px solid var(--color-fd-border);
+  border-radius: 0.75rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.dark .mira-card {
+  box-shadow:
+    inset 0 1px 0 rgba(236, 234, 229, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.mira-card:hover {
+  border-color: rgba(42, 88, 192, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 10px 28px -14px rgba(42, 88, 192, 0.22);
+}
+
+.dark .mira-card:hover {
+  border-color: rgba(116, 153, 242, 0.4);
+  box-shadow:
+    inset 0 1px 0 rgba(236, 234, 229, 0.09),
+    0 12px 32px -14px rgba(116, 153, 242, 0.2);
+}
+
+.mira-cta {
+  background-color: var(--mira-cta-bg);
+  color: var(--mira-cta-fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

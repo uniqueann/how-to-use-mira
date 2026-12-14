@@ -1,0 +1,90 @@
+---
+title: /goal Orchestration & Cron Automations
+description: Run controlled 4-stage /goal task graphs (Align, Confirm, Task Graph, Evidence Acceptance), navigate Windows Goal limitations, and automate workflows with >=10-minute Cron prompts and zero-token command jobs.
+icon: Workflow
+miraVersion: "0.0.893"
+updatedAt: "2026-12-14"
+readingTime: 7 min
+level: daily
+---
+
+<Callout type="warn" title="Platform Limit: /goal Task Graph Unavailable on Windows">
+The `/goal` visual task graph is currently unsupported on native Windows clients. Windows users can run scheduled Cron automations (`ui-cli schedule`) locally or execute `/goal` inside a remote Linux or hosted Cloud Space.
+</Callout>
+
+## 🎯 Objectives
+
+- Execute the 4-stage `/goal` lifecycle from alignment through evidence-gated acceptance.
+- Link goals to channels for live progress streaming (`v0.0.850`).
+- Build zero-token `--command` jobs and reusable-session AI Cron automations (`>= 10 min`).
+
+## 📋 Prerequisites
+
+- macOS, Linux, or cloud Mira host (for `/goal` task graph).
+- A multi-step engineering objective with verifiable test/build outputs.
+
+## 🛠️ Step-by-Step
+
+<Steps>
+  <Step>
+    ### The 4-Stage `/goal` Lifecycle
+
+    1. **Align**: Clarify success criteria, constraints, and non-goals.
+    2. **Confirm**: Review and approve the dependency graph before edits start.
+    3. **Task Graph**: Execute subtasks in parallel, synced with Issues (`T-1…`) and an optional linked channel (`v0.0.850`).
+    4. **Evidence Acceptance**: Verify test runs, build logs, or screenshots before closing.
+  </Step>
+
+  <Step>
+    ### Cron Prompts vs Zero-Token `--command` Jobs
+
+    ```bash
+    # 1. Agent cron (reuses one session, >=10m cadence)
+    "$HOME/.mirasim/bin/mirasim" ui-cli schedule add \
+      --cwd ~/code/my-app \
+      --name "ci-watch" \
+      --title "30m CI Watch" \
+      --cron "*/30 * * * *" \
+      --agent claude \
+      --reuse-session \
+      --prompt "Inspect latest CI failures and summarize fixes without pushing"
+
+    # 2. Pure shell automation (zero LLM tokens)
+    "$HOME/.mirasim/bin/mirasim" ui-cli schedule add \
+      --cwd ~/code/my-app \
+      --name "nightly-audit" \
+      --cron "0 2 * * *" \
+      --command "npm audit --audit-level=high && npm run build"
+    ```
+  </Step>
+
+  <Step>
+    ### Dry-Run, Archive & Mobile Deep Links
+
+    ```bash
+    "$HOME/.mirasim/bin/mirasim" ui-cli schedule
+    "$HOME/.mirasim/bin/mirasim" ui-cli schedule run --name "ci-watch" --note "pre-release check"
+    "$HOME/.mirasim/bin/mirasim" ui-cli schedule archive --id sched_xxx
+    ```
+
+    From `v0.0.856+`, tapping an automation row on iOS or Android jumps straight into its underlying session transcript.
+  </Step>
+</Steps>
+
+## ⚠️ Common Pitfalls
+
+- **Spending LLM tokens on deterministic checks**: Use `--command` for `git fetch`, `npm audit`, or disk alerts.
+- **Unbounded session clutter**: Pass `--reuse-session` on recurring prompts instead of spawning dozens of one-off threads.
+
+## ✅ Mastery Checklist
+
+<InteractiveChecklist
+  docId="goals-and-automations"
+  lang="en"
+  items={[
+    "Walked through Align -> Confirm -> Task Graph -> Evidence Acceptance for /goal",
+    "Noted Windows /goal limitations and Linux/Cron workarounds",
+    "Created an Agent or --command Cron schedule via ui-cli schedule add",
+    "Tested immediate execution with schedule run and clean pause via schedule archive",
+  ]}
+/>

@@ -1,0 +1,102 @@
+---
+title: Meet Mira, AFV Privacy & 11 Native Agents
+description: Understand Mira (formerly Mirasim), its multiplayer agent workspace paradigm, AFV plain local storage boundaries, 11 native coding CLIs, and our 14-guide roadmap.
+icon: Compass
+miraVersion: "0.0.893"
+updatedAt: "2026-12-14"
+readingTime: 6 min
+level: beginner
+---
+
+<Callout type="info" title="Unofficial Community Field Guide (Synced to Mira v0.0.893)">
+This site is an **unofficial community handbook** (14 bilingual guides / 28 MDX files) maintained for developers and Vibe Coders, with no affiliation to Mirasim, Inc. or [mira.pro](https://mira.pro). It fills the gaps missing from menu docs: real repo SOPs, break-even math, interactive simulators, and edge-case traps.
+</Callout>
+
+<LearningProgressBanner lang="en" />
+
+## 🎯 Objectives
+
+- Differentiate **Mira** (renamed from Mirasim on 2026-12-02) from IDEs like Cursor and solo ADEs like Orca.
+- Clarify **AFV (Agentic File Virtualization)** local disk storage and exact server relay boundaries.
+- Map all **11 native coding agents** supported inside Mira Workbench.
+- Follow the 5-module, 14-guide engineering curriculum.
+
+## 📋 Prerequisites
+
+- At least one Git repository (monorepo, single app, or multi-folder workspace).
+- At least one coding CLI subscription or key (Claude Code, Codex, OpenCode, DSH, etc.) or optional Mira Credits (`$10` minimum pack).
+
+## 🛠️ Step-by-Step
+
+<Steps>
+  <Step>
+    ### Plain Local Files (AFV) + Unmodified CLIs
+
+    Mira launches unmodified upstream binaries for **11 native CLIs** and uses **AFV (Agentic File Virtualization)** to persist transcripts and workspace data as plain files on your own disk—no proprietary database lock-in.
+
+    ```bash
+    "$HOME/.mirasim/bin/mirasim" version
+    "$HOME/.mirasim/bin/mirasim" agents
+    ```
+  </Step>
+
+  <Step>
+    ### Privacy Boundary: Direct Own Accounts (`$0`) vs Platform Relay
+
+    <Callout type="warn" title="Only Mira Platform Credits & Hosted Cloud Spaces Traverse Mira Servers">
+      When you run locally using your **own subscriptions**, **BYO API keys**, or **local Ollama / mlx-lm** (`relay mode local`), workspace files stay on disk and requests go straight to your model provider without passing through Mira's relay or being used for model improvement.
+    </Callout>
+
+    To disable local metadata-only usage recording completely:
+
+    ```bash
+    export MIRASIM_RECORD=0
+    touch "$HOME/.mirasim/capture.off"
+    ```
+  </Step>
+
+  <Step>
+    ### The 11 Native Agents Matrix
+
+    | Agent | Best For | Native Mira Enhancements | Mira Bot Triage |
+    | --- | --- | --- | --- |
+    | **Claude Code** | Complex architecture & refactoring | Multi-account rotation & `/context` | Supported (Primary) |
+    | **Codex** | Fast code edits & test suites | Account pooling, keys & reset credits | Supported (Primary) |
+    | **Pi** | Lean long-running execution | Live mid-turn steering (`v0.0.893`) | Sessions / Assistant only |
+    | **Kimi Code** | Long-context & bilingual repos | Mid-session switching & backup models | Sessions / Assistant only |
+    | **DSH (DeepSeek Harness)** | Cost-effective reasoning | Multiple DeepSeek API key slots | Sessions / Assistant only |
+    | **Antigravity (`agy`)** | Deep agent tasks & ACP flows | `/btw` side questions | Sessions / Assistant only |
+    | **OpenCode** | Multi-provider routing | Direct attach without moving configs | Sessions / Assistant only |
+    | **Qwen Code / ZCode / Grok Build / CodeBuddy Code** | Specialized model stacks | Unified sidebar, worktrees & backups | Sessions / Assistant only |
+  </Step>
+
+  <Step>
+    ### Mira vs Orca vs Cursor vs Conductor
+
+    | Dimension | Mira (`v0.0.893`) | Orca | Cursor | Conductor |
+    | --- | --- | --- | --- | --- |
+    | **Model** | Multiplayer Agent Workspace | Solo open-source ADE | AI-native IDE | Legacy multi-agent wrapper |
+    | **Agent Roster** | 11 native CLIs + mid-chat swap | 20+ CLIs | Built-in composer | Limited closed set |
+    | **Pricing** | `$0` local own accounts + optional `2x–10x` Credits | MIT free, BYO only | Paid subscription | Entering wind-down |
+    | **Extras** | Mira Bot, 35-platform Live Data, Space Apps, mobile | `orca.yaml`, Secrets, plugins | VS Code plugins | Local worktrees only |
+  </Step>
+</Steps>
+
+## ⚠️ Common Pitfalls
+
+- **Assuming local mode requires Personal Plus**: Running your own accounts or BYO keys locally costs `$0` without a Plus plan.
+- **Trying to bind Mira Bot to Pi or Kimi**: The Mira Bot channel coordinator only runs on **Claude Code or Codex**.
+- **Team space regional limits**: Official docs note team spaces are not yet available in mainland China, Hong Kong, or Macau.
+
+## ✅ Mastery Checklist
+
+<InteractiveChecklist
+  docId="index"
+  lang="en"
+  items={[
+    "Understand Mira's 11 native CLIs and AFV plain-file local storage",
+    "Distinguish direct local runs ($0) from Mira Platform Credits relay privacy boundaries",
+    "Know how to turn off local metadata capture via MIRASIM_RECORD=0 or ~/.mirasim/capture.off",
+    "Decide whether you are starting fresh or migrating from Orca / Conductor / OpenCode",
+  ]}
+/>

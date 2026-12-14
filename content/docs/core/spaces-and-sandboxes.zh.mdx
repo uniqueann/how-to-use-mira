@@ -1,0 +1,98 @@
+---
+title: 三种空间选型与 Seatbelt / bubblewrap 沙盒
+description: 对比本机免费 E2EE 协作空间（1+3+100）、空间 Plus（$19+/月，10 台组网与沙盒权限）和托管云空间（$49+/月 Linux/Apple Silicon 规格），详解 macOS Seatbelt、Linux bubblewrap 依赖与 Windows 限制。
+icon: Shield
+miraVersion: "0.0.893"
+updatedAt: "2026-12-14"
+readingTime: 7 分钟
+level: daily
+---
+
+<Callout type="warn" title="团队空间区域与 OS 沙盒重要事实">
+1. 官网声明**团队空间目前暂未对中国大陆、香港和澳门开放**（个人本机工作台仍可离线或自带账号使用）。
+2. **Windows 目前暂不支持工作区沙盒**；Linux 开启沙盒需要具备 `root` 权限并安装 `bubblewrap`、`socat` 与 `setpriv`。
+</Callout>
+
+## 🎯 本节目标
+
+- 在 **免费本机 E2EE 空间**、**空间 Plus（`$19+/空间/月`）** 与 **托管云空间（`$49+/月`）** 之间做出精准选型。
+- 配通跨机 **Space Network（最多 10 台电脑组网）** 并远程跑命令、读文件、下发任务。
+- 摸清 **macOS Seatbelt** 与 **Linux `bubblewrap`** 工作区按权限隔离的实际边界。
+
+## 📋 前置条件
+
+- 已在至少一台机器安装 Mira 桌面端或 `install.sh` 无头服务端。
+- 若需启用 Linux 沙盒，需准备 `sudo` / `root` 包管理权限。
+
+## 🛠️ 分步实操
+
+<Steps>
+  <Step>
+    ### 三种空间能力与定价对比
+
+    | 维度 | 本机免费协作空间 | 空间 Plus (`$19+/空间/月`) | 托管云空间 (`$49+/月`) |
+    | --- | --- | --- | --- |
+    | **运行载体** | 你自己的 macOS / Linux / Windows 电脑 | 你的电脑 / 自建主机 + 跨机空间网 | Mira 托管机房，合盖 24h 在线 |
+    | **核心规格** | 端到端加密中继；含 **主人 1 + 3 协作者 + 100 观察者** | 含 **6 席位**、**Space Network**、工作区沙盒与对外发布 | Linux `2C4G / 4C8G / 8C16G` 或 **Apple Silicon `10C16G` macOS** |
+    | **典型用法** | 个人跨手机/浏览器远程续写、小范围旁观演示 | 个人 Plus 多机互联（最多 10 台）、团队按目录分权限 | 夜间长跑、无本地算力限制、团队合盖常驻节点 |
+
+    把当前电脑设为协作空间，或管理成员链接：
+
+    ```bash
+    # 查看本机及已加入的所有空间状态与席位
+    "$HOME/.mirasim/bin/mirasim" ui-cli machines list
+    "$HOME/.mirasim/bin/mirasim" ui-cli machines seats
+    "$HOME/.mirasim/bin/mirasim" ui-cli machines attach status
+    ```
+  </Step>
+
+  <Step>
+    ### 跨机 Space Network（最多 10 台电脑组网）
+
+    在个人 Plus 或空间 Plus 下，你可以把笔记本、家用 Mac Studio 与云端 Linux 机纳入同一张 **Space Network**，从任意一台直接对其它节点查文件、执行命令或让该机器上的原生 Agent 跑任务：
+
+    ```bash
+    # 1. 查看联网空间清单与状态
+    "$HOME/.mirasim/bin/mirasim" ui-cli spaces list
+    "$HOME/.mirasim/bin/mirasim" ui-cli spaces status
+
+    # 2. 在远端节点 B 上搜索代码并向其本地 Claude 派发任务
+    "$HOME/.mirasim/bin/mirasim" ui-cli spaces grep --on build-linux --pattern "TODO" --path ~/repo
+    "$HOME/.mirasim/bin/mirasim" ui-cli spaces task --on build-linux --agent claude --prompt "运行 pytest 并定位失败原因"
+    ```
+  </Step>
+
+  <Step>
+    ### 工作区沙盒边界（macOS Seatbelt vs Linux `bubblewrap`）
+
+    开启空间 Plus 工作区沙盒后，不同成员或助手能按工作区限制可读写路径与网络出口：
+    - **macOS**：直接调用系统原生的 **Seatbelt** 沙盒机制，开箱即用，无需额外二进制包。
+    - **Linux**：必须用 `root` 预装 `bubblewrap`、`socat` 与 `setpriv`：
+
+    ```bash
+    # Ubuntu / Debian 预装 Linux 工作区沙盒运行依赖
+    sudo apt-get update && sudo apt-get install -y bubblewrap socat util-linux
+    which bwrap socat setpriv
+    ```
+
+    - **Windows**：目前客户端暂不支持工作区沙盒隔离；若团队需要强文件权限边界，建议把实际代码运行放到 Linux 宿主机或托管云空间上。
+  </Step>
+</Steps>
+
+## ⚠️ 常见错误与避坑
+
+- **Linux 沙盒报错找不到 `bwrap`**：只装了 `bubblewrap` 漏掉 `socat` 也会导致网络代理端口转发失败，三条命令 `bwrap`、`socat`、`setpriv` 缺一不可。
+- **邀请链接被刷或误放协作者权限**：生成邀请链接时通过 `machines link` 设置 `--approval required`、`--max-joins` 上限与过期天数，严防未授权成员拿到高权限工作区。
+
+## ✅ 本篇通关清单
+
+<InteractiveChecklist
+  docId="spaces-and-sandboxes"
+  lang="zh"
+  items={[
+    "掌握本机免费空间（1+3+100）、空间 Plus（$19+）与托管云空间（$49+）四档配置差异",
+    "熟悉 Space Network 跨机执行 spaces grep 与 spaces task 的工作方式",
+    "清楚 macOS Seatbelt、Linux bubblewrap/socat/setpriv 与 Windows 无沙盒的系统边界",
+    "了解生成带审批门槛的邀请链接并检查 machines seats 配额",
+  ]}
+/>

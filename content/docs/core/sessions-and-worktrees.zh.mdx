@@ -1,0 +1,113 @@
+---
+title: 11 Agent 并发、引导分叉与 Git Worktree
+description: 实战驾驭多会话独立进程并发、对话中途切换 Agent 与备用模型、运行中队列实时引导（含 v0.0.893 Pi 纠偏）、任意轮 Fork Tree 分叉、rewind-preview 代码回退与脏 Worktree 清理护栏。
+icon: GitBranch
+miraVersion: "0.0.893"
+updatedAt: "2026-12-14"
+readingTime: 8 分钟
+level: daily
+---
+
+<Callout type="info" title="v0.0.893 重点增强">
+在最新稳定版 `v0.0.893` 中，不仅可以在 **Pi 运行期间直接发送纠偏指令（无需等待本轮结束）**，侧栏还支持 **扁平对话视图 / 分组视图** 与 **Fork Tree 分叉树视图**，并默认把子智能体折叠归组在发起它的那一轮对话之下。
+</Callout>
+
+## 🎯 本节目标
+
+- 同时拉起多路独立进程会话并配合输入区一键 Git Worktree 物理隔离改动。
+- 熟练运用运行中排队（`queue steer / jump / recall`）、中途切 Agent 与备用模型。
+- 掌握分叉对比（`Fork Tree`）、安全代码回退（`rewind-preview` → `rewind-files`）和脏 Worktree 清理护栏。
+
+## 📋 前置条件
+
+- 已在 Mira 工作区侧边栏添加至少一个本地 Git 仓库。
+- 已配置好 2 个以上常用编码 CLI（例如 Claude Code、Codex、Pi）。
+
+## 🧪 并发、引导与 Worktree 交互模拟器
+
+<WorkflowSimulator lang="zh" />
+
+## 🛠️ 分步实操
+
+<Steps>
+  <Step>
+    ### 输入区一键 Worktree 与按 PR 状态分组
+
+    在新建对话输入区直接勾选 **Worktree** 开关，Mira 会从基线分支派生独立目录工作树；当你在侧栏切到按工作区/PR 分组时，可以一眼看出哪些 Worktree 对应 Open / Merged / Draft PR，并避免「目标分支已被另一个 Worktree 占用」导致的切换报错（`v0.0.850` 起支持弹窗直接跳转至占用该分支的 Worktree）。
+
+    ```bash
+    # 用 ui-cli 在独立 Worktree 中直接发起任务
+    "$HOME/.mirasim/bin/mirasim" ui-cli prompt \
+      --agent claude \
+      --cwd ~/code/my-app \
+      --worktree \
+      --branch feat/retry-queue \
+      --text "实现幂等重试队列并补齐单测"
+    ```
+  </Step>
+
+  <Step>
+    ### 中途切换 Agent、配置备用模型与运行中实时引导
+
+    - **对话中途切换 Agent**：写规划时用 Claude Code，写大段样板代码切 Codex 或 Kimi Code；Mira 会保留前 N 轮摘要继续推进，同时允许在 `Settings › Agents` 为每个 Agent 绑定备用模型（含本机已登录账号，`v0.0.889`）。
+    - **运行中排队与实时引导（Steer / Jump）**：任务跑在半路发现理解偏差，不必点击 Abort 重来——直接继续发消息加入队列，每条追加消息会分别获得独立回复（`v0.0.867`）；或通过 `queue steer` 立即注入正在运行的轮次（`v0.0.893` 已全面支持 Pi）。
+
+    ```bash
+    # 查看队列项编号并实时引导 / 插队 / 撤回
+    "$HOME/.mirasim/bin/mirasim" ui-cli queue --session sess_xxx
+    "$HOME/.mirasim/bin/mirasim" ui-cli queue steer --session sess_xxx --ref q_1
+    "$HOME/.mirasim/bin/mirasim" ui-cli queue jump --session sess_xxx --ref q_2
+    ```
+  </Step>
+
+  <Step>
+    ### 任意轮分叉（Fork Tree）与代码回退（Rewind）
+
+    当需要对比两套重构方案时，在某个已定稿轮次触发 **Fork**；若新思路失败想连对话带代码回到分叉前状态，务必先跑 `rewind-preview` 看清影响范围再恢复检查点：
+
+    ```bash
+    # 1. 从第 3 轮分叉出新会话（原会话毫发无损）
+    "$HOME/.mirasim/bin/mirasim" ui-cli session fork --session sess_xxx --at turn_3 --title "alt-zod-schema"
+
+    # 2. 干跑预览回退将裁剪哪些消息与文件
+    "$HOME/.mirasim/bin/mirasim" ui-cli session rewind-preview --session sess_xxx --turn turn_3
+
+    # 3. 确认无误后执行对话裁剪与 Agent 文件检查点回滚
+    "$HOME/.mirasim/bin/mirasim" ui-cli session rewind --session sess_xxx --at turn_3
+    "$HOME/.mirasim/bin/mirasim" ui-cli session rewind-files --session sess_xxx --turn turn_3
+    ```
+  </Step>
+
+  <Step>
+    ### 脏 Worktree 清理护栏与 `workspace upkeep`
+
+    <Callout type="warn" title="未提交改动会阻止随会话自动删除 Worktree">
+      如果在并行 Worktree 里留下了未提交文件（untracked 或 modified），删除对应会话时 Mira 会出于防丢数据保护机制**拒绝连带移除 Worktree 目录**。先用 `delete-info` 检查，再决定是 `git stash`、提交，还是集中做仓库保养。
+    </Callout>
+
+    ```bash
+    "$HOME/.mirasim/bin/mirasim" ui-cli session delete-info --session sess_xxx
+    "$HOME/.mirasim/bin/mirasim" ui-cli workspace upkeep --path ~/code/my-app
+    # 确认清单无误后再加 --apply 真正清理
+    "$HOME/.mirasim/bin/mirasim" ui-cli workspace upkeep --path ~/code/my-app --apply
+    ```
+  </Step>
+</Steps>
+
+## ⚠️ 常见错误与避坑
+
+- **只靠 `git branch -D` 删分支却忘了清理关联 Worktree**：已挂载在 Worktree 下的分支直接删会报 checkout 占用错误；优先通过 Mira 侧栏或 `ui-cli workspace worktree-remove` 移除。
+- **把「仅保留自己发起的对话」误当成对话丢失**：在会话栏勾选了「隐藏助手与自动化（Hide assistant & automated）」过滤开关后，Bot 派活和 Cron 产生的会话会暂时隐藏（`v0.0.851`）。
+
+## ✅ 本篇通关清单
+
+<InteractiveChecklist
+  docId="sessions-and-worktrees"
+  lang="zh"
+  items={[
+    "学会在新建输入区勾选 Worktree 并按 PR 状态分组管理并发分支",
+    "掌握运行中队列实时引导（queue steer）与对话中途切换 Agent",
+    "使用 session fork 派生分支实验并用 rewind-preview 验证代码回退",
+    "了解脏 Worktree 清理拦截机制并跑通 workspace upkeep 巡检",
+  ]}
+/>

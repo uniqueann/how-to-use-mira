@@ -1,0 +1,103 @@
+---
+title: 全端安装与 Orca / Conductor / CC Switch 迁移
+description: 覆盖 macOS、Windows、Linux、无头服务器 install.sh（含 SHA-256 校验与 install.md），强制登录引导奖励，以及 Orca / Conductor / T3 Code / OpenCode / CC Switch 无损迁移步骤。
+icon: Download
+miraVersion: "0.0.893"
+updatedAt: "2026-12-14"
+readingTime: 8 分钟
+level: beginner
+---
+
+<Callout type="info" title="依据 mira.pro/install.md（v0.0.893）实测整理">
+所有安装包均提供官方短链重定向与 `https://mira.pro/d/SHA256SUMS` 校验文件；无头服务器命令也可直接交给现有编码 Agent 照 `https://mira.pro/install.md` 自动探测环境安装。
+</Callout>
+
+## 🎯 本节目标
+
+- 用交互向导生成适配本机或远端服务器的校验安装命令。
+- 走通首次强制登录与 3 步「开始使用」引导（拿满 `5 + 10` 新手额度）。
+- 从 **Orca / Conductor / T3 Code / OpenCode / CC Switch** 平滑迁入且不破坏原配置。
+
+## 📋 前置条件
+
+- **macOS 13+**（Apple Silicon `arm64` 或 Intel `x64`）、**Windows 10 1809+**（`x64` / `arm64`）或 **Linux**（Ubuntu 22.04+ / 同代发行版，需 `glibc`，暂不支持 Alpine `musl`）。
+- 准备好至少一个登录账号（Apple / GitHub / Google / X / Passkey 或邮箱验证码）。
+
+## 🛠️ 交互式起手向导
+
+<MiraSetupWizard lang="zh" />
+
+## 🛠️ 分步实操
+
+<Steps>
+  <Step>
+    ### 全端下载路径与校验要点
+
+    | 运行环境 | 官方跳转短链 | 安装产物与 CLI 路径 |
+    | --- | --- | --- |
+    | macOS 13+ Apple Silicon (`arm64`) | `https://mira.pro/d/mac` | `/Applications/Mira.app` + `~/.mirasim/bin/mirasim` |
+    | macOS 13+ Intel (`x64`) | `https://mira.pro/d/mac-x64` | `/Applications/Mira.app` + `~/.mirasim/bin/mirasim` |
+    | Windows 10 1809+ (`x64` / `arm64`) | `https://mira.pro/d/win-x64` / `win-arm64` | `%LOCALAPPDATA%\Programs\Mira\Mira.exe` |
+    | Linux 桌面（AppImage / `.deb`） | `https://mira.pro/d/linux-appimage-x64` 等 | `~/Mira.AppImage`（可写路径以便自更新） |
+    | 无头服务器 / SSH / 云主机 | `curl -fsSL https://mira.pro/install.sh \| sh` | `~/.local/bin/mirasim` + 守护进程（默认 `:4939`） |
+    | 手机与平板 | `d/ios` · `d/ios-testflight` · `d/android` | iOS App Store / TestFlight · Android APK |
+
+    无头服务器常用参数（不要用 `sudo` 运行）：
+
+    ```bash
+    # 仅装服务不开启协作空间，且不自动弹窗
+    curl -fsSL https://mira.pro/install.sh | sh -s -- --no-attach --no-browser
+
+    # Windows PowerShell 无头环境（SSH 会话）
+    $env:MIRASIM_NO_BROWSER=1; irm https://mira.pro/install.ps1 | iex
+    ```
+  </Step>
+
+  <Step>
+    ### 首次登录与 3 步引导（5 + 10 额度）
+
+    desktop 客户端启动后首屏为**强制登录**（支持 Apple / GitHub / Google / X / Passkey / 邮箱验证码；**无法跳过登录直接进入本地模式**）。
+
+    登录后进入 3 步「开始使用」引导：
+    1. **安装 Top 3 编码 Agent**（如 Claude Code、Codex、Pi）。
+    2. **选择额度来源**：直连已有账号/API Key、一键跟随 `CC Switch`，或绑定 Mira Credits。
+    3. **勾选常用用途并选择起步界面**：从「会话」（开发者主力）或「消息」（协作派活）进入工作台。
+
+    完成 3 步引导后官方赠送 **5 额度**，填写邀请码可额外获赠 **10 额度**。
+  </Step>
+
+  <Step>
+    ### 从 Orca / Conductor / T3 Code / OpenCode / CC Switch 迁移
+
+    - **Orca / Conductor / T3 Code**：在工作台直接一键**只读导入**既有项目——不会移动或改写你原工具的仓库目录与配置文件，随时可切回原工具。
+    - **OpenCode**：无需搬迁配置或重新登录，Mira 会直连扫描现有 OpenCode 会话记录，并同步展示 OpenCode Go 的 5 小时/周/月额度限制（`v0.0.881`）。
+    - **`CC Switch`**：自 `v0.0.856` 起，打开 `设置 › 模型` 即可切换 **「跟随 CC Switch（Follow CC Switch）」**，也可以用命令行扫描导入他处配置好的 Provider：
+
+    ```bash
+    # 1. 验证本机安装与环境健康
+    "$HOME/.mirasim/bin/mirasim" doctor
+
+    # 2. 扫描其它工具里已有的 Provider 配置（先预览再导入）
+    "$HOME/.mirasim/bin/mirasim" ui-cli provider scan
+    ```
+  </Step>
+</Steps>
+
+## ⚠️ 常见错误与避坑
+
+- **Linux 桌面把 AppImage 放在只读目录**：AppImage 自更新时会原地替换文件，请务必放到 `$HOME/Mira.AppImage` 等用户可写目录。
+- **桌面版已安装又在命令行跑 `install.sh`**：`install.sh` 检测到已有桌面版 Mira 时会主动中止——如果装了桌面版想开协作空间，直接在桌面 App 里打开「将此电脑设为协作空间」开关即可。
+- **旧版 `Mirasim.app` 用户重复安装**：`v0.0.859–0.0.863` 已自动原地更名并迁移 `/Applications/Mirasim.app` 至 `Mira.app`，旧配置目录 `~/.mirasim/` 为保持兼容继续沿用。
+
+## ✅ 本篇通关清单
+
+<InteractiveChecklist
+  docId="install-and-migrate"
+  lang="zh"
+  items={[
+    "使用对应平台的官方短链完成安装并核验 SHA-256 校验值",
+    "执行 mirasim doctor 与 mirasim agents 确认本机环境健康",
+    "完成首次登录与 3 步引导并确认已有可用额度或本地账号",
+    "完成 Orca / Conductor / OpenCode / CC Switch 的只读导入或配置扫描",
+  ]}
+/>

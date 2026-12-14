@@ -1,0 +1,413 @@
+'use client';
+
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useI18n } from 'fumadocs-ui/contexts/i18n';
+import { Check, Copy, Keyboard, Laptop, Monitor, Search, Shield, Terminal, Workflow, X } from 'lucide-react';
+
+export interface MiraCheatSheetExplorerProps {
+  lang?: 'zh' | 'en';
+}
+
+type Platform = 'mac' | 'win';
+type CategoryId = 'all' | 'mirasim' | 'uicli' | 'shortcuts' | 'privacy';
+
+interface ExplorerItem {
+  id: string;
+  category: Exclude<CategoryId, 'all'>;
+  title: { zh: string; en: string };
+  description: { zh: string; en: string };
+  shortcut?: { mac: string[]; win: string[] };
+  commands?: string[];
+  badge?: { zh: string; en: string };
+}
+
+const CATEGORIES: { id: CategoryId; label: { zh: string; en: string } }[] = [
+  { id: 'all', label: { zh: '全部', en: 'All' } },
+  { id: 'mirasim', label: { zh: 'mirasim 基础 CLI', en: 'mirasim Core CLI' } },
+  { id: 'uicli', label: { zh: 'ui-cli 编排控制', en: 'ui-cli Automation' } },
+  { id: 'shortcuts', label: { zh: '工作台交互与快捷键', en: 'Workspace & Shortcuts' } },
+  { id: 'privacy', label: { zh: '隐私开关与诊断', en: 'Privacy & Diagnostics' } },
+];
+
+const ITEMS: ExplorerItem[] = [
+  {
+    id: 'cli-doctor',
+    category: 'mirasim',
+    title: { zh: '环境体检与支持包打包', en: 'Health Check & Support Bundle' },
+    description: {
+      zh: '核对客户端、CLI 依赖、认证状态及日志，--bundle 可打包本地诊断包（不含密钥）。',
+      en: 'Check installation, configs, and recording status; --bundle creates a redacted local zip.',
+    },
+    commands: ['mirasim doctor', 'mirasim doctor --bundle'],
+  },
+  {
+    id: 'cli-agents-accounts',
+    category: 'mirasim',
+    title: { zh: 'Agent 列表与账号池切换', en: 'Agent Roster & Account Switching' },
+    description: {
+      zh: '查看本机 11 原生 Agent 版本与更新状态，并将默认或自动轮换账号写入主机状态。',
+      en: 'Inspect installed agents and manage account pool rotation.',
+    },
+    commands: ['mirasim agents', 'mirasim accounts', 'mirasim accounts use <id>'],
+  },
+  {
+    id: 'cli-relay',
+    category: 'mirasim',
+    title: { zh: '本地自有 vs 云端 Credits 路由切换', en: 'Switch Local Own vs Cloud Relay Mode' },
+    description: {
+      zh: 'local 模式完全直连原厂或本地模型（$0）；cloud 模式使用 Mira Credits 实时竞价中继。',
+      en: 'Toggle between direct own-account local mode ($0) and Mira Platform Credits relay.',
+    },
+    commands: ['mirasim relay', 'mirasim relay mode local', 'mirasim relay mode cloud'],
+  },
+  {
+    id: 'cli-serve-ssh',
+    category: 'mirasim',
+    title: { zh: '无头服务与 SSH 隧道连接', en: 'Headless Serve & SSH Tunnel' },
+    description: {
+      zh: '在远程主机以默认 4939 端口启动 Web 工作台与 IM 通道，或通过 SSH 隧道安全挂接本机。',
+      en: 'Run headless workbench on :4939 (or bind loopback for SSH tunneling).',
+    },
+    commands: ['mirasim serve --host 127.0.0.1 --port 4939 --no-open', 'mirasim ssh <user@host>'],
+  },
+  {
+    id: 'uicli-prompt-steer',
+    category: 'uicli',
+    title: { zh: '无头拉起 Worktree 会话与运行中纠偏', en: 'Start Worktree Session & Live Steer' },
+    description: {
+      zh: '面向 CI 与脚本的 JSON 控制命令：在独立分支启动任务并在运行中直接 Steer 注入指令。',
+      en: 'Scriptable JSON twin of the desktop app for worktree turns and live queue steering.',
+    },
+    commands: [
+      'mirasim ui-cli prompt --agent claude --cwd ~/code/app --worktree --text "review diff"',
+      'mirasim ui-cli queue steer --session <key> --ref <ref>',
+    ],
+    badge: { zh: 'v0.0.893', en: 'v0.0.893' },
+  },
+  {
+    id: 'uicli-fork-rewind',
+    category: 'uicli',
+    title: { zh: '分叉实验与干跑代码回退', en: 'Fork Session & Dry-Run File Rewind' },
+    description: {
+      zh: '保留原会话分叉新分支，回退前先用 rewind-preview 预览文件与消息影响范围。',
+      en: 'Fork cleanly at any turn and preview file checkpoints before rewinding.',
+    },
+    commands: [
+      'mirasim ui-cli session fork --session <key> --at <turn>',
+      'mirasim ui-cli session rewind-preview --session <key> --turn <turn>',
+    ],
+  },
+  {
+    id: 'uicli-config-tree',
+    category: 'uicli',
+    title: { zh: '声明式设置树（点路径读取与下发）', en: 'Declarative Config Tree' },
+    description: {
+      zh: '用 dot-path 批量读取、试运行（--dry-run）或应用整个工作台的设置树 JSON。',
+      en: 'Inspect or apply every Settings toggle declaratively with dot-paths and JSON trees.',
+    },
+    commands: [
+      'mirasim ui-cli config paths',
+      'mirasim ui-cli config set relay.mode=cloud agents.claude.effort=high --dry-run',
+    ],
+  },
+  {
+    id: 'uicli-traffic-schedule',
+    category: 'uicli',
+    title: { zh: '5 维用量账本与 Cron 自动化', en: 'Traffic Ledger & Cron Automations' },
+    description: {
+      zh: '按 Agent/模型/渠道分组统计费用与缓存，或添加纯 Shell 命令夜间巡检任务。',
+      en: 'Audit per-call usage across routes or register deterministic --command cron jobs.',
+    },
+    commands: [
+      'mirasim ui-cli traffic --days 7 --group-by agent',
+      'mirasim ui-cli schedule add --cwd ~/code/app --name audit --cron "0 2 * * *" --command "npm run build"',
+    ],
+  },
+  {
+    id: 'uicli-spaces-publish',
+    category: 'uicli',
+    title: { zh: '跨机 Space Network 与公开空间发布', en: 'Space Network & Public Publishing' },
+    description: {
+      zh: '在最多 10 台互联设备间搜索代码与派活，或校验并提交静态页/服务至公开空间（0 抽成）。',
+      en: 'Run grep/tasks across linked machines or check and submit public space items.',
+    },
+    commands: [
+      'mirasim ui-cli spaces task --on build-linux --agent claude --prompt "run tests"',
+      'mirasim publish check && mirasim publish submit --wait',
+    ],
+  },
+  {
+    id: 'ui-search-new-pane',
+    category: 'shortcuts',
+    title: { zh: '全文搜索对话与新开并行标签', en: 'Transcript Search & New Chat Pane' },
+    description: {
+      zh: '在工作台快速检索历史会话与文件，或直接新建并行对话窗格。',
+      en: 'Open command search across transcripts or spawn a new session pane.',
+    },
+    shortcut: { mac: ['⌘', 'K'], win: ['Ctrl', 'K'] },
+    commands: ['mirasim ui-cli session new --cwd ~/code/app'],
+  },
+  {
+    id: 'ui-tab-suggest-btw',
+    category: 'shortcuts',
+    title: { zh: 'Tab 下一条建议与 /btw 旁路提问', en: 'Tab Next-Message & /btw Side Question' },
+    description: {
+      zh: '输入区按 Tab 触发下一步提示词建议（v0.0.851）；输入 /btw 可不打断主线插入旁路疑问。',
+      en: 'Press Tab for suggested follow-ups or type /btw for side questions in Codex/Antigravity.',
+    },
+    shortcut: { mac: ['Tab'], win: ['Tab'] },
+  },
+  {
+    id: 'ui-zoom-scale',
+    category: 'shortcuts',
+    title: { zh: '80%–200% 全局字号缩放与鼠标侧键', en: '80%–200% UI Scale & Mouse Navigation' },
+    description: {
+      zh: '桌面端支持 80% 到 200% 无级字号调节（v0.0.891）与鼠标侧键页面前进/后退（v0.0.880）。',
+      en: 'Scale desktop UI typography 80%–200% and navigate back/forward via mouse side buttons.',
+    },
+  },
+  {
+    id: 'privacy-record-off',
+    category: 'privacy',
+    title: { zh: '彻底关闭本地元数据采集三件套', en: 'Disable Local Metadata Recording' },
+    description: {
+      zh: '除 AFV 本机直连外，设置环境变量或新建 capture.off 标记文件即可彻底停止本地用量记录。',
+      en: 'Turn off local metadata-only usage recording via env var, flag file, or Settings toggle.',
+    },
+    commands: ['export MIRASIM_RECORD=0', 'touch "$HOME/.mirasim/capture.off"'],
+    badge: { zh: '隐私红线', en: 'Privacy' },
+  },
+  {
+    id: 'privacy-egress-probe',
+    category: 'privacy',
+    title: { zh: '中继网络出口诊断与沙盒依赖检查', en: 'Relay Egress Probe & Sandbox Check' },
+    description: {
+      zh: '测量主机到 Mira 平台边缘节点的连通状况；Linux 沙盒排错请核查 bwrap / socat / setpriv。',
+      en: 'Probe host connectivity to relay edge and verify Linux bubblewrap/socat/setpriv.',
+    },
+    commands: ['mirasim ui-cli egress', 'which bwrap socat setpriv'],
+  },
+];
+
+async function copyCmd(text: string): Promise<boolean> {
+  try {
+    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // ignore
+  }
+  return false;
+}
+
+export function MiraCheatSheetExplorer({ lang }: MiraCheatSheetExplorerProps) {
+  const { locale } = useI18n();
+  const resolvedLang: 'zh' | 'en' = lang ?? (locale === 'en' ? 'en' : 'zh');
+  const isZh = resolvedLang === 'zh';
+
+  const [platform, setPlatform] = useState<Platform>('mac');
+  const [category, setCategory] = useState<CategoryId>('all');
+  const [query, setQuery] = useState('');
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return ITEMS.filter((item) => {
+      if (category !== 'all' && item.category !== category) return false;
+      if (!q) return true;
+      const haystack = [
+        item.title.zh,
+        item.title.en,
+        item.description.zh,
+        item.description.en,
+        ...(item.commands ?? []),
+      ]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [category, query]);
+
+  const handleCopy = async (id: string, cmd: string) => {
+    const ok = await copyCmd(cmd);
+    if (ok) {
+      setCopiedId(id);
+      if (timerRef.current) clearTimeout(timerRef.current);
+      timerRef.current = setTimeout(() => setCopiedId(null), 1600);
+    }
+  };
+
+  return (
+    <div className="mira-card not-prose my-6 overflow-hidden shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-fd-border bg-fd-muted/55 px-4 py-3.5 sm:px-5">
+        <div className="flex items-center gap-2">
+          <Keyboard className="size-4 text-fd-primary" />
+          <span className="text-sm font-semibold text-fd-foreground sm:text-base">
+            {isZh ? 'Mira 命令、ui-cli 与快捷键交互速查器' : 'Mira CLI, ui-cli & Shortcut Explorer'}
+          </span>
+        </div>
+
+        <div className="inline-flex rounded-lg border border-fd-border bg-fd-card p-0.5 text-xs">
+          <button
+            type="button"
+            onClick={() => setPlatform('mac')}
+            className={`inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1 font-medium ${
+              platform === 'mac' ? 'mira-cta' : 'text-fd-muted-foreground'
+            }`}
+          >
+            <Laptop className="size-3" />
+            <span>macOS</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setPlatform('win')}
+            className={`inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1 font-medium ${
+              platform === 'win' ? 'mira-cta' : 'text-fd-muted-foreground'
+            }`}
+          >
+            <Monitor className="size-3" />
+            <span>Win / Linux</span>
+          </button>
+        </div>
+      </div>
+
+      <div className="space-y-3 border-b border-fd-border bg-fd-card p-4 sm:p-5">
+        <div className="relative">
+          <Search className="pointer-events-none absolute top-2.5 left-3 size-4 text-fd-muted-foreground" />
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={
+              isZh
+                ? '输入关键词过滤，例如：steer、fork、traffic、bubblewrap、egress、relay...'
+                : 'Filter commands & shortcuts (e.g. steer, fork, traffic, bubblewrap, egress)...'
+            }
+            className="w-full rounded-lg border border-fd-border bg-fd-background py-2 pr-9 pl-9 text-xs text-fd-foreground placeholder:text-fd-muted-foreground focus:border-fd-primary focus:outline-none sm:text-sm"
+          />
+          {query ? (
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              aria-label={isZh ? '清空搜索' : 'Clear search'}
+              className="absolute top-2.5 right-2.5 cursor-pointer text-fd-muted-foreground hover:text-fd-foreground"
+            >
+              <X className="size-4" />
+            </button>
+          ) : null}
+        </div>
+
+        <div className="flex flex-wrap gap-1.5">
+          {CATEGORIES.map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => setCategory(cat.id)}
+              className={`cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
+                category === cat.id
+                  ? 'border-fd-primary bg-fd-primary/15 text-fd-primary'
+                  : 'border-fd-border bg-fd-muted/45 text-fd-muted-foreground hover:text-fd-foreground'
+              }`}
+            >
+              {isZh ? cat.label.zh : cat.label.en}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="divide-y divide-fd-border">
+        {filtered.map((item) => {
+          const Icon =
+            item.category === 'uicli'
+              ? Workflow
+              : item.category === 'privacy'
+                ? Shield
+                : Terminal;
+          const keys = item.shortcut
+            ? platform === 'mac'
+              ? item.shortcut.mac
+              : item.shortcut.win
+            : null;
+          const copyTarget = item.commands?.[0];
+
+          return (
+            <div key={item.id} className="flex flex-col gap-2.5 p-4 sm:p-5">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Icon className="size-4 shrink-0 text-fd-primary" />
+                  <h4 className="text-sm font-semibold text-fd-foreground">
+                    {isZh ? item.title.zh : item.title.en}
+                  </h4>
+                  {item.badge ? (
+                    <span className="rounded-full border border-fd-primary/30 bg-fd-primary/10 px-2 py-0.5 font-mono text-[10px] font-medium text-fd-primary">
+                      {isZh ? item.badge.zh : item.badge.en}
+                    </span>
+                  ) : null}
+                </div>
+
+                {keys ? (
+                  <div className="flex items-center gap-1">
+                    {keys.map((k) => (
+                      <kbd
+                        key={k}
+                        className="rounded border border-fd-border bg-fd-muted px-2 py-0.5 font-mono text-xs font-semibold text-fd-foreground"
+                      >
+                        {k}
+                      </kbd>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+
+              <p className="text-xs leading-relaxed text-fd-muted-foreground sm:text-sm">
+                {isZh ? item.description.zh : item.description.en}
+              </p>
+
+              {item.commands && item.commands.length > 0 ? (
+                <div className="flex flex-col gap-1.5 rounded-lg border border-fd-border bg-[#161616] p-3 font-mono text-xs text-[#ECEBE7]">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="space-y-1 overflow-x-auto">
+                      {item.commands.map((cmd) => (
+                        <div key={cmd} className="break-all">
+                          {cmd}
+                        </div>
+                      ))}
+                    </div>
+                    {copyTarget ? (
+                      <button
+                        type="button"
+                        onClick={() => handleCopy(item.id, item.commands!.join('\n'))}
+                        aria-label={isZh ? '复制命令' : 'Copy command'}
+                        className="shrink-0 cursor-pointer rounded border border-white/15 bg-white/8 px-2 py-1 text-[11px] text-[#ECEBE7] hover:bg-white/15"
+                      >
+                        {copiedId === item.id ? (
+                          <Check className="size-3.5 text-[#7FC29A]" />
+                        ) : (
+                          <Copy className="size-3.5" />
+                        )}
+                      </button>
+                    ) : null}
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          );
+        })}
+
+        {filtered.length === 0 ? (
+          <div className="p-8 text-center text-xs text-fd-muted-foreground">
+            {isZh ? '没有匹配的命令或快捷键，试试清空筛选条件。' : 'No matching entries found.'}
+          </div>
+        ) : null}
+      </div>
+    </div>
+  );
+}

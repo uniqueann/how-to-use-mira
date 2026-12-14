@@ -1,0 +1,88 @@
+---
+title: Spaces Tiering & Seatbelt / bubblewrap Sandboxes
+description: Compare free local E2EE spaces (1+3+100), Spaces Plus ($19+/mo with 10-machine Space Network and sandboxing), and Managed Cloud Spaces ($49+/mo Linux/Apple Silicon), plus macOS Seatbelt, Linux bubblewrap deps, and Windows limits.
+icon: Shield
+miraVersion: "0.0.893"
+updatedAt: "2026-12-14"
+readingTime: 7 min
+level: daily
+---
+
+<Callout type="warn" title="Important Regional & OS Sandbox Facts">
+1. Official docs state **team spaces are not yet available in mainland China, Hong Kong, or Macau** (local single-user Workbench runs unaffected).
+2. **Windows does not currently support workspace sandboxes**; Linux sandboxing requires `root` to install `bubblewrap`, `socat`, and `setpriv`.
+</Callout>
+
+## 🎯 Objectives
+
+- Choose accurately among **Free Local E2EE Space**, **Spaces Plus (`$19+/space/mo`)**, and **Managed Cloud Spaces (`$49+/mo`)**.
+- Orchestrate up to **10 machines** across **Space Network** with `ui-cli spaces`.
+- Verify OS sandbox prerequisites on macOS (Seatbelt), Linux (`bubblewrap`), and Windows.
+
+## 📋 Prerequisites
+
+- Mira desktop or headless `install.sh` running on one or more hosts.
+- `sudo` / `root` access if configuring Linux workspace sandboxes.
+
+## 🛠️ Step-by-Step
+
+<Steps>
+  <Step>
+    ### Space Tier Comparison
+
+    | Dimension | Free Local Space | Spaces Plus (`$19+/space/mo`) | Managed Cloud Space (`$49+/mo`) |
+    | --- | --- | --- | --- |
+    | **Host** | Your own laptop/desktop | Your host + Space Network | Always-on Mira cloud VM/Mac |
+    | **Specs** | E2EE relay · **Owner + 3 collaborators + 100 observers** | **6 seats**, **Space Network**, per-workspace sandboxing & publish | Linux `2C4G / 4C8G / 8C16G` or **Apple Silicon `10C16G` macOS** |
+    | **Best For** | Personal cross-device continuation | Multi-machine fleets (up to 10) & team permissions | 24/7 lid-closed runs & isolated team cloud |
+
+    ```bash
+    "$HOME/.mirasim/bin/mirasim" ui-cli machines list
+    "$HOME/.mirasim/bin/mirasim" ui-cli machines seats
+    "$HOME/.mirasim/bin/mirasim" ui-cli machines attach status
+    ```
+  </Step>
+
+  <Step>
+    ### Cross-Machine Space Network
+
+    ```bash
+    "$HOME/.mirasim/bin/mirasim" ui-cli spaces list
+    "$HOME/.mirasim/bin/mirasim" ui-cli spaces status
+    "$HOME/.mirasim/bin/mirasim" ui-cli spaces grep --on build-linux --pattern "TODO" --path ~/repo
+    "$HOME/.mirasim/bin/mirasim" ui-cli spaces task --on build-linux --agent claude --prompt "Run pytest and summarize failures"
+    ```
+  </Step>
+
+  <Step>
+    ### Sandbox Boundaries (macOS vs Linux vs Windows)
+
+    - **macOS**: Built-in **Seatbelt** sandbox works out of the box without extra packages.
+    - **Linux**: Requires `root` to install `bubblewrap`, `socat`, and `setpriv`:
+
+    ```bash
+    sudo apt-get update && sudo apt-get install -y bubblewrap socat util-linux
+    which bwrap socat setpriv
+    ```
+
+    - **Windows**: Workspace sandboxing is currently unavailable; delegate sensitive untrusted runs to a Linux host or Managed Cloud Space.
+  </Step>
+</Steps>
+
+## ⚠️ Common Pitfalls
+
+- **Missing `socat` on Linux**: Having `bwrap` without `socat` breaks sandboxed network bridging—verify all three binaries (`bwrap`, `socat`, `setpriv`).
+- **Unrestricted invite links**: Configure `--approval required` and `--max-joins` with `ui-cli machines link` before sharing space invites.
+
+## ✅ Mastery Checklist
+
+<InteractiveChecklist
+  docId="spaces-and-sandboxes"
+  lang="en"
+  items={[
+    "Compared Free Local Space (1+3+100), Spaces Plus ($19+), and Cloud Spaces ($49+)",
+    "Learned Space Network cross-machine commands (spaces grep & spaces task)",
+    "Verified OS sandbox boundaries: macOS Seatbelt vs Linux bubblewrap/socat/setpriv vs Windows",
+    "Reviewed machines seats and invite link approval controls",
+  ]}
+/>

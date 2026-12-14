@@ -1,0 +1,105 @@
+---
+title: 认识 Mira、AFV 隐私与 11 种 Agent
+description: 全面了解 Mira（原 Mirasim）的多人智能体工作台定位、AFV 本地明文落盘隐私边界、11 种原生 Coding Agent 矩阵，以及 14 篇实战路线图。
+icon: Compass
+miraVersion: "0.0.893"
+updatedAt: "2026-12-14"
+readingTime: 6 分钟
+level: beginner
+---
+
+<Callout type="info" title="非官方社区实战指南（已同步至 Mira v0.0.893）">
+本站是由开发者与 Vibe Coder 社区维护的**非官方实战手册**（共 **14 篇中英双语教程 / 28 篇 MDX**），与 Mirasim, Inc. / [mira.pro](https://mira.pro) 无官方隶属关系。重点补齐官网文档缺少的真实代码仓 SOP、计费回本测算、交互模拟器与踩坑清单。官方下载与原版说明请访问 [mira.pro](https://mira.pro)。
+</Callout>
+
+<LearningProgressBanner lang="zh" />
+
+## 🎯 本节目标
+
+- 理清 **Mira（2026-12-02 由 Mirasim 正式更名）** 与 IDE（Cursor）或单人 ADE（Orca）的差异。
+- 明确 **AFV（Agentic File Virtualization）** 本地落盘隐私边界与不上传代码的前提条件。
+- 掌握 Mira 原生托管的 **11 种编码 Agent** 定位、适用场景与迁移红利。
+- 预览全站 5 大模块 14 篇教程路线图。
+
+## 📋 前置条件
+
+- 已有至少一个 Git 代码仓（单仓或多项目目录均可）。
+- 已注册或准备使用 Claude Code、Codex、OpenCode、Kimi Code、DeepSeek Harness（DSH）等任一 CLI 代理，或准备直接使用 Mira Credits（可选 `$10` 起充）。
+
+## 🛠️ 分步实操
+
+<Steps>
+  <Step>
+    ### 认识 Mira：零侵入原版多 Agent + AFV 本地落盘
+
+    Mira 并不魔改或阉割你电脑里的 CLI 代理——它通过原生命令或协议拉起原版 **Claude Code、Codex、Pi 等 11 种 Agent**，并用 **AFV（Agentic File Virtualization）** 把会话转录与工作区文件全部以明文普通文件留在你自己的磁盘上（随时可复制、迁移或删库跑路，零厂商锁定）。
+
+    ```bash
+    # 查看本机已安装的 Mira CLI 版本与 Agent 状态
+    "$HOME/.mirasim/bin/mirasim" version
+    "$HOME/.mirasim/bin/mirasim" agents
+    ```
+  </Step>
+
+  <Step>
+    ### 划清数据与隐私边界：本地 `$0` vs 平台中继
+
+    <Callout type="warn" title="只有走 Mira Credits 或托管云空间才会经过平台服务器">
+      当你在本机使用 **自有订阅账号**、**BYO API Key** 或 **本地 Ollama / mlx-lm**（`relay mode local`）时，工作区文件与对话留在本机磁盘，模型请求直接发往原厂供应商或本地端口，**不经过 Mira 中继服务器**，也不会被用于模型训练。仅当你切换为 **Mira Credits** 云端竞价路线或使用托管云空间时，流量才经过平台中继。
+    </Callout>
+
+    如果你希望在开发机上彻底关闭本地元数据记录（仅记录状态码/耗时/字节数，不存消息正文）：
+
+    ```bash
+    export MIRASIM_RECORD=0
+    touch "$HOME/.mirasim/capture.off"
+    ```
+  </Step>
+
+  <Step>
+    ### 11 种原生编码 Agent 矩阵
+
+    | Agent 名称 | 典型擅长方向 | Mira 原生增强 | 能否驱动 Mira Bot |
+    | --- | --- | --- | --- |
+    | **Claude Code** | 复杂重构、多文件架构演进 | 多号自动轮换、`/context` 检视 | 支持（推荐底座） |
+    | **Codex** | 高速代码修改、单元测试生成 | 多号轮换、API Key 与重置兑换 | 支持（推荐底座） |
+    | **Pi** | 轻量高效长程对话与脚本执行 | `v0.0.893` 运行中实时纠偏 | 仅作会话/自定义助手 |
+    | **Kimi Code** | 中文文档、长上下文代码库解读 | 与其余 Agent 混跑与中途切换 | 仅作会话/自定义助手 |
+    | **DSH (DeepSeek Harness)** | 高性价比推理与算法补全 | 支持绑定多个 DeepSeek API Key | 仅作会话/自定义助手 |
+    | **Antigravity (`agy`)** | 深度工程任务与 ACP 集成 | 支持 `/btw` 旁路提问 | 仅作会话/自定义助手 |
+    | **OpenCode** | 多模型自由路由与本地调试 | 免搬配置直连原会话与用量追踪 | 仅作会话/自定义助手 |
+    | **Qwen Code / ZCode / Grok Build / CodeBuddy Code** | 各自模型生态与特定语言栈 | 统一会话视图、Worktree 与备用模型 | 仅作会话/自定义助手 |
+  </Step>
+
+  <Step>
+    ### 横向选型：Mira vs Orca vs Cursor vs Conductor
+
+    | 对比维度 | Mira (`v0.0.893`) | Orca | Cursor | Conductor |
+    | --- | --- | --- | --- | --- |
+    | **核心形态** | 多人智能体工作台（桌面 + Web + 手机 + Bot） | 开源单人 ADE（桌面 + Worktree） | AI 代码编辑器（IDE） | 早期多 Agent 封装 |
+    | **原生 Agent 覆盖** | 11 种原生 CLI 混跑与中途切换 | 20+ CLI 聚合 | 内置面板为主 | 有限闭源封装 |
+    | **计费与省钱模式** | 本地自有号 `$0` + 可选 `2×–10×` Credits 竞价 | MIT 免费，纯自带账号 | 付费订阅 + 内置额度 | 进入退场维护期 |
+    | **协同与扩展** | 频道/DM + Mira Bot + 35 平台 Live Data + 空间应用 | `orca.yaml` + Keychain + 插件 | IDE 扩展生态 | 仅单人本地工作区 |
+
+    如果你是独立开发者且已有顺手的编辑器：把 **Cursor / Neovim** 留作手写微调，把 **Mira** 作为多路并行任务、账号自动轮换、`/goal` 长程推进和手机端远程审批的总控台。
+  </Step>
+</Steps>
+
+## ⚠️ 常见错误与避坑
+
+- **误以为本地跑自己的 Claude 也要花钱**：本地自有订阅和 BYO Key 运行完全 `$0`（无需购买个人 Plus）。
+- **在 Mira Bot 里找 Kimi / Pi 做总协调**：Mira Bot 作为频道协调器，底层目前**只支持 Claude Code 或 Codex**（其它 Agent 可作为独立会话或具名助手执行具体任务）。
+- **忘记看区域限制**：官网在文档首屏明确标注——**团队空间目前暂未对中国大陆、香港和澳门开放**（本机免费工作台仍可在本地独立使用）。
+
+## ✅ 本篇通关清单
+
+<InteractiveChecklist
+  docId="index"
+  lang="zh"
+  items={[
+    "理解 Mira（原 Mirasim）的 11 种原生 Agent 与 AFV 本地明文落盘原理",
+    "分清本地自有账号直连（$0）与 Mira Credits 云端竞价中继的隐私边界",
+    "掌握关闭本地元数据采集的两项方法（MIRASIM_RECORD=0 与 ~/.mirasim/capture.off）",
+    "确认自己机器属于全新起手还是从 Orca / Conductor / OpenCode 迁移",
+  ]}
+/>

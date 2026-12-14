@@ -1,0 +1,90 @@
+---
+title: 7 Views, Workspace Git Graph & Turn Island
+description: Navigate Mira's 7 main views, clone workspaces straight from pasted Git URLs, inspect commit branch graphs and AI diffs, pan the infinite Panorama canvas, annotate HTML previews, and answer approvals via macOS Turn Island.
+icon: LayoutGrid
+miraVersion: "0.0.893"
+updatedAt: "2026-12-14"
+readingTime: 7 min
+level: daily
+---
+
+<Callout type="info" title="Recent UI & Workspace Upgrades (v0.0.863 – v0.0.891)">
+Mira Workbench provides **7 primary views + a reorderable right bar** (`v0.0.886`), paste-to-clone Git URLs (`v0.0.883`), a visual Git branch graph (`v0.0.863`), an infinite **Panorama** canvas (`v0.0.868`), HTML preview region annotations (`v0.0.880`), and `80%–200%` UI text scaling (`v0.0.891`).
+</Callout>
+
+## 🎯 Objectives
+
+- Navigate all **7 primary views** and the customizable **right bar** tools.
+- Configure multi-folder workspaces, paste-to-clone Git repos, inspect commit graphs, and review session diffs.
+- Use **macOS Turn Island** to answer agent permission prompts without switching windows.
+
+## 📋 Prerequisites
+
+- Installed Mira desktop app (Turn Island is macOS-specific).
+- At least one local repo or remote Git URL ready to clone.
+
+## 🛠️ Step-by-Step
+
+<Steps>
+  <Step>
+    ### The 7 Primary Views & Right Bar
+
+    | View | Engineering Purpose | Pro Tip |
+    | --- | --- | --- |
+    | **1. Messages** | Lobby, channels, DMs & threads for `@Mira Bot` delegation | Anchor `chat comments` to specific tool calls |
+    | **2. Sessions** | Multi-CLI workspace with flat, folder & Fork Tree layouts | Sub-agents fold beneath their parent turn (`v0.0.881`) |
+    | **3. Issues (`T-1…`)** | List, Kanban, and table views linked to `/goal` | Two-way sync with GitHub, GitLab, Gitee & Gitea |
+    | **4. Files** | Deliverables & shared docs | External links support watermarks, copy protection & expiry |
+    | **5. Workspaces** | Multi-folder trees, Git commit graph, Diffs & PRs | Open Files/Git/Deliverables directly from sidebar (`v0.0.891`) |
+    | **6. Members** | Collaborators, named assistants & market | Assign dedicated account holders per member |
+    | **7. Automations** | Cron prompts & command jobs (`>= 10 min` cadence) | Optionally reuse one persistent session |
+
+    The **right bar** folds extra tools under *More* with drag-to-reorder synced across menus (`v0.0.886`), housing side messages/tasks, the **Panorama infinite canvas** (`v0.0.868`), remote desktop, and **localhost / HTML preview** with element selection comments (`v0.0.880`).
+  </Step>
+
+  <Step>
+    ### Paste-to-Clone & Read-Only Workspace Inspection
+
+    ```bash
+    "$HOME/.mirasim/bin/mirasim" ui-cli workspace clone \
+      --url https://github.com/uniqueann/how-to-use-mira.git \
+      --dir ~/vibecoding \
+      --shallow
+
+    "$HOME/.mirasim/bin/mirasim" ui-cli git --cwd ~/vibecoding/how-to-use-mira
+    "$HOME/.mirasim/bin/mirasim" ui-cli git edits --cwd ~/vibecoding/how-to-use-mira
+    ```
+  </Step>
+
+  <Step>
+    ### Git Branch Graph & Comfort Controls
+
+    - **Visual Git Graph (`v0.0.863`)**: Inspect branch lines, commits, and ahead/behind counts directly in the Git pane.
+    - **Cross-Repo Change Strip (`v0.0.850`)**: Below the composer, see every external repo or worktree modified by a turn and jump to its diff.
+    - **Scaling & Mouse Navigation**: Adjust UI text size from `80%` to `200%` (`v0.0.891`) and navigate back/forward with mouse side buttons (`v0.0.880`).
+  </Step>
+
+  <Step>
+    ### macOS Turn Island
+
+    While coding in your IDE or checking docs in another window, **macOS Turn Island** surfaces live approval requests and agent questions at the top of your screen so you can click **Allow** or reply without losing focus.
+  </Step>
+</Steps>
+
+## ⚠️ Common Pitfalls
+
+- **Screenshots for minor CSS bugs**: Use HTML preview element selection (`v0.0.880`) instead so the agent receives exact DOM/region annotations.
+- **Cluttered right bar**: Pin only your top 2 tools (e.g., Git + Preview) and keep Panorama under *More*.
+
+## ✅ Mastery Checklist
+
+<InteractiveChecklist
+  docId="views-workspace-and-island"
+  lang="en"
+  items={[
+    "Mapped all 7 primary views plus Panorama and localhost preview in the right bar",
+    "Cloned a workspace via pasted Git URL or ui-cli workspace clone",
+    "Inspected branch graphs and session edits via ui-cli git edits",
+    "Tested 80%–200% scaling and understand macOS Turn Island quick approvals",
+  ]}
+/>

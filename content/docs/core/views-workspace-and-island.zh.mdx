@@ -1,0 +1,96 @@
+---
+title: 7 大视图、工作区 Git 图谱与灵动岛
+description: 掌握 Mira 7 大主视图布局、工作区多源目录与粘贴 Git URL 直克隆、提交历史与分支线图谱、Diff 审查与右侧无限画布全景、HTML 预览批注及 macOS 灵动岛（Turn Island）。
+icon: LayoutGrid
+miraVersion: "0.0.893"
+updatedAt: "2026-12-14"
+readingTime: 7 分钟
+level: daily
+---
+
+<Callout type="info" title="近期工作区与界面重大更新（v0.0.863 – v0.0.891）">
+工作台现已升级为 **7 大主视图 + 可折叠右栏**，支持直接粘贴 Git 链接克隆建区（`v0.0.883`）、在 Git 面板直看分支提交图谱（`v0.0.863`）、无限画布「全景」（`v0.0.868`）、HTML 预览框选批注（`v0.0.880`），以及 `80%–200%` 桌面字体缩放与鼠标侧键前后导航。
+</Callout>
+
+## 🎯 本节目标
+
+- 熟练穿梭 Mira **7 大主视图** 与 **右侧栏四大工具区**。
+- 在 **工作区** 完成多源目录配置、粘贴 Git URL 直克隆、Git 图谱排查与 Diff 审阅。
+- 用 **macOS 灵动岛（Turn Island）** 在写代码或切走窗口时零打断秒回授权与提问。
+
+## 📋 前置条件
+
+- 已安装 Mira 桌面端（灵动岛为 macOS 专属特性）。
+- 本地已添加至少一个 Git 代码仓库，或准备好一个待克隆仓库 URL。
+
+## 🛠️ 分步实操
+
+<Steps>
+  <Step>
+    ### 7 大主视图与右栏布局地图
+
+    | 视图区域 | 开发者日常高频用途 | 实用技巧与 CLI 等效 |
+    | --- | --- | --- |
+    | **1. 消息（Messages）** | 大厅 / 频道 / DM / 话题，适合 `@Mira Bot` 派活 | 支持话题内 `chat comments` 锚定到某一轮工具调用 |
+    | **2. 会话（Sessions）** | 11 原生 Agent 主战区，查看历史、分叉树、子智能体 | 支持按会话/文件夹/扁平列表三种排序与折叠 |
+    | **3. 事项（Issues `T-1…`）** | 支持列表 / 看板 / 表格视图与 `/goal` 目标挂接 | 与 GitHub/GitLab/Gitee/Gitea Issue 双向同步 |
+    | **4. 文件（Files）** | 集中检索空间共享文档与交付物 | 交付文档支持设密码/水印/过期时间外链分享（`v0.0.873`） |
+    | **5. 工作区（Workspaces）** | 多源目录、文件树、Git 提交图谱、Diff 与 PR 审阅 | `v0.0.891` 起只要会话含改动即可在侧栏直开 Files / Git / Deliverables |
+    | **6. 成员（Members）** | 协作成员、自定义助手、助手市场 | owner/admin 可在此分配专属账号使用权 |
+    | **7. 自动化（Automations）** | 定时 Cron Prompt 与纯命令自动化巡检 | 最短 10 分钟粒度，可绑定既有会话续跑 |
+
+    **右侧栏** 折叠入口可拖放重排并跨菜单同步（`v0.0.886`），聚合了 **会话旁消息/助手事项**、**无限画布「全景（Panorama）」**（`v0.0.868` 支持缩放平移折叠多会话）、**远程桌面**、以及 **localhost 页面预览**（支持点击或框选 HTML 元素直接批注喂回 Agent，`v0.0.880`）。
+  </Step>
+
+  <Step>
+    ### 粘贴 Git 链接直克隆与多源工作区
+
+    自 `v0.0.883` 起不用再手动打开终端 `git clone` 后选目录——在新建工作区输入框直接粘贴 Git URL 即可克隆并建区；而且一个工作区允许绑定多个源码文件夹并指定主目录（`v0.0.854`）。
+
+    ```bash
+    # 等效 ui-cli 一键浅克隆建区
+    "$HOME/.mirasim/bin/mirasim" ui-cli workspace clone \
+      --url https://github.com/uniqueann/how-to-use-mira.git \
+      --dir ~/vibecoding \
+      --shallow
+
+    # 用只读命令行查看文件树、Git 分支图谱与会话实际改过的文件
+    "$HOME/.mirasim/bin/mirasim" ui-cli git --cwd ~/vibecoding/how-to-use-mira
+    "$HOME/.mirasim/bin/mirasim" ui-cli git edits --cwd ~/vibecoding/how-to-use-mira
+    ```
+  </Step>
+
+  <Step>
+    ### Git 图谱、Diff 审阅与桌面交互细节
+
+    - **Git 图谱（`v0.0.863`）**：Git 面板直接绘出分支线、提交历史与 `ahead/behind` 偏移，合并前不用再另开 Sourcetree。
+    - **跨仓变更提示（`v0.0.850`）**：每次对话在输入框下方自动标出本轮实际改了哪些其它仓库或 Worktree，点击直达 Diff。
+    - **桌面舒适度调节**：`v0.0.891` 起可在桌面端按滑块或精确输入 `80%–200%` 全局缩放字号，并支持鼠标侧键前进/后退页面（`v0.0.880`）。
+  </Step>
+
+  <Step>
+    ### macOS 灵动岛（Turn Island）：切走窗口也能秒答授权
+
+    当你把 Mira 切到后台全屏写代码或看浏览器时，若某个并发 Agent 弹出**权限审批**或**澄清提问**，macOS 屏幕顶部会浮出 **灵动岛（Turn Island）**：
+    - 直接在顶栏点击 **Allow / Skip / 回复短句**，无需打断当前应用窗口焦点；
+    - 配合 `v0.0.851` 全局 **Tab 下一条消息建议**，审完立刻继续下一轮追问。
+  </Step>
+</Steps>
+
+## ⚠️ 常见错误与避坑
+
+- **以为只有打开会话主界面才能看文件与产物**：`v0.0.891` 起在侧边栏看到任何含文件的会话，可以直接直开 Files / Git / Deliverables 面板。
+- **在 HTML 预览里截图贴给 Agent 导致定位失真**：直接用 `v0.0.880` 的 HTML 预览框选区域/元素批注，Agent 能拿到精确节点位置与样式上下文。
+
+## ✅ 本篇通关清单
+
+<InteractiveChecklist
+  docId="views-workspace-and-island"
+  lang="zh"
+  items={[
+    "认识 7 大主视图分工及右侧栏无限画布全景、localhost 预览入口",
+    "用粘贴 Git URL 或 ui-cli workspace clone 建立多源工作区",
+    "在 Git 面板查看分支提交图谱及 ui-cli git edits 会话改动清单",
+    "了解 macOS 灵动岛顶栏直答授权与 80%–200% 桌面缩放调节",
+  ]}
+/>

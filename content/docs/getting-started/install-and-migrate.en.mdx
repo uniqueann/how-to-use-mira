@@ -1,0 +1,94 @@
+---
+title: Install Everywhere & Migrate from Orca / Conductor
+description: Verified macOS, Windows, Linux, and headless install.sh setups with SHA-256 checksums, onboarding credit rewards, and lossless migration from Orca, Conductor, T3 Code, OpenCode, and CC Switch.
+icon: Download
+miraVersion: "0.0.893"
+updatedAt: "2026-12-14"
+readingTime: 8 min
+level: beginner
+---
+
+<Callout type="info" title="Verified Against mira.pro/install.md (v0.0.893)">
+Every official installer path redirects to the active stable binary and can be checked against `https://mira.pro/d/SHA256SUMS`. Coding agents can also install autonomously using `https://mira.pro/install.md`.
+</Callout>
+
+## 🎯 Objectives
+
+- Generate OS-specific, SHA-256 verified install commands with the interactive wizard.
+- Complete the mandatory sign-in and 3-step onboarding flow (`5 + 10` bonus credits).
+- Import projects from **Orca, Conductor, T3 Code, OpenCode, or CC Switch** without breaking existing configs.
+
+## 📋 Prerequisites
+
+- **macOS 13+** (`arm64` / `x64`), **Windows 10 1809+** (`x64` / `arm64`), or **Linux** (Ubuntu 22.04+ with `glibc`; Alpine `musl` is unsupported).
+- An account ready for sign-in (Apple, GitHub, Google, X, Passkey, or email verification code).
+
+## 🛠️ Interactive Setup Wizard
+
+<MiraSetupWizard lang="en" />
+
+## 🛠️ Step-by-Step
+
+<Steps>
+  <Step>
+    ### Download Matrix & Headless Flags
+
+    | Environment | Official Redirect | Binary & CLI Location |
+    | --- | --- | --- |
+    | macOS 13+ Apple Silicon | `https://mira.pro/d/mac` | `/Applications/Mira.app` & `~/.mirasim/bin/mirasim` |
+    | macOS 13+ Intel | `https://mira.pro/d/mac-x64` | `/Applications/Mira.app` & `~/.mirasim/bin/mirasim` |
+    | Windows 10 1809+ (`x64` / `arm64`) | `https://mira.pro/d/win-x64` / `win-arm64` | `%LOCALAPPDATA%\Programs\Mira\Mira.exe` |
+    | Linux Desktop | `https://mira.pro/d/linux-appimage-x64` / `deb` | `~/Mira.AppImage` (must be user-writable) |
+    | Headless Linux / macOS | `curl -fsSL https://mira.pro/install.sh \| sh` | `~/.local/bin/mirasim` (default `:4939`) |
+    | Mobile | `d/ios` · `d/ios-testflight` · `d/android` | App Store / TestFlight / Android APK |
+
+    Useful flags for headless boxes (never run as `sudo`):
+
+    ```bash
+    curl -fsSL https://mira.pro/install.sh | sh -s -- --no-attach --no-browser
+    ```
+  </Step>
+
+  <Step>
+    ### First Sign-In & 3-Step Onboarding (`5 + 10` Credits)
+
+    First launch enforces sign-in (Apple, GitHub, Google, X, Passkey, or email code—there is no offline skip button). Afterward, finish the 3-step onboarding:
+    1. Install your Top 3 coding CLIs (such as Claude Code, Codex, Pi).
+    2. Pick your initial billing route (own accounts, `CC Switch`, or Mira Credits).
+    3. Choose your workspace mode (`Sessions` for developers or `Messages` for team channels).
+
+    Completing onboarding grants **5 starter credits**, plus **10 additional credits** if you enter an invite code.
+  </Step>
+
+  <Step>
+    ### Lossless Migration Paths
+
+    - **Orca / Conductor / T3 Code**: One-click read-only import brings in workspaces without altering directories on disk.
+    - **OpenCode**: Direct attach to existing sessions plus OpenCode Go 5-hour/weekly/monthly usage tracking (`v0.0.881`).
+    - **`CC Switch`**: Toggle **Follow CC Switch** directly under `Settings > Models` (`v0.0.856+`), or scan existing endpoints via `ui-cli`:
+
+    ```bash
+    "$HOME/.mirasim/bin/mirasim" doctor
+    "$HOME/.mirasim/bin/mirasim" ui-cli provider scan
+    ```
+  </Step>
+</Steps>
+
+## ⚠️ Common Pitfalls
+
+- **Putting `Mira.AppImage` in a read-only folder**: Self-updates replace the AppImage binary in place, so store it in a user-writable directory like `$HOME/`.
+- **Running `install.sh` alongside the desktop app**: `install.sh` exits if Mira desktop is already installed; enable "Make it a collab space" directly in the desktop UI instead.
+- **`~/.mirasim/` directory naming**: Even after the Dec 2026 rename from Mirasim to Mira, CLI binaries and config files remain under `~/.mirasim/` for backward compatibility.
+
+## ✅ Mastery Checklist
+
+<InteractiveChecklist
+  docId="install-and-migrate"
+  lang="en"
+  items={[
+    "Installed Mira using the verified official redirect link and checked SHA-256 checksum",
+    "Verified environment health with mirasim doctor and mirasim agents",
+    "Completed mandatory sign-in and 3-step onboarding",
+    "Imported Orca / Conductor / OpenCode projects or scanned CC Switch providers",
+  ]}
+/>

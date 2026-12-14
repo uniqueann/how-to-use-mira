@@ -1,0 +1,98 @@
+---
+title: /goal 目标编排与 Cron 定时自动化
+description: 深入拆解 /goal 四阶段目标编排（对齐、确认、任务图看板、证据验收），Windows 平台不支持 Goal 看板的边界与替代策略，以及最短 10 分钟粒度的 Cron 提示词与纯命令行自动化。
+icon: Workflow
+miraVersion: "0.0.893"
+updatedAt: "2026-12-14"
+readingTime: 7 分钟
+level: daily
+---
+
+<Callout type="warn" title="平台边界：Windows 暂不支持 Goal 看板">
+根据 `mira.pro` 实测文档边界，**Windows 客户端当前暂不支持 `/goal` 任务图看板**；Windows 开发者可以使用「定时 Cron 自动化（`schedule`）」或配合远端 Linux / 托管云空间来运行 `/goal` 多阶段编排。
+</Callout>
+
+## 🎯 本节目标
+
+- 跑通 `/goal` 从目标对齐、计划确认、任务图并发执行到证据验收的完整闭环。
+- 学会将 Goal 挂接到频道或自动新建追踪频道（`v0.0.850`）。
+- 配置最短 **10 分钟** 执行一次的 Agent Cron 或纯 Shell 命令自动化（`--command`）。
+
+## 📋 前置条件
+
+- macOS、Linux 或云端 Mira 宿主环境（运行 `/goal` 看板）。
+- 明确一个可拆分成多个子任务并能生成测试/构建证据的开发目标。
+
+## 🛠️ 分步实操
+
+<Steps>
+  <Step>
+    ### `/goal` 四阶段编排生命周期
+
+    在会话输入区输入 `/goal <目标描述>` 后，Mira 不会立刻盲目改代码，而是严格走完四个受控阶段：
+    1. **目标对齐（Align）**：澄清成功标准、约束边界与不修改范围。
+    2. **计划确认（Confirm）**：生成带依赖关系的多节点任务图，等你拍板后开跑。
+    3. **任务图看板并发执行（Task Graph）**：自动关联事项（`T-1…`）并可把该 Goal 绑定到指定频道汇报进度（`v0.0.850`）。
+    4. **证据验收（Evidence Acceptance）**：要求提供测试输出、构建日志、截图或 Diff 链接作为完成证据，未过门禁可退回重做。
+  </Step>
+
+  <Step>
+    ### 定时 Cron 自动化（Agent 任务 vs 纯命令任务）
+
+    在「自动化（Automations）」页面或使用 `mirasim ui-cli schedule`，可创建两类周期任务（官方建议最短调度周期 **10 分钟**）：
+
+    ```bash
+    # 1. Agent 定时任务：每 30 分钟检查最近失败的单测与 PR 状态（复用固定会话）
+    "$HOME/.mirasim/bin/mirasim" ui-cli schedule add \
+      --cwd ~/code/my-app \
+      --name "ci-watch" \
+      --title "半小时 CI 巡检" \
+      --cron "*/30 * * * *" \
+      --agent claude \
+      --reuse-session \
+      --prompt "检查最近一次 CI 报错并总结改动建议，不要直接 push"
+
+    # 2. 纯 Shell 命令自动化（不消耗任何模型 Token）
+    "$HOME/.mirasim/bin/mirasim" ui-cli schedule add \
+      --cwd ~/code/my-app \
+      --name "nightly-audit" \
+      --cron "0 2 * * *" \
+      --command "npm audit --audit-level=high && npm run build"
+    ```
+  </Step>
+
+  <Step>
+    ### 立即试跑、归档与移动端联动
+
+    ```bash
+    # 列出所有自动化及下次触发时间
+    "$HOME/.mirasim/bin/mirasim" ui-cli schedule
+
+    # 立即手动触发一次（忽略时钟），记录触发备注
+    "$HOME/.mirasim/bin/mirasim" ui-cli schedule run --name "ci-watch" --note "发版前手动复检"
+
+    # 临时下线归档（保留本地配置但关闭定时触发）
+    "$HOME/.mirasim/bin/mirasim" ui-cli schedule archive --id sched_xxx
+    ```
+
+    自 `v0.0.856` 起，在 iOS / Android 手机端打开 Automations 点击任一任务，即可直接跳入它绑定的底层对话上下文查看详情。
+  </Step>
+</Steps>
+
+## ⚠️ 常见错误与避坑
+
+- **把每分钟都要扫的脚本塞给 `--prompt`**：纯命令巡检（如 `git fetch`、`npm audit`、磁盘检查）务必用 `--command`，完全不经过模型、零 Token 消耗且不占位。
+- **Cron 高频死循环触发**：除监控必要场景外，遵循最短 10 分钟间隔习惯，并搭配 `--reuse-session` 避免每轮新建几十个散落会话。
+
+## ✅ 本篇通关清单
+
+<InteractiveChecklist
+  docId="goals-and-automations"
+  lang="zh"
+  items={[
+    "走通一次 /goal 对齐 → 确认 → 任务图看板 → 证据验收四阶段流程",
+    "了解 Windows 暂不支持 Goal 看板的限制及远端/Cron 替代方式",
+    "用 ui-cli schedule add 创建一条周期至少 10 分钟的 Agent 或 --command 任务",
+    "学会用 schedule run 手动预演并用 schedule archive 安全下线自动化",
+  ]}
+/>

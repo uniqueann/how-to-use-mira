@@ -1,0 +1,113 @@
+---
+title: 多账号轮换、BYO Key 与 Mira Credits 控本
+description: 彻底搞懂 Mira 三大互不自动回落的计费源、Claude/Codex/Antigravity 多账号按缓存与重置倒计时轮换、2×–10× 实时竞价与个人 Plus 50% 加赠回本点，以及 5 维用量账本导出。
+icon: Calculator
+miraVersion: "0.0.893"
+updatedAt: "2026-12-14"
+readingTime: 8 分钟
+level: beginner
+---
+
+<Callout type="warn" title="核心红线：三种计费来源互不自动回落">
+Mira 按会话支持三大计费路线：**自有订阅账号**、**自带 BYO API Key / 本地模型**、**Mira Credits 平台额度**。它们之间**永远不会自动回落扣款**——例如自有 Claude 订阅触限时只会同池换号或暂停等待，绝不会擅自扣你的 Credits 或 API Key。
+</Callout>
+
+## 🎯 本节目标
+
+- 算清个人 Plus（`$19/30 天`）买包 `+50%` 加赠在什么消费额下开始反超随用随付。
+- 配好 Claude Code / Codex / Antigravity 多账号池，利用缓存与重置倒计时自动轮换并触限续跑。
+- 掌握 `设置 › 用量` 单次调用级 5 维账本与 `mirasim ui-cli traffic` 导出。
+
+## 📋 前置条件
+
+- 已在 Mira 完成登录（桌面端或无头服务端）。
+- 准备至少一组账号、API Key 或按需充值的 Mira Credits（`$10` 起充）。
+
+## 🧮 交互式计费与回本测算器
+
+<BillingQuotaCalculator lang="zh" />
+
+## 🛠️ 分步实操
+
+<Steps>
+  <Step>
+    ### 路线一：自有订阅多账号自动轮换（`$0` 平台费）
+
+    - **支持自动轮换的 Agent**：**Claude Code**、**Codex**、**Antigravity**（按提示词缓存命中亲和度与窗口重置倒计时自动选择余量最充沛的账号；触限可自动等待并在重置后继续运行）；**DSH** 支持添加多个 DeepSeek Key。
+    - **账号专属权（Dedicated Holders）**：团队空间里可以把某个备用账号设为特定成员优先取用，其余成员共享公共账号。
+
+    ```bash
+    # 查看账号池、当前激活账号及各号实时剩余额度
+    "$HOME/.mirasim/bin/mirasim" ui-cli accounts --fresh
+
+    # 把 Claude 设为自动择优轮换（auto），或显式指定某账号
+    "$HOME/.mirasim/bin/mirasim" ui-cli account use --agent claude --id auto
+
+    # Codex 触限兑换一次官方重置额度（需加 --yes 确认）
+    "$HOME/.mirasim/bin/mirasim" ui-cli codex-reset --yes
+    ```
+  </Step>
+
+  <Step>
+    ### 路线二：BYO API Key 与本地 Ollama / mlx-lm
+
+    支持 **Anthropic、OpenAI、Google、OpenAI 兼容（含 Magpie `v0.0.856` 自动同步无数量上限）、OpenRouter 与本地 Ollama / `mlx-lm`**，支持跟随 `cc-switch` 或作为团队共享 Key：
+
+    ```bash
+    # 添加 OpenAI 兼容中转并提供实时握手校验
+    "$HOME/.mirasim/bin/mirasim" ui-cli provider save \
+      --kind openai-compatible \
+      --name "MyRelay" \
+      --base-url "https://api.example.com/v1" \
+      --api-key "$MY_API_KEY"
+
+    # 探测本地 Ollama / mlx-lm 并把指定 Agent 绑定到自定义 Profile
+    "$HOME/.mirasim/bin/mirasim" ui-cli local probe
+    "$HOME/.mirasim/bin/mirasim" ui-cli model bind --agent codex --profile my_profile
+    ```
+  </Step>
+
+  <Step>
+    ### 路线三：Mira Credits 实时竞价与个人 Plus 回本公式
+
+    - **基础兑换**：`$1 = 1 额度`，`$10` 起充随用随付，**6 个月有效期**，免去多平台办卡，覆盖 9 厂商 23+ 模型。
+    - **实时竞价倍率（截至 `v0.0.893`）**：**Claude Opus / Sonnet `2×`**、**GPT-6.2 / 6.3 限时 `10×`**、**Gemini 4 限时 `2×`**。
+    - **三档套餐边界**：
+      - **免费版 `$0`**：完整本地工作台、3 条路线任意切换、本机 E2EE 协作空间（含主人 3 协作 + 100 观察）。
+      - **个人 Plus `$19 / 30 天`**：内含 **10 额度**（等价 `$10`，相当于会员功能净成本 `$9`）+ **买额度包多送 50%** + 10 台电脑 Space Network 组网 + 35 平台 Live Data + 会员专线。**数学回本点：只要当月额外购包金额超过 `$18`（多送 9 额度），Plus 即完全回本并开始净赚。**
+      - **企业版 `$30+/席/月`**：统一席位与额度池、审计日志、SSO/SCIM 及内网 vLLM 私有化部署。
+  </Step>
+
+  <Step>
+    ### 会话内切换路由与导出 5 维用量账本
+
+    在 `设置 › 用量` 中可按 **渠道 / Agent / 模型 / 会话 / 成员** 五个维度审计每一笔调用（含缓存命中率、延迟、字节数），并支持导出 CSV 或通过 CLI 拉取 JSON：
+
+    ```bash
+    # 按会话手动把当前路由切到平台 Credits（或切回自有账号 own）
+    "$HOME/.mirasim/bin/mirasim" ui-cli session route --session sess_xxx --to platform
+
+    # 导出近 7 天分 Agent 消耗统计（own / platform 分开统计）
+    "$HOME/.mirasim/bin/mirasim" ui-cli traffic --days 7 --group-by agent
+    "$HOME/.mirasim/bin/mirasim" ui-cli traffic calls --limit 20
+    ```
+  </Step>
+</Steps>
+
+## ⚠️ 常见错误与避坑
+
+- **只充了 `$10` Credits 却忘了切换全局或会话路由**：若 `relay.mode` 仍停在 `local`，即使余额充足也不会消耗平台额度。用 `mirasim relay` 检查当前全局路由状态。
+- **混用 OpenAI 兼容接口报错**：`ui-cli provider save` 支持指定 `--wire-api responses|chat|auto` 并运行 `provider validate` 验证端点实际支持 `responses` 还是 `chat` 协议。
+
+## ✅ 本篇通关清单
+
+<InteractiveChecklist
+  docId="accounts-and-billing"
+  lang="zh"
+  items={[
+    "理解自有订阅、BYO API Key 与 Mira Credits 之间互不自动回落的硬边界",
+    "用计费测算器算清自身月耗下个人 Plus ($19/30 天) 是否高于 $18 增购回本线",
+    "学会使用 ui-cli accounts 与 account use 配置 Claude / Codex 自动轮换",
+    "能用 ui-cli session route 与 traffic 查看单次调用账本及缓存命中率",
+  ]}
+/>

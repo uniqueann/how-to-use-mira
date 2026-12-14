@@ -1,0 +1,103 @@
+---
+title: Parallel Sessions, Steer/Fork & Git Worktrees
+description: Run 11 native agents in parallel, switch agents mid-turn with backup models, steer running turns (including Pi in v0.0.893), compare approaches with Fork Tree, preview file rewinds, and handle dirty worktree deletion guards.
+icon: GitBranch
+miraVersion: "0.0.893"
+updatedAt: "2026-12-14"
+readingTime: 8 min
+level: daily
+---
+
+<Callout type="info" title="New in v0.0.893">
+You can now **send corrections in chat while Pi is running** without waiting for the turn to settle, switch between flat and grouped conversation views, nest forks via **Fork Tree**, and inspect sub-agents grouped right beneath the turn that spawned them.
+</Callout>
+
+## 🎯 Objectives
+
+- Launch isolated multi-agent sessions with one-click composer Git worktrees.
+- Steer running queues (`queue steer / jump / recall`), swap agents mid-chat, and bind backup models.
+- Fork alternative designs cleanly, dry-run file rewinds, and avoid stranded dirty worktrees.
+
+## 📋 Prerequisites
+
+- At least one Git repository registered in Mira.
+- Two or more coding CLIs available (e.g., Claude Code, Codex, Pi).
+
+## 🧪 Interactive Session & Worktree Simulator
+
+<WorkflowSimulator lang="en" />
+
+## 🛠️ Step-by-Step
+
+<Steps>
+  <Step>
+    ### Composer Worktrees & PR Status Grouping
+
+    Toggle **Worktree** directly inside the composer to isolate edits on a separate checkout, and group sidebar sessions by PR status (`Open` / `Merged` / `Draft`). When a target branch is already checked out elsewhere, Mira lets you jump directly to that worktree (`v0.0.850+`).
+
+    ```bash
+    "$HOME/.mirasim/bin/mirasim" ui-cli prompt \
+      --agent claude \
+      --cwd ~/code/my-app \
+      --worktree \
+      --branch feat/retry-queue \
+      --text "Implement idempotent retry queue with unit tests"
+    ```
+  </Step>
+
+  <Step>
+    ### Mid-Chat Agent Swap, Backup Models & Live Steering
+
+    - **Swap agents & backups**: Change agents mid-session while preserving prior context, and assign a backup model per agent including locally signed-in accounts (`v0.0.889`).
+    - **In-flight steering**: Instead of aborting a long turn, send follow-ups during execution—each gets a separate reply (`v0.0.867`)—or use `queue steer` to inject guidance immediately into an active run (including Pi as of `v0.0.893`).
+
+    ```bash
+    "$HOME/.mirasim/bin/mirasim" ui-cli queue --session sess_xxx
+    "$HOME/.mirasim/bin/mirasim" ui-cli queue steer --session sess_xxx --ref q_1
+    "$HOME/.mirasim/bin/mirasim" ui-cli queue jump --session sess_xxx --ref q_2
+    ```
+  </Step>
+
+  <Step>
+    ### Fork Tree & Dry-Run Rewind
+
+    ```bash
+    "$HOME/.mirasim/bin/mirasim" ui-cli session fork --session sess_xxx --at turn_3 --title "alt-zod-schema"
+    "$HOME/.mirasim/bin/mirasim" ui-cli session rewind-preview --session sess_xxx --turn turn_3
+    "$HOME/.mirasim/bin/mirasim" ui-cli session rewind --session sess_xxx --at turn_3
+    "$HOME/.mirasim/bin/mirasim" ui-cli session rewind-files --session sess_xxx --turn turn_3
+    ```
+  </Step>
+
+  <Step>
+    ### Dirty Worktree Deletion Guardrail
+
+    <Callout type="warn" title="Uncommitted Changes Block Automatic Worktree Deletion">
+      Deleting a session preserves any worktree containing modified or untracked files. Inspect cleanup status first and run `workspace upkeep` once diffs are committed or stashed.
+    </Callout>
+
+    ```bash
+    "$HOME/.mirasim/bin/mirasim" ui-cli session delete-info --session sess_xxx
+    "$HOME/.mirasim/bin/mirasim" ui-cli workspace upkeep --path ~/code/my-app
+    "$HOME/.mirasim/bin/mirasim" ui-cli workspace upkeep --path ~/code/my-app --apply
+    ```
+  </Step>
+</Steps>
+
+## ⚠️ Common Pitfalls
+
+- **Deleting branches before detaching worktrees**: Always clean up through Mira or `ui-cli workspace worktree-remove` to avoid `git branch -D` checkout locks.
+- **"Missing" bot/cron sessions**: Check whether **"Hide assistant & automated"** is toggled in the sidebar filter (`v0.0.851`).
+
+## ✅ Mastery Checklist
+
+<InteractiveChecklist
+  docId="sessions-and-worktrees"
+  lang="en"
+  items={[
+    "Launched isolated sessions using composer Worktree toggle and PR status grouping",
+    "Used live queue steer or mid-session agent switching",
+    "Branched experiments with session fork and inspected rewind-preview",
+    "Handled dirty worktree guards and checked workspace upkeep",
+  ]}
+/>
