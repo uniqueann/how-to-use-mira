@@ -2,13 +2,13 @@
 title: 5 Real-World Engineering Playbooks
 description: Copy-ready end-to-end repository SOPs missing from menu docs—3-way agent races with live steer, /goal refactors, headless Linux + mobile PR approval, zero-token Cron + ui-cli night watches, and Skills + Live Data + Space App publishing.
 icon: BookOpen
-miraVersion: "0.0.893"
-updatedAt: "2026-12-14"
+miraVersion: "0.0.894"
+updatedAt: "2026-12-15"
 readingTime: 10 min
 level: playbook
 ---
 
-<Callout type="info" title="Copy-Ready Repository SOPs (v0.0.893)">
+<Callout type="info" title="Copy-Ready Repository SOPs (v0.0.894)">
 Official feature docs focus on UI screens. These 5 battle-tested playbooks combine worktrees, `/goal`, Cron, `ui-cli`, `.mirasim/skills`, and Space Network into complete developer pipelines.
 </Callout>
 
@@ -32,7 +32,7 @@ Official feature docs focus on UI screens. These 5 battle-tested playbooks combi
     mirasim ui-cli --port 4970 prompt --agent codex  --cwd ~/code/app --worktree --branch exp/codex-fix  --text "Diagnose race condition and add regression test"
     mirasim ui-cli --port 4970 prompt --agent pi     --cwd ~/code/app --worktree --branch exp/pi-fix     --text "Diagnose race condition and add regression test"
 
-    # Steer Pi mid-turn in v0.0.893 without restarting
+    # Steer Pi mid-turn (v0.0.893+) without restarting
     mirasim ui-cli --port 4970 queue steer --session sess_pi --ref q_1
 
     # Ship winner & clean clean/stashed losers

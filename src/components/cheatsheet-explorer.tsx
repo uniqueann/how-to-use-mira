@@ -82,7 +82,7 @@ const ITEMS: ExplorerItem[] = [
       'mirasim ui-cli prompt --agent claude --cwd ~/code/app --worktree --text "review diff"',
       'mirasim ui-cli queue steer --session <key> --ref <ref>',
     ],
-    badge: { zh: 'v0.0.893', en: 'v0.0.893' },
+    badge: { zh: 'v0.0.893+', en: 'v0.0.893+' },
   },
   {
     id: 'uicli-fork-rewind',
@@ -165,6 +165,19 @@ const ITEMS: ExplorerItem[] = [
       zh: '桌面端支持 80% 到 200% 无级字号调节（v0.0.891）与鼠标侧键页面前进/后退（v0.0.880）。',
       en: 'Scale desktop UI typography 80%–200% and navigate back/forward via mouse side buttons.',
     },
+  },
+  {
+    id: 'ui-v894-ergonomics',
+    category: 'shortcuts',
+    title: {
+      zh: '工作区独立图标、长消息折叠回顶与大文本跳至末尾',
+      en: 'Workspace Icons, Long-Message Collapse & Large-Text Paging',
+    },
+    description: {
+      zh: '侧栏支持为每个工作区设独立图标、手机端侧栏速切常用空间；长消息任意位置折叠回顶、收件箱分区折叠跨任务记忆；大文本文件分页预览直跳末尾，语音转文字支持复制，本机/手机支持多文件同时复制或移动。',
+      en: 'Set per-workspace icons in the sidebar and quick-switch spaces on mobile; collapse long messages to the top and keep Inbox sections closed across tasks; page large text files to the end, copy voice note transcripts, and batch copy/move files on desktop or mobile.',
+    },
+    badge: { zh: 'v0.0.894', en: 'v0.0.894' },
   },
   {
     id: 'privacy-record-off',

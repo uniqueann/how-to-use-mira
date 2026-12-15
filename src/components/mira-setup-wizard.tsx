@@ -15,6 +15,7 @@ import {
   ShieldCheck,
   Terminal,
 } from 'lucide-react';
+import { MIRA_VERSION } from '@/lib/site';
 
 export interface MiraSetupWizardProps {
   lang?: 'zh' | 'en';
@@ -303,7 +304,7 @@ curl -fsSL https://mira.pro/install.sh | sh
               <Terminal className="size-3.5 text-fd-primary" />
               {env === 'windows' ? 'PowerShell' : 'Shell (mira.pro/install.md)'}
             </span>
-            <span className="font-mono text-[11px]">v0.0.893</span>
+            <span className="font-mono text-[11px]">v{MIRA_VERSION}</span>
           </div>
           <pre className="overflow-x-auto rounded-lg border border-fd-border bg-[#161616] p-3.5 font-mono text-xs leading-relaxed text-[#ECEBE7]">
             <code>{plan.fullScript}</code>

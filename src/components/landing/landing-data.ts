@@ -1,3 +1,5 @@
+import { MIRA_VERSION } from '@/lib/site';
+
 export type LandingLocale = 'zh' | 'en';
 
 export interface LearningPathItem {
@@ -93,12 +95,12 @@ export function getLearningPaths(lang: LandingLocale): LearningPathItem[] {
         ? [
             'Mira Bot 派活与 .mirasim/skills / MCP 探活',
             'Computer Use 三模隔离 · ui-cli 与手机闭环',
-            '5 套真实代码仓 SOP · v0.0.893 雷达与速查',
+            `5 套真实代码仓 SOP · v${MIRA_VERSION} 雷达与速查`,
           ]
         : [
             'Mira Bot delegation · .mirasim/skills & MCP health',
             'Computer Use browser modes · ui-cli & mobile loop',
-            '5 repo SOPs · v0.0.893 Radar & Cheat Sheet',
+            `5 repo SOPs · v${MIRA_VERSION} Radar & Cheat Sheet`,
           ],
       href: `/${lang}/docs/advanced/mira-bot-and-assistants/`,
       cta: isZh ? '探索协作、剧本与雷达' : 'Explore Advanced & Radar',
@@ -233,7 +235,7 @@ export function getPitfallCards(lang: LandingLocale): PitfallCardItem[] {
     },
     {
       id: 'dirty-worktree-guard',
-      tag: isZh ? 'Worktree 清理坑 · v0.0.893' : 'Worktree Cleanup Guardrail',
+      tag: isZh ? `Worktree 清理坑 · v${MIRA_VERSION}` : 'Worktree Cleanup Guardrail',
       title: isZh
         ? '含未提交改动的 Worktree 不会随会话删除一并移除'
         : 'Dirty Worktrees Are Protected When Deleting Sessions',
@@ -270,7 +272,7 @@ export function getPitfallCards(lang: LandingLocale): PitfallCardItem[] {
           href: `/${lang}/docs/core/spaces-and-sandboxes/`,
         },
         {
-          label: isZh ? 'v0.0.859–893 更新雷达' : 'v0.0.859–893 Release Radar',
+          label: isZh ? 'v0.0.859–894 更新雷达' : 'v0.0.859–894 Release Radar',
           href: `/${lang}/docs/reference/whats-new/`,
         },
       ],

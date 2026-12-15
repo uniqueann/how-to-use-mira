@@ -2,14 +2,14 @@
 title: 五大真实代码仓实战剧本（Playbooks）
 description: 补齐官网缺少的代码级端到端 SOP：三路竞速与分叉试错、/goal 大型架构重构验收、无头服务器+手机端审批交付 PR、ui-cli+Cron 夜间自动巡检、以及 Skills+Live Data+空间应用发布。
 icon: BookOpen
-miraVersion: "0.0.893"
-updatedAt: "2026-12-14"
+miraVersion: "0.0.894"
+updatedAt: "2026-12-15"
 readingTime: 10 分钟
 level: playbook
 ---
 
 <Callout type="info" title="直接复制即用的工程级标准作业程序（SOP）">
-官网文档偏菜单说明，很少串起完整代码仓工程流。下面 5 套剧本全部基于 `mira.pro`（`v0.0.893`）真实命令编写，按需套用即可在团队或个人项目落地。
+官网文档偏菜单说明，很少串起完整代码仓工程流。下面 5 套剧本全部基于 `mira.pro`（`v0.0.894`）真实命令编写，按需套用即可在团队或个人项目落地。
 </Callout>
 
 ## 🎯 本节目标
@@ -35,7 +35,7 @@ level: playbook
     mirasim ui-cli --port 4970 prompt --agent codex  --cwd ~/code/app --worktree --branch exp/codex-fix  --text "排查并发竞态并写修复测试"
     mirasim ui-cli --port 4970 prompt --agent pi     --cwd ~/code/app --worktree --branch exp/pi-fix     --text "排查并发竞态并写修复测试"
 
-    # 2. 若 Pi 半路理解偏了，v0.0.893 不用中断重跑，直接引导纠偏
+    # 2. 若 Pi 半路理解偏了，v0.0.893+ 不用中断重跑，直接引导纠偏
     mirasim ui-cli --port 4970 queue steer --session sess_pi --ref q_1
 
     # 3. 胜出方案先在 Git 面板审查 Diff，再发 PR；落选目录用 upkeep 清理（注意先处理未提交改动）

@@ -55,7 +55,7 @@ const INITIAL_SESSIONS: SessionRow[] = [
     worktree: true,
     dirtyFiles: 1,
     prStatus: 'Draft',
-    state: { zh: '流式输出中 · v0.0.893', en: 'Streaming · v0.0.893' },
+    state: { zh: '流式输出中 · v0.0.893+', en: 'Streaming · v0.0.893+' },
   },
 ];
 
@@ -84,9 +84,9 @@ export function WorkflowSimulator({ lang }: WorkflowSimulatorProps) {
       zhTitle: '运行中排队与实时引导（含 Pi 纠偏）',
       enTitle: 'In-Flight Queue & Live Steering (incl. Pi)',
       zhDesc:
-        '在 v0.0.893 中，即使 Pi 或其它 Agent 正在执行当前轮，也能直接发送补充指令：选择 Steer 会立刻注入运行中上下文，不中断已生成推理；后续跟进消息也可单独成答。',
+        '自 v0.0.893 起，即使 Pi 或其它 Agent 正在执行当前轮，也能直接发送补充指令：选择 Steer 会立刻注入运行中上下文，不中断已生成推理；后续跟进消息也可单独成答。',
       enDesc:
-        'In v0.0.893, send corrections while Pi or other CLIs are mid-turn. Queue Steer injects guidance into the active turn without tearing down progress.',
+        'Since v0.0.893, send corrections while Pi or other CLIs are mid-turn. Queue Steer injects guidance into the active turn without tearing down progress.',
       cmd: `mirasim ui-cli queue steer --session ${active.key} --ref q_01`,
     },
     'switch-agent': {

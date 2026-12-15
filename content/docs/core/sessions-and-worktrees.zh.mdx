@@ -1,15 +1,15 @@
 ---
 title: 11 Agent 并发、引导分叉与 Git Worktree
-description: 实战驾驭多会话独立进程并发、对话中途切换 Agent 与备用模型、运行中队列实时引导（含 v0.0.893 Pi 纠偏）、任意轮 Fork Tree 分叉、rewind-preview 代码回退与脏 Worktree 清理护栏。
+description: 实战驾驭多会话独立进程并发、对话中途切换 Agent 与备用模型、运行中队列实时引导（含 v0.0.893+ Pi 纠偏）、任意轮 Fork Tree 分叉、rewind-preview 代码回退与脏 Worktree 清理护栏。
 icon: GitBranch
-miraVersion: "0.0.893"
-updatedAt: "2026-12-14"
+miraVersion: "0.0.894"
+updatedAt: "2026-12-15"
 readingTime: 8 分钟
 level: daily
 ---
 
-<Callout type="info" title="v0.0.893 重点增强">
-在最新稳定版 `v0.0.893` 中，不仅可以在 **Pi 运行期间直接发送纠偏指令（无需等待本轮结束）**，侧栏还支持 **扁平对话视图 / 分组视图** 与 **Fork Tree 分叉树视图**，并默认把子智能体折叠归组在发起它的那一轮对话之下。
+<Callout type="info" title="v0.0.893 – v0.0.894 重点增强">
+自 `v0.0.893` 起可在 **Pi 运行期间直接发送纠偏指令（无需等待本轮结束）**，侧栏支持 **扁平对话视图 / 分组视图** 与 **Fork Tree 分叉树视图** 并折叠子智能体；`v0.0.894` 进一步支持超长消息在任意位置折叠并回到顶部，以及直接复制语音备忘和转文字记录中的文本。
 </Callout>
 
 ## 🎯 本节目标
@@ -50,7 +50,7 @@ level: daily
     ### 中途切换 Agent、配置备用模型与运行中实时引导
 
     - **对话中途切换 Agent**：写规划时用 Claude Code，写大段样板代码切 Codex 或 Kimi Code；Mira 会保留前 N 轮摘要继续推进，同时允许在 `Settings › Agents` 为每个 Agent 绑定备用模型（含本机已登录账号，`v0.0.889`）。
-    - **运行中排队与实时引导（Steer / Jump）**：任务跑在半路发现理解偏差，不必点击 Abort 重来——直接继续发消息加入队列，每条追加消息会分别获得独立回复（`v0.0.867`）；或通过 `queue steer` 立即注入正在运行的轮次（`v0.0.893` 已全面支持 Pi）。
+    - **运行中排队与实时引导（Steer / Jump）**：任务跑在半路发现理解偏差，不必点击 Abort 重来——直接继续发消息加入队列，每条追加消息会分别获得独立回复（`v0.0.867`）；或通过 `queue steer` 立即注入正在运行的轮次（自 `v0.0.893` 起已全面支持 Pi）。
 
     ```bash
     # 查看队列项编号并实时引导 / 插队 / 撤回

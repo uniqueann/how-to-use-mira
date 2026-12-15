@@ -108,8 +108,8 @@ export default async function LangLandingPage({
                   <Zap className="size-3.5 shrink-0" />
                   <span className="truncate sm:whitespace-normal">
                     {isZh
-                      ? 'v0.0.893 更新雷达：Mirasim 更名 Mira · Pi 运行中实时纠偏 · 80–200% 缩放 · 对话直播视频 →'
-                      : 'v0.0.893 Radar: Mirasim → Mira · Pi Mid-Turn Steer · 80–200% Scale · In-Chat Video →'}
+                      ? 'v0.0.894 更新雷达：工作区独立图标 · 长消息折叠回顶 · 大文本分页跳转 · 手机速切空间与批量文件 →'
+                      : 'v0.0.894 Radar: Workspace Icons · Collapsible Long Messages & Inbox · Large-Text Paging · Mobile Quick Spaces →'}
                   </span>
                 </Link>
               </div>
@@ -340,7 +340,7 @@ export default async function LangLandingPage({
                         {isZh ? '并发引导、分叉与 Worktree 模拟器' : 'Steer, Fork & Worktree Simulator'}
                       </h3>
                       <span className="rounded-full border border-[#2F6A44]/30 bg-[#2F6A44]/10 px-2 py-0.5 font-mono text-[10px] font-medium text-[#2F6A44] dark:border-[#7FC29A]/30 dark:bg-[#7FC29A]/12 dark:text-[#7FC29A]">
-                        v0.0.893
+                        v{MIRA_VERSION}
                       </span>
                     </div>
                     <p className="mt-1 text-xs leading-relaxed text-fd-muted-foreground sm:text-sm">
@@ -397,7 +397,7 @@ export default async function LangLandingPage({
                   </div>
                   <dl className="space-y-2.5 text-xs">
                     <div className="rounded-lg border border-fd-primary/30 bg-fd-primary/8 p-2.5">
-                      <dt className="font-semibold text-fd-foreground">Mira (v0.0.893)</dt>
+                      <dt className="font-semibold text-fd-foreground">Mira (v{MIRA_VERSION})</dt>
                       <dd className="mt-0.5 leading-relaxed text-fd-foreground">{row.mira}</dd>
                     </div>
                     <div className="px-1">
