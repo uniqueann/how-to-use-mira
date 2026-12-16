@@ -2,14 +2,14 @@
 title: Parallel Sessions, Steer/Fork & Git Worktrees
 description: Run 11 native agents in parallel, switch agents mid-turn with backup models, steer running turns (including Pi since v0.0.893), compare approaches with Fork Tree, preview file rewinds, and handle dirty worktree deletion guards.
 icon: GitBranch
-miraVersion: "0.0.894"
-updatedAt: "2026-12-15"
+miraVersion: "0.0.898"
+updatedAt: "2026-12-16"
 readingTime: 8 min
 level: daily
 ---
 
-<Callout type="info" title="New in v0.0.893 – v0.0.894">
-Since `v0.0.893`, you can **send corrections in chat while Pi is running** without waiting for the turn to settle, switch between flat and grouped views, nest forks via **Fork Tree**, and inspect sub-agents grouped beneath the spawning turn. In `v0.0.894`, you can also collapse long messages from anywhere to jump back to the top and copy text from voice notes and transcripts.
+<Callout type="info" title="New in v0.0.893 – v0.0.898">
+Since `v0.0.893`, you can **send corrections in chat while Pi is running** without waiting for the turn to settle, switch between flat and grouped views, nest forks via **Fork Tree**, and inspect sub-agents grouped beneath the spawning turn. `v0.0.894` added collapse-to-top for long messages and voice transcript copying, while `v0.0.896–0.0.898` let you **hover or long-press an assistant reply to see which model answered it**, consolidate default permissions into **Settings › Agents**, and fix Codex long-history startup hangs and Windows `Ctrl+C` agent exits.
 </Callout>
 
 ## 🎯 Objectives
@@ -48,7 +48,7 @@ Since `v0.0.893`, you can **send corrections in chat while Pi is running** witho
   <Step>
     ### Mid-Chat Agent Swap, Backup Models & Live Steering
 
-    - **Swap agents & backups**: Change agents mid-session while preserving prior context, and assign a backup model per agent including locally signed-in accounts (`v0.0.889`).
+    - **Swap agents, backups & reply model inspection**: Change agents mid-session while preserving prior context, configure a per-agent backup model (`v0.0.889`) and default permissions under **Settings › Agents** (consolidated out of the model picker in `v0.0.896`), and **hover or long-press any assistant reply** to verify which model answered it (`v0.0.898`).
     - **In-flight steering**: Instead of aborting a long turn, send follow-ups during execution—each gets a separate reply (`v0.0.867`)—or use `queue steer` to inject guidance immediately into an active run (including Pi as of `v0.0.893`).
 
     ```bash
@@ -88,6 +88,8 @@ Since `v0.0.893`, you can **send corrections in chat while Pi is running** witho
 
 - **Deleting branches before detaching worktrees**: Always clean up through Mira or `ui-cli workspace worktree-remove` to avoid `git branch -D` checkout locks.
 - **"Missing" bot/cron sessions**: Check whether **"Hide assistant & automated"** is toggled in the sidebar filter (`v0.0.851`).
+- **Default permissions missing from the model picker**: Consolidated into **Settings › Agents** starting in `v0.0.896`.
+- **Codex startup hangs on long history or Windows `Ctrl+C` exits**: Upgrade to `v0.0.898+`, which fixes Codex startup stalls with long past sessions and prevents `Ctrl+C` on a running command from terminating the Windows agent.
 
 ## ✅ Mastery Checklist
 

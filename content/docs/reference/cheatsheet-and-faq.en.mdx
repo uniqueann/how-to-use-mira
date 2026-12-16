@@ -2,20 +2,20 @@
 title: CLI & Shortcut Cheat Sheet + FAQ
 description: Filter every mirasim and ui-cli command, macOS/Windows-Linux shortcuts, local telemetry opt-out switches, and troubleshooting FAQs covering no-fallback billing, Mira Bot engine limits, dirty worktrees, Windows Goal/sandbox limits, and Linux bubblewrap.
 icon: Terminal
-miraVersion: "0.0.894"
-updatedAt: "2026-12-15"
+miraVersion: "0.0.898"
+updatedAt: "2026-12-16"
 readingTime: 8 min
 level: reference
 ---
 
-<Callout type="info" title="Instant Search Across Verified v0.0.894 Commands">
-Use the interactive explorer below to filter verified `mirasim 0.0.894` and `ui-cli` commands, keyboard shortcuts, and privacy toggles with one-click copy.
+<Callout type="info" title="Instant Search Across Verified v0.0.898 Commands">
+Use the interactive explorer below to filter verified `mirasim 0.0.898` and `ui-cli` commands, keyboard shortcuts, and privacy toggles with one-click copy.
 </Callout>
 
 ## 🎯 Objectives
 
 - Look up any `mirasim`, `ui-cli`, or workspace shortcut in seconds.
-- Resolve the 7 most common operational gotchas without guesswork.
+- Resolve the 8 most common operational gotchas without guesswork.
 
 ## 🔍 Interactive Command & Shortcut Explorer
 
@@ -58,6 +58,11 @@ Apply all three:
 1. Export `MIRASIM_RECORD=0`.
 2. Run `touch "$HOME/.mirasim/capture.off"`.
 3. Toggle off **"Help improve Mira"** in desktop Settings.
+
+### 8. Where did the default permissions toggle move in `v0.0.896`, and how do I check which model answered a reply?
+- **Default permissions moved**: Starting in `v0.0.896`, the default permissions switch was removed from the model picker and consolidated into **Settings › Agents** (`mirasim ui-cli --port 4970 ui settings.open --value agents`).
+- **Verify answering model**: Since `v0.0.898`, **hover or long-press any assistant reply** to inspect which model produced it.
+- **Codex startup hangs or Windows `Ctrl+C` exits**: Upgrade to `v0.0.898+`, which fixes Codex startup hangs on long session histories and prevents `Ctrl+C` on a running command from quitting the Windows agent.
 
 ## ✅ Mastery Checklist
 

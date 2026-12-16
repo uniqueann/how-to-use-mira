@@ -2,8 +2,8 @@
 title: Mira Bot Triage, Assistants & Session Handoff
 description: Understand Mira Bot's channel orchestration (Claude Code or Codex engine only), named assistants and Assistant Market packs, T-1… issue drill-down into real underlying sessions, and local assistant group chats (v0.0.859).
 icon: Bot
-miraVersion: "0.0.894"
-updatedAt: "2026-12-15"
+miraVersion: "0.0.898"
+updatedAt: "2026-12-16"
 readingTime: 7 min
 level: advanced
 ---
@@ -32,7 +32,7 @@ While Mira Workbench supports 11 native coding CLIs for direct sessions, the **M
     When you DM Mira Bot or `@Mira Bot` in a channel:
     1. **Task decomposition**: It inspects your space's assistant roster and splits the request into parallel work items (`T-1`, `T-2`…).
     2. **Thread = real underlying session**: Replying in a subtask thread routes directly to that subtask's live agent session; you can drill into the full session pane anytime.
-    3. **Hand-off visibility (`v0.0.867+`)**: Handed-off turns clearly display the target assistant and destination thread.
+    3. **Hand-off visibility & reply model inspection (`v0.0.867 – v0.0.898`)**: Handed-off turns clearly display the target assistant and destination thread. Since `v0.0.896–0.0.898`, mid-task progress replies no longer swallow final answers, Inbox replies stay on the item showing destination and assignee, and **hovering or long-pressing any assistant reply** reveals which model answered it.
   </Step>
 
   <Step>
@@ -69,7 +69,8 @@ While Mira Workbench supports 11 native coding CLIs for direct sessions, the **M
 
 ## ⚠️ Common Pitfalls
 
-- **`@Mira Bot` stalls when only Pi/Kimi are authenticated**: Keep Claude Code or Codex authenticated as the coordinator engine.
+- **`@Mira Bot` stalls when only Pi/Kimi are authenticated**: Keep Claude Code or Codex authenticated as the coordinator engine under **Settings › Agents**.
+- **Looking for the default permissions switch in the model picker**: Since `v0.0.896`, default permissions moved into **Settings › Agents**.
 - **Debugging long tracebacks inside chat summaries**: Drill straight into the underlying session view (or inspect via `ui-cli history`) for full tool output and Git diffs.
 
 ## ✅ Mastery Checklist

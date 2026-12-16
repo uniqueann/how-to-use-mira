@@ -2,8 +2,8 @@
 title: mirasim CLI, ui-cli Scripting & Mobile Loop
 description: Master ~/.mirasim/bin/mirasim vs headless ~/.local/bin/mirasim, ui-cli host attachment ports (:4970 / :4939 / :4950), declarative config trees, protocol atoms, Web (mira.pro/spaces), and iOS/iPad/Android mirachannel approval loops.
 icon: Terminal
-miraVersion: "0.0.894"
-updatedAt: "2026-12-15"
+miraVersion: "0.0.898"
+updatedAt: "2026-12-16"
 readingTime: 8 min
 level: advanced
 ---
@@ -36,6 +36,8 @@ level: advanced
     | **External shell -> `serve`** | `~/.local/bin/mirasim` | `--port 4939` (loopback default) |
     | **Omitted `--port` outside session** | Either | Spawns a private ephemeral one-shot server |
 
+    Core commands (verified on `mirasim 0.0.898`):
+
     ```bash
     mirasim doctor [--bundle]
     mirasim agents / accounts / relay
@@ -66,7 +68,7 @@ level: advanced
     "$HOME/.mirasim/bin/mirasim" ui-cli host-update --check
     ```
 
-    From `v0.0.864+`, the mobile shell uses a unified bottom composer and safe-area header, while iPad adds a dual-sidebar layout for monitoring long-running builds and approving PRs away from your desk. In `v0.0.894`, mobile sidebars also let you quick-switch between your most-used spaces, desktop and mobile support copying or moving multiple files at once, and voice notes/transcripts support direct text copy.
+    From `v0.0.864+`, the mobile shell uses a unified bottom composer and safe-area header, while iPad adds a dual-sidebar layout for monitoring long-running builds and approving PRs away from your desk. In `v0.0.894`, mobile sidebars also let you quick-switch between your most-used spaces, desktop and mobile support copying or moving multiple files at once, and voice notes/transcripts support direct text copy. Since `v0.0.896–0.0.898`, you can **tap the space name on mobile** to switch spaces from a bottom sheet (with a lighter update arrow), **long-press any assistant reply** to check the model that answered it, and **reconnect faster** when returning to the mobile app.
   </Step>
 </Steps>
 

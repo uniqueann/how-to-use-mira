@@ -167,6 +167,33 @@ const ITEMS: ExplorerItem[] = [
     },
   },
   {
+    id: 'ui-v898-work-model-inbox',
+    category: 'shortcuts',
+    title: {
+      zh: '宽屏事项并排搜索、悬停查回复模型与收件箱流转',
+      en: 'Wide-Screen Work Search, Reply Model Inspector & Inbox Handoff',
+    },
+    description: {
+      zh: '宽屏下支持并排查看工作事项与打开条目并搜索；悬停或长按助手回复可直接查看回答所用模型；收件箱回复后停留在当前条目并显示流转去向与接手人，归档更名为「已归档」。',
+      en: 'Wide screens display Work items side by side with the open item and add search; hover or long-press any assistant reply to see which model answered it; Inbox replies stay on the current item showing destination and assignee, and archive is renamed to Archived.',
+    },
+    badge: { zh: 'v0.0.898', en: 'v0.0.898' },
+  },
+  {
+    id: 'ui-v896-permissions-inbox',
+    category: 'shortcuts',
+    title: {
+      zh: '默认权限开关迁至「设置 › 智能体」与收件箱降噪',
+      en: 'Default Permissions in Settings › Agents & Inbox Noise Controls',
+    },
+    description: {
+      zh: '模型选择器不再显示默认权限开关，已统一整合至「设置 › 智能体」；收件箱「更多」新增「隐藏通知」，角标仅统计等待你处理的事项（后台任务不再亮蓝点），移除顶栏筛选器并改用纯数字日期。',
+      en: 'The default permissions switch moved from the model picker into Settings > Agents; Inbox adds "Hide notifications" under More, badges count only items waiting on you (no blue dot for background tasks), and the top-bar filter is replaced by numeric dates.',
+    },
+    commands: ['mirasim ui-cli --port 4970 ui settings.open --value agents'],
+    badge: { zh: 'v0.0.896', en: 'v0.0.896' },
+  },
+  {
     id: 'ui-v894-ergonomics',
     category: 'shortcuts',
     title: {

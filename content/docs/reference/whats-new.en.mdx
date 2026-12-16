@@ -1,20 +1,20 @@
 ---
-title: What's New Radar (v0.0.859 → v0.0.894)
-description: Plain-language changelog radar from the Mirasim → Mira rebrand (v0.0.859 / 863) through v0.0.894—covering workspace icons, collapsible long messages & Inbox sections, large-text paging, voice transcript copy, batch file ops, mobile quick spaces, Pi live steering, and 80%–200% scaling.
+title: What's New Radar (v0.0.859 → v0.0.898)
+description: Plain-language changelog radar from the Mirasim → Mira rebrand (v0.0.859 / 863) through v0.0.898—covering side-by-side Work search, reply model inspection, Inbox handoff visibility & noise reduction, Settings > Agents permissions consolidation, idle foreground auto-updates, and Codex/Windows/mobile fixes.
 icon: Sparkles
-miraVersion: "0.0.894"
-updatedAt: "2026-12-15"
+miraVersion: "0.0.898"
+updatedAt: "2026-12-16"
 readingTime: 6 min
 level: reference
 ---
 
 <Callout type="info" title="Verified Against mira.pro/changelog">
-This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.894`) into practical workflow upgrades for developers.
+This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.898`) into practical workflow upgrades for developers.
 </Callout>
 
 ## 🎯 Objectives
 
-- Catch up on the major UI, Agent, and Git upgrades shipped through `v0.0.894`.
+- Catch up on the major UI, Agent, and Git upgrades shipped through `v0.0.898`.
 - Understand backward compatibility following the Dec 2026 **Mirasim -> Mira** rebrand.
 
 ## 📋 Prerequisites
@@ -25,7 +25,25 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.894`) into p
 
 <Steps>
   <Step>
-    ### `v0.0.894` (Current Stable · 2026-12-14): Workspace Icons, Collapsible Long Messages & Large-File / Mobile Boosts
+    ### `v0.0.898` (Current Stable · 2026-12-15): Wide-Screen Work Search, Reply Model Inspector & Idle Auto-Update
+
+    - **Side-by-Side Work Items & Search**: Wide screens display Work items next to the open item and add search; new items and goals appear the moment you record them.
+    - **Inspect Answering Model**: Hover or long-press any assistant reply to see which model answered it.
+    - **Inbox Handoff & Archived**: Replying from the Inbox keeps you on the item and shows where it went and who picks it up; the Inbox archive is renamed to **Archived** with a cleaner layout.
+    - **Idle Foreground Auto-Update**: Mira updates itself once you step away, even when its window stays in front.
+    - **Stability & Mobile Fixes**: Codex no longer hangs at startup with long past sessions; Windows agents no longer quit when a running command receives `Ctrl+C`; mobile reconnects faster when returning to the app.
+  </Step>
+
+  <Step>
+    ### `v0.0.896` (2026-12-15): Settings › Agents Permissions, Cleaner Inbox & Mobile Space Sheet
+
+    - **Settings Relocation**: The model picker no longer shows the default permissions switch—it is now consolidated under **Settings › Agents**.
+    - **Inbox Noise Reduction**: Inbox adds **"Hide notifications"** under More; badges only count items waiting on you (background tasks no longer show a blue dot); the top-bar filter is removed in favor of numeric dates; streamlined **Settings › Inbox** follows your system language and fixes daily credit totals; mid-task progress replies no longer swallow final answers or keep them out of Inbox.
+    - **Mobile & Credit Labels**: On mobile, tap the space name to switch spaces via a bottom sheet (with a lighter update arrow); credit history labels organization grants as **"From your organization"**.
+  </Step>
+
+  <Step>
+    ### `v0.0.894` (2026-12-14): Workspace Icons, Collapsible Long Messages & Large-File / Mobile Boosts
 
     - **Sidebar & Workspaces**: Give each workspace its own icon in the sidebar to tell parallel repos apart at a glance; on mobile, switch between your most-used spaces directly from the sidebar.
     - **Long Messages & Inbox**: Collapse a long message from anywhere inside it and jump straight back to the top; collapse Inbox sections and keep them closed when returning from a task.
@@ -67,6 +85,7 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.894`) into p
 ## ⚠️ Common Pitfalls
 
 - **Looking for `~/.mira/` after the rename**: The CLI binary (`mirasim`) and local directory (`~/.mirasim/`) intentionally retain their names so existing scripts stay intact.
+- **Missing default permissions toggle in the model picker**: Starting in `v0.0.896`, default permissions moved into **Settings › Agents**.
 
 ## ✅ Mastery Checklist
 
@@ -74,7 +93,7 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.894`) into p
   docId="whats-new"
   lang="en"
   items={[
-    "Confirmed v0.0.894 is installed and tried workspace icons, long-message collapse-to-top, or large-text paging",
+    "Confirmed v0.0.898 is installed and tried wide-screen Work search or hover/long-press reply model inspection",
     "Tested 80%–200% desktop UI scaling or right-bar pinning/reordering",
     "Tried paste-to-clone Git URLs or HTML preview element comments",
     "Understood why ~/.mirasim/ and mirasim CLI names remain compatible post-rebrand",
