@@ -167,6 +167,20 @@ const ITEMS: ExplorerItem[] = [
     },
   },
   {
+    id: 'ui-v899-tabs-resize-search-mobile',
+    category: 'shortcuts',
+    title: {
+      zh: '窗格拖拽合并标签页、工作项缩放、收件箱悬停预览与搜索键盘导航',
+      en: 'Drag Panes Into Tabs, Resizable Work Items, Inbox Hover & Search Keys',
+    },
+    description: {
+      zh: '将会话窗格拖到标签页或「+」按钮可直接合并为标签页分组；工作项支持拖动调整各列宽度与详情窗格大小；悬停收件箱任务无需点开即可读摘要；搜索结果支持方向键与回车键直开消息；手机远程桌面支持切换 Mac 多显示器。',
+      en: 'Drag a session pane onto a tab or + button to group sessions as tabs; drag to resize Work item columns and details pane; hover over Inbox tasks to read summaries without opening them; use arrow keys and Enter in search results; switch Mac displays from Mobile Remote desktop.',
+    },
+    shortcut: { mac: ['↑', '↓', '↵'], win: ['↑', '↓', 'Enter'] },
+    badge: { zh: 'v0.0.899', en: 'v0.0.899' },
+  },
+  {
     id: 'ui-v898-work-model-inbox',
     category: 'shortcuts',
     title: {

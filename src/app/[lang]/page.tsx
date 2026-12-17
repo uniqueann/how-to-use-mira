@@ -108,8 +108,8 @@ export default async function LangLandingPage({
                   <Zap className="size-3.5 shrink-0" />
                   <span className="truncate sm:whitespace-normal">
                     {isZh
-                      ? 'v0.0.898 更新雷达：宽屏事项并排搜索 · 悬停查回复模型 · 收件箱降噪流转 · 前台闲置自动更新 →'
-                      : 'v0.0.898 Radar: Wide-Screen Work Search · Reply Model Inspector · Cleaner Inbox Handoff · Idle Auto-Update →'}
+                      ? 'v0.0.899 更新雷达：窗格拖拽合并标签页 · 工作项列宽缩放 · 收件箱悬停预览 · 搜索键盘导航 · 手机远程切换多屏 →'
+                      : 'v0.0.899 Radar: Drag Panes Into Tabs · Resizable Work Columns · Inbox Hover Summaries · Search Keyboard Nav · Mobile Multi-Display →'}
                   </span>
                 </Link>
               </div>
