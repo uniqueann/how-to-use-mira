@@ -167,6 +167,19 @@ const ITEMS: ExplorerItem[] = [
     },
   },
   {
+    id: 'ui-v902-inbox-collab-delete-mobile',
+    category: 'shortcuts',
+    title: {
+      zh: '话题提及文件预览、回复分流、收件箱搜索置顶归档与防误删对话',
+      en: 'Topic File Previews, Composer Modes, Inbox Search/Pin/Archive & Safe Delete',
+    },
+    description: {
+      zh: '回复提及的文件直显话题并附预览；任务 ⋯ 菜单指派成员，回复框可选「指派给 Mira Bot」或「仅评论」；删除会话默认保留本地原始对话（勾选「彻底删除」才清除）；目标悬停拖拽手柄排序；收件箱支持集中搜索筛选、快捷置顶与行尾 ⋯ 归档；桌面右下角直开手机连接，手机长按工作区恢复归档会话并在手机/iPad 显示自定义空间图标。',
+      en: 'Files mentioned in replies preview inline in topics; assign tasks via ⋯ and choose "Assign to Mira Bot" or "Comment only" in the composer; deleting a session keeps the local agent conversation unless permanent deletion is checked; drag hover handles to reorder goals; search, filter, pin/unpin, and archive Inbox rows via ⋯; open phone connection details from desktop bottom-right, long-press workspaces on mobile to restore archived sessions, and show custom space icons on phone and iPad.',
+    },
+    badge: { zh: 'v0.0.902', en: 'v0.0.902' },
+  },
+  {
     id: 'ui-v899-tabs-resize-search-mobile',
     category: 'shortcuts',
     title: {
@@ -240,6 +253,20 @@ const ITEMS: ExplorerItem[] = [
       en: 'Probe host connectivity to relay edge and verify Linux bubblewrap/socat/setpriv.',
     },
     commands: ['mirasim ui-cli egress', 'which bwrap socat setpriv'],
+  },
+  {
+    id: 'diag-v902-plugins-acp-permissions',
+    category: 'privacy',
+    title: {
+      zh: '插件超时防卡死、ACP stdio MCP 与 Computer Use 权限复用修复',
+      en: 'Plugin Timeout Resilience, ACP stdio MCP & Computer Use Permission Reuse',
+    },
+    description: {
+      zh: 'v0.0.902 修复插件源超时导致首次加载卡死、恢复 stdio MCP 连接的自定义 ACP 智能体、复用同任务内 Computer Use 已授桌面权限、去除重启恢复重复工具调用与 Codex 多余文件标签/临时路径、同步独立窗口结果到 Mira Bot 对话、空间列表去重同一机器、悬停消息保持收件箱表头及手机切换空间保持「仅看我的」筛选。',
+      en: 'v0.0.902 fixes plugin page freezes on source timeout, restores custom ACP agents over stdio MCP, reuses granted Computer Use desktop permissions within a task, removes duplicate tool calls on restart resume and stray Codex file tags/temp paths, syncs independent window results to Mira Bot chat, deduplicates machines in the space list, keeps the Inbox header visible on hover, and preserves mobile "Only mine" across space switches.',
+    },
+    commands: ['mirasim version', 'mirasim ui-cli permissions'],
+    badge: { zh: 'v0.0.902', en: 'v0.0.902' },
   },
 ];
 

@@ -2,14 +2,14 @@
 title: CLI & Shortcut Cheat Sheet + FAQ
 description: Filter every mirasim and ui-cli command, macOS/Windows-Linux shortcuts, local telemetry opt-out switches, and troubleshooting FAQs covering no-fallback billing, Mira Bot engine limits, dirty worktrees, Windows Goal/sandbox limits, and Linux bubblewrap.
 icon: Terminal
-miraVersion: "0.0.899"
-updatedAt: "2026-12-17"
+miraVersion: "0.0.902"
+updatedAt: "2026-12-18"
 readingTime: 8 min
 level: reference
 ---
 
-<Callout type="info" title="Instant Search Across Verified v0.0.899 Commands">
-Use the interactive explorer below to filter verified `mirasim 0.0.899` and `ui-cli` commands, keyboard shortcuts, and privacy toggles with one-click copy.
+<Callout type="info" title="Instant Search Across Verified v0.0.902 Commands">
+Use the interactive explorer below to filter verified `mirasim 0.0.902` and `ui-cli` commands, keyboard shortcuts, and privacy toggles with one-click copy.
 </Callout>
 
 ## 🎯 Objectives
@@ -34,7 +34,7 @@ All three billing routes (**Own Subscriptions / BYO Keys / Mira Credits**) are s
 The **Mira Bot channel coordinator** requires **Claude Code or Codex**. Keep one of those two active for triage and delegate specialized tasks to named assistants.
 
 ### 3. Why did deleting a session leave its Git worktree on disk?
-Mira protects modified or untracked diffs from accidental deletion. Inspect with `ui-cli session delete-info --session <key>`, commit or stash what matters, then clean up via `ui-cli workspace upkeep --path <repo> --apply`.
+Mira protects modified or untracked diffs from accidental deletion. Inspect with `ui-cli session delete-info --session <key>`, commit or stash what matters, then clean up via `ui-cli workspace upkeep --path <repo> --apply`. Also, starting in `v0.0.902`, deleting a session keeps the agent's local conversation unless you explicitly choose permanent deletion.
 
 ### 4. Where are `/goal` boards and workspace sandboxes on Windows?
 Windows does not currently support `/goal` boards or local workspace sandboxing. Use `ui-cli schedule` locally or offload `/goal` and sandboxed workloads via **Space Network** to a Linux or Managed Cloud Space.
@@ -59,11 +59,12 @@ Apply all three:
 2. Run `touch "$HOME/.mirasim/capture.off"`.
 3. Toggle off **"Help improve Mira"** in desktop Settings.
 
-### 8. What changed across `v0.0.896–0.0.899` (default permissions, model inspection, pane tabs & fixes)?
+### 8. What changed across `v0.0.896–0.0.902` (default permissions, model inspection, Inbox controls & fixes)?
 - **Default permissions moved**: Starting in `v0.0.896`, the default permissions switch was removed from the model picker and consolidated into **Settings › Agents** (`mirasim ui-cli --port 4970 ui settings.open --value agents`).
 - **Verify answering model**: Since `v0.0.898`, **hover or long-press any assistant reply** to inspect which model produced it.
 - **Codex startup hangs or Windows `Ctrl+C` exits**: Upgrade to `v0.0.898+`, which fixes Codex startup hangs on long session histories and prevents `Ctrl+C` on a running command from quitting the Windows agent.
 - **Pane tab grouping, Work resizing & mobile/editor fixes (`v0.0.899`)**: Drag a session pane onto a tab or `+` to group sessions as tabs; drag to resize Work item columns and the details pane; hover Inbox tasks to read summaries without opening them; navigate search results with arrow keys and `Enter`; switch Mac displays from mobile Remote desktop; and get fixes keeping unanswered questions in view on mobile resume, restoring **Reply** in chat right-click menus, and styling document headings/lists/colors without reselecting text.
+- **Topic previews, Inbox controls, safe session deletion & 9 core fixes (`v0.0.902`)**: Files mentioned in replies appear inline in topics with previews; assign tasks from the `⋯` menu and switch the composer between **"Assign to Mira Bot"** and **"Comment only"**; deleting a session keeps the agent's local conversation unless permanent deletion is selected; hover drag handles reorder goals manually; Inbox adds unified search/filter, direct pin/unpin, row `⋯` archive, and a sticky header on hover; desktop bottom-right opens phone connection details while mobile long-presses workspaces to restore archived sessions and renders custom space icons on phone and iPad; plus fixes for plugin source timeout freezes, custom ACP agents over `stdio MCP`, duplicate tool calls after restart resume, stray Codex file tags/temp paths, independent window results syncing to Mira Bot chat, Computer Use permission reuse within a task, space list machine deduplication, and preserving mobile **"Only mine"** across space switches.
 
 ## ✅ Mastery Checklist
 

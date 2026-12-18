@@ -2,8 +2,8 @@
 title: Computer Use 浏览器隔离、空间应用与公开变现
 description: 深度对比 Mira Computer Use 三种浏览器模式（内嵌 / 独立复态 / Chrome 扩展 Mira 标签组隔离与站点黑白名单）、macOS 原生应用控制、自然语言生成空间应用（Space Apps）与公开空间 0 抽成发布流程。
 icon: Globe
-miraVersion: "0.0.899"
-updatedAt: "2026-12-17"
+miraVersion: "0.0.902"
+updatedAt: "2026-12-18"
 readingTime: 7 分钟
 level: advanced
 ---
@@ -35,7 +35,7 @@ level: advanced
     | **2. 独立浏览器（可复制 Chrome 登录态）** | 按需导入并保留常用 Chrome 登录状态 | 需登录 SaaS 后台做自动化、无感拉取报表 | 注意清理临时会话或限定专用账号 Profile |
     | **3. Chrome 扩展（Mira 标签组隔离）** | 直接在你的 Chrome 内新建专用 **Mira 标签组** 隔离操作范围 | 结合个人日常浏览器插件与现成登录态协同调试 | 务必配置 **站点黑白名单** 限制可访问域名 |
 
-    通过命令一行查看当前 Computer Use 开关与 macOS 辅助功能/录屏权限状态：
+    通过命令一行查看当前 Computer Use 开关与 macOS 辅助功能/录屏权限状态（自 `v0.0.902` 起，同一任务内 Computer Use 会自动复用已授予的桌面权限，不再重复弹窗）：
 
     ```bash
     "$HOME/.mirasim/bin/mirasim" ui-cli computer-use
@@ -79,7 +79,7 @@ level: advanced
 
 ## ⚠️ 常见错误与避坑
 
-- **macOS 原生应用控制没反应**：在系统设置隐私与安全性里若未放行辅助功能（Accessibility）或屏幕录制权限，`ui-cli permissions` 会显示缺失项——先补齐 TCC 授权再跑桌面自动化。
+- **macOS 原生应用控制没反应或反复弹窗**：在系统设置隐私与安全性里若未放行辅助功能（Accessibility）或屏幕录制权限，`ui-cli permissions` 会显示缺失项——先补齐 TCC 授权再跑桌面自动化；请同时升级至 `v0.0.902+`，同一任务内 Computer Use 已支持自动复用已授予的桌面权限，避免连续操作时重复弹窗。
 - **`mirasim publish` 提示找不到应用进程**：发布命令需要与运行中的 Mira 桌面端或本地服务配合工作；确认宿主运行正常且 `publish check` 零错误后再提交。
 
 ## ✅ 本篇通关清单

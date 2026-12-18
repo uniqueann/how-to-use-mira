@@ -272,7 +272,7 @@ export function getPitfallCards(lang: LandingLocale): PitfallCardItem[] {
           href: `/${lang}/docs/core/spaces-and-sandboxes/`,
         },
         {
-          label: isZh ? 'v0.0.859–899 更新雷达' : 'v0.0.859–899 Release Radar',
+          label: isZh ? 'v0.0.859–902 更新雷达' : 'v0.0.859–902 Release Radar',
           href: `/${lang}/docs/reference/whats-new/`,
         },
       ],

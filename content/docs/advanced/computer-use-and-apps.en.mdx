@@ -2,8 +2,8 @@
 title: Computer Use, Space Apps & Public Publishing
 description: Choose among Mira Computer Use's three browser modes (embedded, cloned-session standalone, and Chrome Extension Mira tab-group isolation with allow/block lists), verify macOS app permissions, build Space Apps in plain language, and publish to mira.pro/explore with 0% commission.
 icon: Globe
-miraVersion: "0.0.899"
-updatedAt: "2026-12-17"
+miraVersion: "0.0.902"
+updatedAt: "2026-12-18"
 readingTime: 7 min
 level: advanced
 ---
@@ -34,6 +34,8 @@ When automating authenticated web dashboards, prefer the **Chrome Extension (Mir
     | **1. Embedded Browser** | Bound to Workbench, isolated from daily Chrome profile | `localhost` QA & HTML element annotations | Zero exposure to personal cookies |
     | **2. Standalone Browser** | Dedicated browser that can copy Chrome login state | Authenticated SaaS automation & scraping | Scope to dedicated test profiles |
     | **3. Chrome Extension** | Operates inside an isolated **Mira tab group** in your Chrome | Leveraging existing extensions & active logins | Enforce strict **domain allow/block lists** |
+
+    Check Computer Use status and macOS Accessibility/Screen Recording grants below (starting in `v0.0.902`, Computer Use automatically reuses granted desktop permissions within a task instead of prompting repeatedly):
 
     ```bash
     "$HOME/.mirasim/bin/mirasim" ui-cli computer-use
@@ -69,7 +71,7 @@ When automating authenticated web dashboards, prefer the **Chrome Extension (Mir
 
 ## ⚠️ Common Pitfalls
 
-- **macOS native app control fails silently**: Run `ui-cli permissions` to verify Accessibility and Screen Recording grants under macOS Privacy & Security.
+- **macOS native app control fails silently or keeps re-prompting**: Run `ui-cli permissions` to verify Accessibility and Screen Recording grants under macOS Privacy & Security, and upgrade to `v0.0.902+` so Computer Use reuses granted desktop permissions within the same task without repeated permission dialogs.
 - **`mirasim publish` needs a running host**: Keep the Mira desktop app or server active when running `check`, `preview`, or `submit`.
 
 ## ✅ Mastery Checklist

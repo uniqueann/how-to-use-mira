@@ -2,14 +2,14 @@
 title: Skills、自定义 MCP 与 35 平台 Live Data
 description: 掌握全局与工作区 .mirasim/skills 编写与 / 触发、ui-cli skill sync 同步各 Agent 技能、自定义 MCP 添加与 mcp health 实时探活、60+ 连接器直搜官方 MCP Registry 及内置 35 平台全网数据 Live Data 模板。
 icon: Plug
-miraVersion: "0.0.899"
-updatedAt: "2026-12-17"
+miraVersion: "0.0.902"
+updatedAt: "2026-12-18"
 readingTime: 8 分钟
 level: advanced
 ---
 
-<Callout type="info" title="Plugins 统一入口（v0.0.886 – v0.0.889）">
-从 `v0.0.886` 起，`设置 › 插件` 重构为双 Tab 与品牌卡片并带分步配置引导（装完即开设置向导）；`v0.0.889` 支持 **通过链接一键导入带 Skills 的连接器**，直接在卡片上独立启停已就绪的连接器。
+<Callout type="info" title="Plugins 统一入口与稳定加载（v0.0.886 – v0.0.902）">
+从 `v0.0.886` 起，`设置 › 插件` 重构为双 Tab 与品牌卡片并带分步配置引导（装完即开设置向导）；`v0.0.889` 支持 **通过链接一键导入带 Skills 的连接器**，直接在卡片上独立启停已就绪的连接器；`v0.0.902` 修复插件源超时导致首次加载卡死的问题（超时时插件页可正常打开），并恢复通过 `stdio MCP` 连接的自定义 ACP 智能体正常运行。
 </Callout>
 
 ## 🎯 本节目标
@@ -88,6 +88,7 @@ level: advanced
 
 - **MCP 配好了但对话里 Agent 调不到工具**：务必跑一次 `ui-cli mcp health` 或 `connectors validate`，很多时候是 OAuth 授权链接未点开（用 `mcp oauth` / `connectors auth` 拿授权 URL）或未在指定 Agent 上开启注入（`connectors enable --agent ...`）。
 - **把私密环境配置写进项目 `.mirasim/skills` 并误提交到公开仓**：`.mirasim/skills` 适合存放团队共享的工作流指令，API Key / Token 一律走环境变量或 `connectors vault`。
+- **插件页首次加载卡死或自定义 ACP 智能体连不上 `stdio MCP`**：升级至 `v0.0.902+`——当某个插件源超时时插件页仍可正常打开不再卡死，且通过 `stdio MCP` 连接的自定义 ACP 智能体已恢复可用。
 
 ## ✅ 本篇通关清单
 

@@ -2,14 +2,14 @@
 title: Parallel Sessions, Steer/Fork & Git Worktrees
 description: Run 11 native agents in parallel, switch agents mid-turn with backup models, steer running turns (including Pi since v0.0.893), compare approaches with Fork Tree, preview file rewinds, and handle dirty worktree deletion guards.
 icon: GitBranch
-miraVersion: "0.0.899"
-updatedAt: "2026-12-17"
+miraVersion: "0.0.902"
+updatedAt: "2026-12-18"
 readingTime: 8 min
 level: daily
 ---
 
-<Callout type="info" title="New in v0.0.893 – v0.0.899">
-Since `v0.0.893`, you can **send corrections in chat while Pi is running** without waiting for the turn to settle, switch between flat and grouped views, nest forks via **Fork Tree**, and inspect sub-agents grouped beneath the spawning turn. `v0.0.894` added collapse-to-top for long messages and voice transcript copying; `v0.0.896–0.0.898` let you **hover or long-press an assistant reply to see which model answered it**, consolidate default permissions into **Settings › Agents**, and fix Codex long-history startup hangs and Windows `Ctrl+C` agent exits; and `v0.0.899` adds **drag-a-pane onto a tab or `+` button to group sessions as tabs** while restoring **Reply** in the chat message right-click menu.
+<Callout type="info" title="New in v0.0.893 – v0.0.902">
+Since `v0.0.893`, you can **send corrections in chat while Pi is running** without waiting for the turn to settle, switch between flat and grouped views, nest forks via **Fork Tree**, and inspect sub-agents grouped beneath the spawning turn. `v0.0.894` added collapse-to-top for long messages and voice transcript copying; `v0.0.896–0.0.898` let you **hover or long-press an assistant reply to see which model answered it**, consolidate default permissions into **Settings › Agents**, and fix Codex long-history startup hangs and Windows `Ctrl+C` agent exits; `v0.0.899` added **drag-a-pane onto a tab or `+` button to group sessions as tabs** and restored **Reply** in chat right-click menus; and `v0.0.902` **keeps the agent's local conversation when deleting a session unless permanent deletion is selected**, while fixing duplicate tool calls after restart resume, stray file tags/temp paths in Codex replies, and custom ACP agents over `stdio MCP`.
 </Callout>
 
 ## 🎯 Objectives
@@ -77,6 +77,8 @@ Since `v0.0.893`, you can **send corrections in chat while Pi is running** witho
       Deleting a session preserves any worktree containing modified or untracked files. Inspect cleanup status first and run `workspace upkeep` once diffs are committed or stashed.
     </Callout>
 
+    Starting in `v0.0.902`, **deleting a session keeps the agent's local conversation by default** so underlying transcripts remain recoverable—only selecting **permanent deletion** clears the raw local agent history.
+
     ```bash
     "$HOME/.mirasim/bin/mirasim" ui-cli session delete-info --session sess_xxx
     "$HOME/.mirasim/bin/mirasim" ui-cli workspace upkeep --path ~/code/my-app
@@ -91,6 +93,7 @@ Since `v0.0.893`, you can **send corrections in chat while Pi is running** witho
 - **"Missing" bot/cron sessions**: Check whether **"Hide assistant & automated"** is toggled in the sidebar filter (`v0.0.851`).
 - **Default permissions missing from the model picker**: Consolidated into **Settings › Agents** starting in `v0.0.896`.
 - **Codex startup hangs on long history or Windows `Ctrl+C` exits**: Upgrade to `v0.0.898+`, which fixes Codex startup stalls with long past sessions and prevents `Ctrl+C` on a running command from terminating the Windows agent.
+- **Duplicate tool calls after restart, stray Codex paths, or failing custom ACP agents**: Upgrade to `v0.0.902+`, which removes duplicate tool calls when resuming a session after restart, keeps Codex replies free of stray file tags or temporary paths, and restores custom ACP agents connecting over `stdio MCP`.
 
 ## ✅ Mastery Checklist
 

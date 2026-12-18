@@ -2,14 +2,14 @@
 title: Skills, Custom MCP & 35-Platform Live Data
 description: Author workspace and global .mirasim/skills invoked via /, sync existing agent skills, probe custom MCP servers with mcp health, search the official MCP Registry across 60+ connectors, and query 35-platform Live Data without external API keys.
 icon: Plug
-miraVersion: "0.0.899"
-updatedAt: "2026-12-17"
+miraVersion: "0.0.902"
+updatedAt: "2026-12-18"
 readingTime: 8 min
 level: advanced
 ---
 
-<Callout type="info" title="Unified Plugins Hub (v0.0.886 – v0.0.889)">
-`Settings > Plugins` now splits cleanly into two tabs with guided brand cards (`v0.0.886`), supports **importing connectors with their bundled skills straight from a link**, and toggles ready connectors right from their cards (`v0.0.889`).
+<Callout type="info" title="Unified Plugins Hub & Load Resilience (v0.0.886 – v0.0.902)">
+`Settings > Plugins` now splits cleanly into two tabs with guided brand cards (`v0.0.886`), supports **importing connectors with their bundled skills straight from a link** and toggling ready connectors right from their cards (`v0.0.889`), and in `v0.0.902` opens normally even when a plugin source times out (no first-load freeze) while restoring custom ACP agents connecting over `stdio MCP`.
 </Callout>
 
 ## 🎯 Objectives
@@ -70,6 +70,7 @@ level: advanced
 
 - **Configured MCP exposes 0 tools**: Always run `ui-cli mcp health` or `connectors validate`, and check `mcp oauth` / `connectors enable --agent <name>` if OAuth or per-agent binding is pending.
 - **Hardcoding secrets in `.mirasim/skills`**: Keep checked-in `SKILL.md` files secret-free; store tokens in environment variables or Space Vault.
+- **Plugins page freezing on first load or custom ACP agent failing on `stdio MCP`**: Upgrade to `v0.0.902+` so plugin source timeouts no longer block the Plugins page and custom ACP agents over `stdio MCP` run cleanly again.
 
 ## ✅ Mastery Checklist
 
