@@ -108,8 +108,8 @@ export default async function LangLandingPage({
                   <Zap className="size-3.5 shrink-0" />
                   <span className="truncate sm:whitespace-normal">
                     {isZh
-                      ? 'v0.0.902 更新雷达：话题提及文件预览 · 任务指派与回复分流 · 收件箱搜索/置顶/归档 · 删除保留原始对话 · 手机恢复归档会话 →'
-                      : 'v0.0.902 Radar: Topic File Previews · Task Assign & Composer Mode · Inbox Search/Pin/Archive · Safe Session Delete · Mobile Archive Restore →'}
+                      ? 'v0.0.904 更新雷达：收件箱重构与单栏/折叠置顶 · 插件发现页改版与 Slack 官方 MCP · 每日简报快捷归档交接 · 手机卡片与通知直达 →'
+                      : 'v0.0.904 Radar: Redesigned Inbox & Discover Plugins · Official Slack MCP · Daily Brief Quick Actions · Mobile Cards & Direct Notifications →'}
                   </span>
                 </Link>
               </div>

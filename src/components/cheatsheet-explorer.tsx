@@ -167,6 +167,19 @@ const ITEMS: ExplorerItem[] = [
     },
   },
   {
+    id: 'ui-v904-inbox-discover-brief-mobile',
+    category: 'shortcuts',
+    title: {
+      zh: '收件箱重构、插件发现页改版、每日简报快捷操作与手机卡片/通知直达',
+      en: 'Inbox Overhaul, Discover Plugins, Daily Brief Actions & Mobile Cards',
+    },
+    description: {
+      zh: '收件箱默认合并任务与提及、顶部视图标签回归并配可折叠搜索入口、支持单栏浏览（直到手动展开）与置顶分组展开/折叠；插件发现页改版（分类筛选与紧凑卡片）并新增 Slack 官方 MCP 集成文档；每日简报卡片升级新增快捷归档与交接操作；桌面端与手机端精简账户列表；手机端目标详情/日程/资产卡片改版且点击通知直达消息列表。',
+      en: 'Inbox merges tasks and mentions by default, restores top view tabs with a collapsible search icon, browses in one column until expanded, and adds a collapsible pinned group; Discover plugins adds filters and compact cards alongside official Slack MCP docs; daily brief cards add quick archive and handoff actions; account lists are simplified on desktop and mobile; mobile redesigns goal details, schedules, and assets and opens notifications straight to the message list.',
+    },
+    badge: { zh: 'v0.0.904', en: 'v0.0.904' },
+  },
+  {
     id: 'ui-v902-inbox-collab-delete-mobile',
     category: 'shortcuts',
     title: {
@@ -253,6 +266,20 @@ const ITEMS: ExplorerItem[] = [
       en: 'Probe host connectivity to relay edge and verify Linux bubblewrap/socat/setpriv.',
     },
     commands: ['mirasim ui-cli egress', 'which bwrap socat setpriv'],
+  },
+  {
+    id: 'diag-v904-codex-key-inbox-export-ios',
+    category: 'privacy',
+    title: {
+      zh: 'Codex 自定义 API 密钥报错、导出 HTML 保真与 iOS 滚动稳定修复',
+      en: 'Custom-Key Codex Replies, Export HTML Fidelity & iOS Scroll Stability',
+    },
+    description: {
+      zh: 'v0.0.904 修复使用自定义 API 密钥的 Codex 对话回复前报错、更新后重启不再反复提示导入项目、收件箱正常显示引用提问的助手回复、向下滚动时未读任务报告保持未读、导出与分享文档完整保留 HTML 格式/对齐样式/下划线、点击插件菜单外部（即使光标在预览区域上方）即可关闭菜单，以及 iOS 加载更早消息时保持浏览位置不跳动。',
+      en: 'v0.0.904 fixes Codex conversations using your own API key replying instead of failing beforehand, stops update restarts from prompting to import projects, keeps quoted assistant replies visible in Inbox, preserves unread task reports while scrolling down, retains HTML formatting/alignment/underlines on export and share, closes the plugin menu when clicking outside over a preview, and keeps iOS scroll position when older messages load.',
+    },
+    commands: ['mirasim version', 'mirasim ui-cli provider scan'],
+    badge: { zh: 'v0.0.904', en: 'v0.0.904' },
   },
   {
     id: 'diag-v902-plugins-acp-permissions',

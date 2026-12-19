@@ -2,14 +2,14 @@
 title: Skills、自定义 MCP 与 35 平台 Live Data
 description: 掌握全局与工作区 .mirasim/skills 编写与 / 触发、ui-cli skill sync 同步各 Agent 技能、自定义 MCP 添加与 mcp health 实时探活、60+ 连接器直搜官方 MCP Registry 及内置 35 平台全网数据 Live Data 模板。
 icon: Plug
-miraVersion: "0.0.902"
-updatedAt: "2026-12-18"
+miraVersion: "0.0.904"
+updatedAt: "2026-12-19"
 readingTime: 8 分钟
 level: advanced
 ---
 
-<Callout type="info" title="Plugins 统一入口与稳定加载（v0.0.886 – v0.0.902）">
-从 `v0.0.886` 起，`设置 › 插件` 重构为双 Tab 与品牌卡片并带分步配置引导（装完即开设置向导）；`v0.0.889` 支持 **通过链接一键导入带 Skills 的连接器**，直接在卡片上独立启停已就绪的连接器；`v0.0.902` 修复插件源超时导致首次加载卡死的问题（超时时插件页可正常打开），并恢复通过 `stdio MCP` 连接的自定义 ACP 智能体正常运行。
+<Callout type="info" title="Plugins 统一入口与稳定加载（v0.0.886 – v0.0.904）">
+从 `v0.0.886` 起，`设置 › 插件` 重构为双 Tab 与品牌卡片并带分步配置引导（装完即开设置向导）；`v0.0.889` 支持 **通过链接一键导入带 Skills 的连接器**，直接在卡片上独立启停已就绪的连接器；`v0.0.902` 修复插件源超时导致首次加载卡死并恢复自定义 ACP 智能体的 `stdio MCP` 连接；`v0.0.904` **全新改版 Mira 插件发现页（支持分类筛选与紧凑卡片）**，修复点击插件菜单外部（即使光标在预览区域上方）即可关闭菜单，并配套新增 **Slack 官方 MCP 集成文档**（与 Zoom 并列）。
 </Callout>
 
 ## 🎯 本节目标
@@ -73,6 +73,10 @@ level: advanced
     "$HOME/.mirasim/bin/mirasim" ui-cli connectors validate my-connector
     "$HOME/.mirasim/bin/mirasim" ui-cli connectors enable my-connector --agent claude
     ```
+
+    **Slack 官方 MCP 集成（官网 27 篇文档新增，与 Zoom 并列）**：参考官方指南 [`mira.pro/docs/zh/integrations/slack`](https://mira.pro/docs/zh/integrations/slack)，可在 **`插件 › 连接器`** 搜索 **Slack 官方连接器** → 点击 **「连接」**（按提示选「个人账号」）→ 浏览器完成 Slack 工作区 OAuth 授权 → 回到 Mira 详情点击 **「验证」**。
+    - **最小只读权限设计**：基于 Slack 官方 MCP 服务，默认仅申请公开频道只读权限（`channels:history`、`channels:read`、`search:read.public`、`search:read.users`、`users:read`）与可选的发消息权限 `chat:write`（若浏览器弹窗索取私有频道、私信或文件权限，请立即取消并检查 Mira 版本）。
+    - **可用范围与撤销**：在 Mira 上架 Slack Marketplace 前，Slack 仅允许创建该应用的 Slack 工作区或所属企业组织使用（且可能需管理员批准）。断开个人账号路径为 **`插件 › 连接器 › 已添加 › 我的账号`**，也可在 Slack 应用的 `Configuration › Your authorization` 中点击 `Revoke` 撤销授权。
   </Step>
 
   <Step>
@@ -89,6 +93,8 @@ level: advanced
 - **MCP 配好了但对话里 Agent 调不到工具**：务必跑一次 `ui-cli mcp health` 或 `connectors validate`，很多时候是 OAuth 授权链接未点开（用 `mcp oauth` / `connectors auth` 拿授权 URL）或未在指定 Agent 上开启注入（`connectors enable --agent ...`）。
 - **把私密环境配置写进项目 `.mirasim/skills` 并误提交到公开仓**：`.mirasim/skills` 适合存放团队共享的工作流指令，API Key / Token 一律走环境变量或 `connectors vault`。
 - **插件页首次加载卡死或自定义 ACP 智能体连不上 `stdio MCP`**：升级至 `v0.0.902+`——当某个插件源超时时插件页仍可正常打开不再卡死，且通过 `stdio MCP` 连接的自定义 ACP 智能体已恢复可用。
+- **光标停在预览区域上方时点插件菜单外部关不掉菜单**：升级至 `v0.0.904+`，已修复预览区上方的点击穿透关闭问题。
+- **Slack 官方连接器授权成功但 Mira 验证失败**：先核对 Slack 工作区是否在上架 Marketplace 前满足创建组织/工作区资格，并联系管理员检查应用访问设置（追加额外权限无法解除 MCP 资格限制）。
 
 ## ✅ 本篇通关清单
 

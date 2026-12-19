@@ -1,20 +1,20 @@
 ---
-title: What's New Radar (v0.0.859 → v0.0.902)
-description: Plain-language changelog radar from the Mirasim → Mira rebrand (v0.0.859 / 863) through v0.0.902—covering inline topic file previews, task teammate assignment and Assign to Mira Bot / Comment only composer mode, unified Inbox search/filter/pin/archive, safe session deletion keeping local agent transcripts, goal drag-handle reordering, mobile archived session restore & custom space icons, plus 9 key fixes across plugins, ACP stdio MCP, and Computer Use permission reuse.
+title: What's New Radar (v0.0.859 → v0.0.904)
+description: Plain-language changelog radar from the Mirasim → Mira rebrand (v0.0.859 / 863) through v0.0.904—covering the redesigned Discover plugins page with filters and compact cards, daily brief quick archive/handoff actions, Inbox overhaul (merged tasks & mentions, top view tabs, collapsible search, one-column mode, collapsible pinned group), simpler account lists, redesigned mobile cards & direct notification list, 7 fixes across custom-key Codex replies, HTML export fidelity, unread task reports, and iOS scroll stability, plus official Slack MCP docs and the 2026-12-18 /models update.
 icon: Sparkles
-miraVersion: "0.0.902"
-updatedAt: "2026-12-18"
+miraVersion: "0.0.904"
+updatedAt: "2026-12-19"
 readingTime: 6 min
 level: reference
 ---
 
 <Callout type="info" title="Verified Against mira.pro/changelog">
-This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.902`) into practical workflow upgrades for developers.
+This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.904`) into practical workflow upgrades for developers.
 </Callout>
 
 ## 🎯 Objectives
 
-- Catch up on the major UI, Agent, and Git upgrades shipped through `v0.0.902`.
+- Catch up on the major UI, Agent, and Git upgrades shipped through `v0.0.904`.
 - Understand backward compatibility following the Dec 2026 **Mirasim -> Mira** rebrand.
 
 ## 📋 Prerequisites
@@ -25,7 +25,17 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.902`) into p
 
 <Steps>
   <Step>
-    ### `v0.0.902` (Current Stable · 2026-12-17): Topic File Previews, Composer Modes, Inbox Search/Pin/Archive & Safe Session Delete
+    ### `v0.0.904` (Current Stable · 2026-12-18): Redesigned Discover Plugins, Inbox Overhaul, Daily Brief Actions & Official Slack MCP
+
+    - **Discover Plugins & Daily Briefs (2 New)**: Browse Mira plugins in a redesigned Discover page with filters and compact cards; cleaner daily brief cards add quick archive and handoff actions.
+    - **Inbox Overhaul (4 New)**: Find tasks and mentions together in your Inbox by default; top view tabs return with a collapsible search icon; browse your Inbox in one column until you expand it; collapse or expand the pinned group in Inbox to save space.
+    - **Account Lists & Mobile (3 New)**: Simpler account lists on desktop and your phone; mobile goal details, schedules, and assets are redesigned for cleaner touch control; mobile notifications open straight to your message list.
+    - **Stability & UX Fixes (7 Fixes)**: Codex conversations using your own API key now reply instead of failing beforehand; restarting Mira after an update no longer prompts you to import projects; Inbox shows assistant replies even when they quote your question; exported and shared documents retain HTML formatting, alignment, and underlines; unread task reports stay unread when scrolling down a conversation instead of being marked read; clicking outside the plugin menu closes it even over a preview; and iOS keeps your scroll position when older messages load instead of jumping.
+    - **Official Docs & Model Catalog Sync**: Added the [official Slack MCP integration guide](https://mira.pro/docs/integrations/slack) alongside Zoom (27 official doc subpages, read-only public channel scopes by default plus optional `chat:write`); [`mira.pro/models`](https://mira.pro/models) updated on `2026-12-18` to **9 providers / 25 models** (including two Gemini image models: `Gemini 3 Pro Image` and `Gemini 3.1 Flash Image`), with plan prices and core multipliers unchanged.
+  </Step>
+
+  <Step>
+    ### `v0.0.902` (2026-12-17): Topic File Previews, Composer Modes, Inbox Search/Pin/Archive & Safe Session Delete
 
     - **Topics & Collaboration (3 New)**: Files mentioned in an answer now appear directly in the topic with previews; assign tasks to teammates from the `⋯` menu; choose **"Assign to Mira Bot"** or **"Comment only"** in the composer.
     - **Sessions & Goals (2 New)**: Deleting a session keeps the agent's local conversation unless permanent deletion is selected; reorder goals manually with drag handles that appear on hover.
@@ -108,6 +118,8 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.902`) into p
 - **Looking for `~/.mira/` after the rename**: The CLI binary (`mirasim`) and local directory (`~/.mirasim/`) intentionally retain their names so existing scripts stay intact.
 - **Missing default permissions toggle in the model picker**: Starting in `v0.0.896`, default permissions moved into **Settings › Agents**.
 - **Want to wipe raw local agent history when deleting a session**: Since `v0.0.902`, deleting a session preserves the agent's local conversation by default; select permanent deletion explicitly to purge it.
+- **Codex fails before replying when using a custom API key**: Upgrade to `v0.0.904+`, which resolves that failure.
+- **Slack MCP verification fails with app not approved for MCP**: Until Mira is listed on the Slack Marketplace, Slack allows MCP access only in the workspace or Enterprise organization where the app was created (admin approval may also be required).
 
 ## ✅ Mastery Checklist
 
@@ -115,7 +127,7 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.902`) into p
   docId="whats-new"
   lang="en"
   items={[
-    "Confirmed v0.0.902 is installed and tried topic file previews, Inbox search/pin/archive, composer mode switching, or goal drag handles",
+    "Confirmed v0.0.904 is installed and tried the redesigned Discover plugins page, Inbox single-column/pinned collapse, daily brief quick actions, or official Slack MCP",
     "Tested 80%–200% desktop UI scaling or right-bar pinning/reordering",
     "Tried paste-to-clone Git URLs or HTML preview element comments",
     "Understood why ~/.mirasim/ and mirasim CLI names remain compatible post-rebrand",

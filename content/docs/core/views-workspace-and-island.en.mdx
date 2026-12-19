@@ -2,14 +2,14 @@
 title: 7 Views, Workspace Git Graph & Turn Island
 description: Navigate Mira's 7 main views, clone workspaces straight from pasted Git URLs, inspect commit branch graphs and AI diffs, pan the infinite Panorama canvas, annotate HTML previews, and answer approvals via macOS Turn Island.
 icon: LayoutGrid
-miraVersion: "0.0.902"
-updatedAt: "2026-12-18"
+miraVersion: "0.0.904"
+updatedAt: "2026-12-19"
 readingTime: 7 min
 level: daily
 ---
 
-<Callout type="info" title="Recent UI & Workspace Upgrades (v0.0.863 – v0.0.902)">
-Mira Workbench provides **7 primary views + a reorderable right bar** (`v0.0.886`), inline topic previews for mentioned files, unified Inbox search/filter, direct pin/unpin, row-end `⋯` archiving, and sticky Inbox headers on hover (`v0.0.902`), drag-to-tab session pane grouping, resizable Work columns and details pane, Inbox hover summaries, search keyboard navigation, restored chat Reply menu, and reselect-free document styling (`v0.0.899`), alongside wide-screen Work split-view & search, Inbox handoff visibility (`Archived`, `"Hide notifications"`, and waiting-only badges in `v0.0.896–0.0.898`), per-workspace sidebar icons and large-text paging (`v0.0.894`), paste-to-clone Git URLs (`v0.0.883`), Git branch graph (`v0.0.863`), the infinite **Panorama** canvas (`v0.0.868`), HTML preview annotations (`v0.0.880`), and `80%–200%` UI text scaling (`v0.0.891`).
+<Callout type="info" title="Recent UI & Workspace Upgrades (v0.0.863 – v0.0.904)">
+Mira Workbench provides **7 primary views + a reorderable right bar** (`v0.0.886`), the `v0.0.904` Inbox overhaul (merged tasks & mentions by default, returning top view tabs with collapsible search, one-column mode until expanded, collapsible pinned group), cleaner daily brief cards with quick archive/handoff, plus fixes keeping quoted assistant replies visible, unread task reports unread while scrolling, and HTML formatting/alignment/underlines intact on export & share—building on `v0.0.902` inline topic file previews, unified Inbox search/filter/pin/`⋯` archive, `v0.0.899` drag-to-tab pane grouping, resizable Work columns, hover summaries, search keyboard nav, restored chat Reply menu, and reselect-free document styling, plus `v0.0.896–0.0.898` wide-screen Work split-view, `v0.0.894` workspace icons and large-text paging, `v0.0.883` paste-to-clone Git URLs, `v0.0.863` Git branch graph, `v0.0.868` infinite **Panorama** canvas, `v0.0.880` HTML preview annotations, and `80%–200%` UI text scaling (`v0.0.891`).
 </Callout>
 
 ## 🎯 Objectives
@@ -31,10 +31,10 @@ Mira Workbench provides **7 primary views + a reorderable right bar** (`v0.0.886
 
     | View | Engineering Purpose | Pro Tip |
     | --- | --- | --- |
-    | **1. Messages** | Lobby, channels, DMs & threads for `@Mira Bot` delegation | Topic inline file previews, unified Inbox search/filter, direct pin/unpin, `⋯` row archiving & persistent hover header (`v0.0.902`); hover summaries & search keyboard nav (`v0.0.899`); handoff destination & **Hide notifications** (`v0.0.896–0.0.898`) |
+    | **1. Messages** | Lobby, channels, DMs & threads for `@Mira Bot` delegation | Merged tasks & mentions, top view tabs + collapsible search, one-column mode, collapsible pinned group & daily brief quick actions (`v0.0.904`); inline file previews, pin/unpin & `⋯` archive (`v0.0.902`); hover summaries & search keys (`v0.0.899`) |
     | **2. Sessions** | Multi-CLI workspace with flat, folder & Fork Tree layouts | Drag a pane onto a tab or `+` to group as tabs (`v0.0.899`); sub-agents fold beneath parent turn (`v0.0.881`) |
     | **3. Issues (`T-1…`)** | List, Kanban, and table views linked to `/goal` | Drag to resize columns & details pane (`v0.0.899`); wide-screen split view & search (`v0.0.898`); GitHub/GitLab/Gitee/Gitea sync |
-    | **4. Files** | Deliverables & shared docs | Change headings/lists/color without reselecting (`v0.0.899`); large-text paging & batch copy/move (`v0.0.894`) |
+    | **4. Files** | Deliverables & shared docs | Exported/shared docs preserve HTML formatting, alignment & underlines (`v0.0.904`); style without reselecting (`v0.0.899`); large-text paging & batch copy/move (`v0.0.894`) |
     | **5. Workspaces** | Multi-folder trees, Git commit graph, Diffs & PRs | Per-workspace icons (`v0.0.894`); open Files/Git/Deliverables from sidebar (`v0.0.891`) |
     | **6. Members** | Collaborators, named assistants & market | Assign dedicated account holders per member |
     | **7. Automations** | Cron prompts & command jobs (`>= 10 min` cadence) | Optionally reuse one persistent session |
@@ -66,6 +66,7 @@ Mira Workbench provides **7 primary views + a reorderable right bar** (`v0.0.886
     - **Wide-Screen Work Search & Cleaner Inbox Handoff (`v0.0.896 – v0.0.898`)**: Wide screens display Work items side by side with the open item and add search, while new items and goals appear immediately; replying in Inbox keeps you on the item showing destination and assignee; the Inbox archive is renamed to **Archived**, drops the top-bar filter in favor of numeric dates, and adds **Hide notifications** under More; Inbox badges count only items waiting on you (no blue dot for background tasks), streamlined **Settings › Inbox** follows your language, and mid-task progress replies no longer swallow final answers.
     - **Pane Tab Grouping, Work Resizing & Search/Editor Ergonomics (`v0.0.899`)**: Drag a session pane onto a tab or the `+` button to group sessions as tabs; drag to resize columns and the details pane in **Work items**; hover over an Inbox task to read its summary without opening it; use arrow keys and `Enter` to open a message from search results; **Reply** is restored in the chat message right-click menu; and changing headings, lists, or text color in a document no longer requires reselecting text.
     - **Unified Inbox Controls & Inline Topic File Previews (`v0.0.902`)**: Search and filter your Inbox in one place, pin or unpin items directly, archive rows straight from each item's `⋯` menu, and keep the Inbox header visible while hovering over messages; meanwhile, files mentioned in an answer now render inline inside the topic with instant previews.
+    - **Inbox Overhaul, Daily Brief Actions & Export Fidelity (`v0.0.904`)**: Inbox shows tasks and mentions together by default, brings back top view tabs with a collapsible search icon, browses in one column until you expand it, and lets you collapse or expand the pinned group to save space. Daily brief cards add quick archive and handoff actions. Fixes ensure Inbox shows assistant replies even when they quote your question, unread task reports stay unread when scrolling down a conversation, and exported/shared documents retain HTML formatting, alignment, and underlines.
   </Step>
 
   <Step>

@@ -2,14 +2,14 @@
 title: Skills, Custom MCP & 35-Platform Live Data
 description: Author workspace and global .mirasim/skills invoked via /, sync existing agent skills, probe custom MCP servers with mcp health, search the official MCP Registry across 60+ connectors, and query 35-platform Live Data without external API keys.
 icon: Plug
-miraVersion: "0.0.902"
-updatedAt: "2026-12-18"
+miraVersion: "0.0.904"
+updatedAt: "2026-12-19"
 readingTime: 8 min
 level: advanced
 ---
 
-<Callout type="info" title="Unified Plugins Hub & Load Resilience (v0.0.886 – v0.0.902)">
-`Settings > Plugins` now splits cleanly into two tabs with guided brand cards (`v0.0.886`), supports **importing connectors with their bundled skills straight from a link** and toggling ready connectors right from their cards (`v0.0.889`), and in `v0.0.902` opens normally even when a plugin source times out (no first-load freeze) while restoring custom ACP agents connecting over `stdio MCP`.
+<Callout type="info" title="Unified Plugins Hub & Load Resilience (v0.0.886 – v0.0.904)">
+`Settings > Plugins` splits cleanly into two tabs with guided brand cards (`v0.0.886`), supports **importing connectors with their bundled skills straight from a link** (`v0.0.889`), avoids first-load freezes on source timeout while restoring custom ACP agents over `stdio MCP` (`v0.0.902`), and in `v0.0.904` launches a **redesigned Discover page with filters and compact cards**, fixes clicking outside the plugin menu to close it even over a preview, and pairs with the new **official Slack MCP integration guide** alongside Zoom.
 </Callout>
 
 ## 🎯 Objectives
@@ -57,6 +57,10 @@ level: advanced
     "$HOME/.mirasim/bin/mirasim" ui-cli connectors search "postgres"
     "$HOME/.mirasim/bin/mirasim" ui-cli connectors validate my-connector
     ```
+
+    **Official Slack MCP Integration (new alongside Zoom in the 27 official docs)**: See [`mira.pro/docs/integrations/slack`](https://mira.pro/docs/integrations/slack). Open **`Plugins › Connectors`**, search for the official **Slack** connector, click **Connect** (select *Personal account* if prompted), approve the Slack OAuth screen in your browser, and click **Verify** back in Mira.
+    - **Minimal read-only scopes**: Mira connects via Slack's official MCP server requesting public-channel read scopes (`channels:history`, `channels:read`, `search:read.public`, `search:read.users`, `users:read`) plus optional `chat:write` for sending messages (cancel and update Mira if asked for private channels, DMs, or files).
+    - **Eligibility & revocation**: Until Mira is listed on the Slack Marketplace, MCP access is restricted to the Slack workspace or Enterprise organization where the app was created (admin approval may apply). Disconnect via **`Plugins › Connectors › Added › My accounts`**, or click **Revoke** under `Your authorization` in Slack's app Configuration tab.
   </Step>
 
   <Step>
@@ -71,6 +75,8 @@ level: advanced
 - **Configured MCP exposes 0 tools**: Always run `ui-cli mcp health` or `connectors validate`, and check `mcp oauth` / `connectors enable --agent <name>` if OAuth or per-agent binding is pending.
 - **Hardcoding secrets in `.mirasim/skills`**: Keep checked-in `SKILL.md` files secret-free; store tokens in environment variables or Space Vault.
 - **Plugins page freezing on first load or custom ACP agent failing on `stdio MCP`**: Upgrade to `v0.0.902+` so plugin source timeouts no longer block the Plugins page and custom ACP agents over `stdio MCP` run cleanly again.
+- **Clicking outside the plugin menu fails to close it over a preview**: Fixed in `v0.0.904+`.
+- **Slack accepted sign-in but Mira verification failed**: Check workspace eligibility (pre-Marketplace restriction) and ask your Slack admin to verify app access; granting extra scopes won't lift that restriction.
 
 ## ✅ Mastery Checklist
 

@@ -2,14 +2,14 @@
 title: CLI & Shortcut Cheat Sheet + FAQ
 description: Filter every mirasim and ui-cli command, macOS/Windows-Linux shortcuts, local telemetry opt-out switches, and troubleshooting FAQs covering no-fallback billing, Mira Bot engine limits, dirty worktrees, Windows Goal/sandbox limits, and Linux bubblewrap.
 icon: Terminal
-miraVersion: "0.0.902"
-updatedAt: "2026-12-18"
+miraVersion: "0.0.904"
+updatedAt: "2026-12-19"
 readingTime: 8 min
 level: reference
 ---
 
-<Callout type="info" title="Instant Search Across Verified v0.0.902 Commands">
-Use the interactive explorer below to filter verified `mirasim 0.0.902` and `ui-cli` commands, keyboard shortcuts, and privacy toggles with one-click copy.
+<Callout type="info" title="Instant Search Across Verified v0.0.904 Commands">
+Use the interactive explorer below to filter verified `mirasim` (official baseline `v0.0.904`; local host CLI `0.0.905`) and `ui-cli` commands, keyboard shortcuts, and privacy toggles with one-click copy.
 </Callout>
 
 ## 🎯 Objectives
@@ -59,12 +59,13 @@ Apply all three:
 2. Run `touch "$HOME/.mirasim/capture.off"`.
 3. Toggle off **"Help improve Mira"** in desktop Settings.
 
-### 8. What changed across `v0.0.896–0.0.902` (default permissions, model inspection, Inbox controls & fixes)?
+### 8. What changed across `v0.0.896–0.0.904` (default permissions, model inspection, Inbox overhaul, Discover plugins & fixes)?
 - **Default permissions moved**: Starting in `v0.0.896`, the default permissions switch was removed from the model picker and consolidated into **Settings › Agents** (`mirasim ui-cli --port 4970 ui settings.open --value agents`).
 - **Verify answering model**: Since `v0.0.898`, **hover or long-press any assistant reply** to inspect which model produced it.
 - **Codex startup hangs or Windows `Ctrl+C` exits**: Upgrade to `v0.0.898+`, which fixes Codex startup hangs on long session histories and prevents `Ctrl+C` on a running command from quitting the Windows agent.
 - **Pane tab grouping, Work resizing & mobile/editor fixes (`v0.0.899`)**: Drag a session pane onto a tab or `+` to group sessions as tabs; drag to resize Work item columns and the details pane; hover Inbox tasks to read summaries without opening them; navigate search results with arrow keys and `Enter`; switch Mac displays from mobile Remote desktop; and get fixes keeping unanswered questions in view on mobile resume, restoring **Reply** in chat right-click menus, and styling document headings/lists/colors without reselecting text.
 - **Topic previews, Inbox controls, safe session deletion & 9 core fixes (`v0.0.902`)**: Files mentioned in replies appear inline in topics with previews; assign tasks from the `⋯` menu and switch the composer between **"Assign to Mira Bot"** and **"Comment only"**; deleting a session keeps the agent's local conversation unless permanent deletion is selected; hover drag handles reorder goals manually; Inbox adds unified search/filter, direct pin/unpin, row `⋯` archive, and a sticky header on hover; desktop bottom-right opens phone connection details while mobile long-presses workspaces to restore archived sessions and renders custom space icons on phone and iPad; plus fixes for plugin source timeout freezes, custom ACP agents over `stdio MCP`, duplicate tool calls after restart resume, stray Codex file tags/temp paths, independent window results syncing to Mira Bot chat, Computer Use permission reuse within a task, space list machine deduplication, and preserving mobile **"Only mine"** across space switches.
+- **Inbox overhaul, Discover plugins, daily brief actions, official Slack MCP & 7 core fixes (`v0.0.904`)**: Inbox merges tasks and mentions by default, restores top view tabs with a collapsible search icon, browses in one column until expanded, and lets you collapse/expand the pinned group; the Discover plugins page is redesigned with filters and compact cards alongside new **official Slack MCP docs** next to Zoom; daily brief cards add quick archive and handoff actions; account lists are simplified on desktop and mobile; mobile goal details, schedules, and assets are redesigned and notifications open straight to the message list; plus 7 fixes covering custom-API-key Codex replies, suppressed import prompts after restart on update, quoted assistant replies in Inbox, unread task reports staying unread while scrolling, HTML formatting/alignment/underline preservation on export & share, closing the plugin menu when clicking outside over a preview, and stable iOS scroll position when loading older messages.
 
 ## ✅ Mastery Checklist
 
