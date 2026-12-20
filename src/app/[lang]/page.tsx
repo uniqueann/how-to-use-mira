@@ -108,8 +108,8 @@ export default async function LangLandingPage({
                   <Zap className="size-3.5 shrink-0" />
                   <span className="truncate sm:whitespace-normal">
                     {isZh
-                      ? 'v0.0.904 更新雷达：收件箱重构与单栏/折叠置顶 · 插件发现页改版与 Slack 官方 MCP · 每日简报快捷归档交接 · 手机卡片与通知直达 →'
-                      : 'v0.0.904 Radar: Redesigned Inbox & Discover Plugins · Official Slack MCP · Daily Brief Quick Actions · Mobile Cards & Direct Notifications →'}
+                      ? 'v0.0.909 更新雷达：Antigravity/Claude 模型与推理强度选择 · Google 三件套一键连接 · 超过 100 MB 拖入与任务优先排序 · 手机语音/绿点同步修复 →'
+                      : 'v0.0.909 Radar: Antigravity/Claude Models & Effort · 1-Click Google Suite · Over 100 MB Drag & Active-First Tasks · Mobile Voice & Sync Fixes →'}
                   </span>
                 </Link>
               </div>

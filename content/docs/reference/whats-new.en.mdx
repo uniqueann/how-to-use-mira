@@ -1,20 +1,20 @@
 ---
-title: What's New Radar (v0.0.859 → v0.0.904)
-description: Plain-language changelog radar from the Mirasim → Mira rebrand (v0.0.859 / 863) through v0.0.904—covering the redesigned Discover plugins page with filters and compact cards, daily brief quick archive/handoff actions, Inbox overhaul (merged tasks & mentions, top view tabs, collapsible search, one-column mode, collapsible pinned group), simpler account lists, redesigned mobile cards & direct notification list, 7 fixes across custom-key Codex replies, HTML export fidelity, unread task reports, and iOS scroll stability, plus official Slack MCP docs and the 2026-12-18 /models update.
+title: What's New Radar (v0.0.859 → v0.0.909)
+description: Plain-language changelog radar from the Mirasim → Mira rebrand (v0.0.859 / 863) through v0.0.909—covering Windows Antigravity model list fix (v0.0.909), dragging files over 100 MB into local assistant desktop chats, active-first task ordering & green phone sync dot (v0.0.908), Antigravity/Claude models with Effort levels plus 8 fixes across Claude version labels, editing assistants, quota errors, mobile voice & headers (v0.0.907), 1-click Google Calendar/Drive/Gmail connect & 3 fixes (v0.0.905), and v0.0.904 Inbox/Discover overhaul.
 icon: Sparkles
-miraVersion: "0.0.904"
-updatedAt: "2026-12-19"
+miraVersion: "0.0.909"
+updatedAt: "2026-12-20"
 readingTime: 6 min
 level: reference
 ---
 
 <Callout type="info" title="Verified Against mira.pro/changelog">
-This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.904`) into practical workflow upgrades for developers.
+This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.909`) into practical workflow upgrades for developers.
 </Callout>
 
 ## 🎯 Objectives
 
-- Catch up on the major UI, Agent, and Git upgrades shipped through `v0.0.904`.
+- Catch up on the major UI, Agent, and Git upgrades shipped through `v0.0.909`.
 - Understand backward compatibility following the Dec 2026 **Mirasim -> Mira** rebrand.
 
 ## 📋 Prerequisites
@@ -25,7 +25,31 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.904`) into p
 
 <Steps>
   <Step>
-    ### `v0.0.904` (Current Stable · 2026-12-18): Redesigned Discover Plugins, Inbox Overhaul, Daily Brief Actions & Official Slack MCP
+    ### `v0.0.908 – v0.0.909` (Current Stable · 2026-12-19): Windows Antigravity Fix, Over 100 MB Drag & Active-First Tasks
+
+    - **`v0.0.909` Fixed (1 Fix)**: Windows: Antigravity model lists now load instead of failing.
+    - **`v0.0.908` New (2 New)**: Drag files **over 100 MB** into a direct chat with your local assistant on desktop; **running and queued tasks appear first** in each section, followed by unread results.
+    - **`v0.0.908` Fixed (1 Fix)**: The connection dot turns green once your phone finishes syncing.
+  </Step>
+
+  <Step>
+    ### `v0.0.907` (2026-12-19): Antigravity / Claude Models & Effort Levels Plus 8 Fixes
+
+    - **New (1 New)**: The model picker lists your account's **Antigravity and Claude Code models with their Effort levels**.
+    - **Model & Quota Fixes (3 Fixes)**: The Claude model menu drops "Default" and shows each model's version (like Opus 5.5); personal-quota model names are now readable in the model picker; Antigravity team accounts no longer show a false usage error.
+    - **Desktop & Plugin Fixes (2 Fixes)**: Desktop conversations no longer go empty after you edit an assistant; plugins opened from Messages no longer appear inside a hidden session.
+    - **Mobile Voice & Header Fixes (3 Fixes)**: Mobile voice input **sends as soon as you let go**, with no wait for the final correction; hold-to-talk works again after the keyboard closes; session headers are cleaner, with workspace switching kept in one place.
+  </Step>
+
+  <Step>
+    ### `v0.0.905` (2026-12-18): 1-Click Google Calendar, Drive & Gmail Plus 3 Fixes
+
+    - **New (1 New)**: Connect **Google Calendar, Drive, and Gmail** in one click once your Google app is set up.
+    - **Fixed (3 Fixes)**: Using your own account or API key now lists only its available models; voice replies stay under your sent voice message and show Mira Bot's full answer; assistant task titles no longer display the yellow star.
+  </Step>
+
+  <Step>
+    ### `v0.0.904` (2026-12-18): Redesigned Discover Plugins, Inbox Overhaul, Daily Brief Actions & Official Slack MCP
 
     - **Discover Plugins & Daily Briefs (2 New)**: Browse Mira plugins in a redesigned Discover page with filters and compact cards; cleaner daily brief cards add quick archive and handoff actions.
     - **Inbox Overhaul (4 New)**: Find tasks and mentions together in your Inbox by default; top view tabs return with a collapsible search icon; browse your Inbox in one column until you expand it; collapse or expand the pinned group in Inbox to save space.
@@ -120,6 +144,9 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.904`) into p
 - **Want to wipe raw local agent history when deleting a session**: Since `v0.0.902`, deleting a session preserves the agent's local conversation by default; select permanent deletion explicitly to purge it.
 - **Codex fails before replying when using a custom API key**: Upgrade to `v0.0.904+`, which resolves that failure.
 - **Slack MCP verification fails with app not approved for MCP**: Until Mira is listed on the Slack Marketplace, Slack allows MCP access only in the workspace or Enterprise organization where the app was created (admin approval may also be required).
+- **Windows Antigravity model lists fail to load**: Upgrade to `v0.0.909+`, which resolves that failure.
+- **Custom keys showing unsupported models, false Antigravity team quota errors, unreadable personal-quota names, or blank chats after editing an assistant**: Upgrade to `v0.0.905–0.0.907+`.
+- **Prerequisites for 1-click Google suite & over 100 MB drags**: Configure your Google app before using 1-click Calendar/Drive/Gmail connect (`v0.0.905+`); over 100 MB drag-and-drop applies to direct chats with your local assistant on desktop (`v0.0.908+`).
 
 ## ✅ Mastery Checklist
 
@@ -127,7 +154,7 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.904`) into p
   docId="whats-new"
   lang="en"
   items={[
-    "Confirmed v0.0.904 is installed and tried the redesigned Discover plugins page, Inbox single-column/pinned collapse, daily brief quick actions, or official Slack MCP",
+    "Confirmed v0.0.909 is installed and tried Antigravity/Claude model & Effort picking, 1-click Google suite connect, over 100 MB drag-and-drop, or active-first task ordering",
     "Tested 80%–200% desktop UI scaling or right-bar pinning/reordering",
     "Tried paste-to-clone Git URLs or HTML preview element comments",
     "Understood why ~/.mirasim/ and mirasim CLI names remain compatible post-rebrand",

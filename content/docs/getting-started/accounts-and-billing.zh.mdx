@@ -2,8 +2,8 @@
 title: 多账号轮换、BYO Key 与 Mira Credits 控本
 description: 彻底搞懂 Mira 三大互不自动回落的计费源、Claude/Codex/Antigravity 多账号按缓存与重置倒计时轮换、2×–10× 实时竞价与个人 Plus 50% 加赠回本点，以及 5 维用量账本导出。
 icon: Calculator
-miraVersion: "0.0.904"
-updatedAt: "2026-12-19"
+miraVersion: "0.0.909"
+updatedAt: "2026-12-20"
 readingTime: 8 分钟
 level: beginner
 ---
@@ -35,7 +35,7 @@ Mira 按会话支持三大计费路线：**自有订阅账号**、**自带 BYO A
 
     - **支持自动轮换的 Agent**：**Claude Code**、**Codex**、**Antigravity**（按提示词缓存命中亲和度与窗口重置倒计时自动选择余量最充沛的账号；触限可自动等待并在重置后继续运行）；**DSH** 支持添加多个 DeepSeek Key。
     - **账号专属权（Dedicated Holders）**：团队空间里可以把某个备用账号设为特定成员优先取用，其余成员共享公共账号。
-    - **账户列表精简（`v0.0.904`）**：桌面端与手机端的账户列表结构精简，查看多账号与余量状态更清晰。
+    - **账户列表精简与额度显示修复（`v0.0.904 – v0.0.907`）**：桌面端与手机端的账户列表结构精简，查看多账号与余量状态更清晰（`v0.0.904`）；`v0.0.907` 修复 **Antigravity 团队账号不再误报用量错误**，并让**个人额度模型名称在模型选择器中清晰可读**。
 
     ```bash
     # 查看账号池、当前激活账号及各号实时剩余额度
@@ -52,7 +52,7 @@ Mira 按会话支持三大计费路线：**自有订阅账号**、**自带 BYO A
   <Step>
     ### 路线二：BYO API Key 与本地 Ollama / mlx-lm
 
-    支持 **Anthropic、OpenAI、Google、OpenAI 兼容（含 Magpie `v0.0.856` 自动同步无数量上限）、OpenRouter 与本地 Ollama / `mlx-lm`**，支持跟随 `cc-switch` 或作为团队共享 Key：
+    支持 **Anthropic、OpenAI、Google、OpenAI 兼容（含 Magpie `v0.0.856` 自动同步无数量上限）、OpenRouter 与本地 Ollama / `mlx-lm`**，支持跟随 `cc-switch` 或作为团队共享 Key。自 `v0.0.905` 起，**使用自定义账号或 API 密钥时，模型列表只显示其实际支持的模型**，减少选错不可用模型的报错：
 
     ```bash
     # 添加 OpenAI 兼容中转并提供实时握手校验
@@ -72,7 +72,7 @@ Mira 按会话支持三大计费路线：**自有订阅账号**、**自带 BYO A
     ### 路线三：Mira Credits 实时竞价与个人 Plus 回本公式
 
     - **基础兑换**：`$1 = 1 额度`，`$10` 起充随用随付，**6 个月有效期**，免去多平台办卡，覆盖 **9 厂商 25 个模型**（`2026-12-18` 更新，含 `Gemini 3 Pro Image` 与 `Gemini 3.1 Flash Image` 两个图像模型）。
-    - **实时竞价倍率（截至 `v0.0.904`）**：**Claude Opus / Sonnet `2×`**、**GPT-6.2 / 6.3 限时 `10×`**、**Gemini 4 限时 `2×`**。
+    - **实时竞价倍率（截至 `v0.0.909`）**：**Claude Opus / Sonnet `2×`**、**GPT-6.2 / 6.3 限时 `10×`**、**Gemini 4 限时 `2×`**。
     - **三档套餐边界**：
       - **免费版 `$0`**：完整本地工作台、3 条路线任意切换、本机 E2EE 协作空间（含主人 3 协作 + 100 观察）。
       - **个人 Plus `$19 / 30 天`**：内含 **10 额度**（等价 `$10`，相当于会员功能净成本 `$9`）+ **买额度包多送 50%** + 10 台电脑 Space Network 组网 + 35 平台 Live Data + 会员专线。**数学回本点：只要当月额外购包金额超过 `$18`（多送 9 额度），Plus 即完全回本并开始净赚。**
@@ -99,6 +99,7 @@ Mira 按会话支持三大计费路线：**自有订阅账号**、**自带 BYO A
 
 - **只充了 `$10` Credits 却忘了切换全局或会话路由**：若 `relay.mode` 仍停在 `local`，即使余额充足也不会消耗平台额度。用 `mirasim relay` 检查当前全局路由状态。
 - **混用 OpenAI 兼容接口报错**：`ui-cli provider save` 支持指定 `--wire-api responses|chat|auto` 并运行 `provider validate` 验证端点实际支持 `responses` 还是 `chat` 协议。
+- **自定义账号/API Key 误显不可用模型、Antigravity 团队用量误报或个人额度模型名难辨认**：请升级至 `v0.0.905–0.0.907+`（分别修复模型列表过滤与团队/个人额度显示）。
 
 ## ✅ 本篇通关清单
 

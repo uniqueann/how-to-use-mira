@@ -167,6 +167,19 @@ const ITEMS: ExplorerItem[] = [
     },
   },
   {
+    id: 'ui-v905-908-models-google-largefile-sections',
+    category: 'shortcuts',
+    title: {
+      zh: 'Antigravity/Claude 模型与推理强度、Google 三件套一键连接、超过 100 MB 拖入与分组优先排序',
+      en: 'Antigravity/Claude Models & Effort, 1-Click Google Suite, Over 100 MB Drag & Active-First Tasks',
+    },
+    description: {
+      zh: '模型选择器列出账号可用的 Antigravity 与 Claude Code 模型及推理强度（Effort），Claude 菜单取消「Default」直接标明版本号如 Opus 5.5（v0.0.907）；配置好 Google 应用后支持一键连接 Google Calendar、Drive 和 Gmail（v0.0.905）；桌面端与本机助手直聊支持拖入超过 100 MB 的文件，各分组优先显示运行中和排队中的任务、其次显示未读结果（v0.0.908）；手机端会话顶部栏更简洁且工作区切换统一收拢到一处（v0.0.907）。',
+      en: 'Model picker lists available Antigravity and Claude Code models with Effort levels while Claude drops "Default" to show version numbers like Opus 5.5 (v0.0.907); connect Google Calendar, Drive, and Gmail in one click once your Google app is set up (v0.0.905); drag files over 100 MB into a direct chat with your local assistant on desktop and see running/queued tasks first followed by unread results (v0.0.908); mobile session headers are cleaner with workspace switching kept in one place (v0.0.907).',
+    },
+    badge: { zh: 'v0.0.905–908', en: 'v0.0.905–908' },
+  },
+  {
     id: 'ui-v904-inbox-discover-brief-mobile',
     category: 'shortcuts',
     title: {
@@ -266,6 +279,20 @@ const ITEMS: ExplorerItem[] = [
       en: 'Probe host connectivity to relay edge and verify Linux bubblewrap/socat/setpriv.',
     },
     commands: ['mirasim ui-cli egress', 'which bwrap socat setpriv'],
+  },
+  {
+    id: 'diag-v905-909-models-mobile-windows-fixes',
+    category: 'privacy',
+    title: {
+      zh: '自定义 Key 模型过滤、Antigravity 用量与 Windows 加载、编辑不空白及手机语音/绿点修复',
+      en: 'Custom-Key Model Filter, Antigravity Quota & Windows Load, Edit Fix & Mobile Voice/Sync',
+    },
+    description: {
+      zh: 'v0.0.905 修复自定义账号/API 密钥仅显示实际支持模型、语音回复固定在发送语音消息下方并完整展示 Mira Bot 回复、助手任务标题不再显示黄色星标；v0.0.907 修复 Antigravity 团队账号不再误报用量错误、个人额度模型名称清晰可读、桌面端编辑智能体后对话不空白、从消息打开的插件不进隐藏会话、手机语音输入松手即发与键盘收起后按住说话恢复可用；v0.0.908 修复手机同步完成后连接点变为绿色；v0.0.909 修复 Windows 上 Antigravity 模型列表可正常加载。',
+      en: 'v0.0.905 lists only available models for custom accounts/API keys, anchors voice replies under the sent voice message with Mira Bot’s full answer, and removes the yellow star from assistant task titles; v0.0.907 clears false Antigravity team usage errors, makes personal-quota model names readable, keeps desktop conversations intact after editing an assistant, stops plugins opened from Messages entering hidden sessions, sends mobile voice input on release, and restores hold-to-talk after closing the keyboard; v0.0.908 turns the mobile connection dot green once synced; v0.0.909 fixes Windows Antigravity model list loading.',
+    },
+    commands: ['mirasim version', 'mirasim ui-cli accounts --fresh'],
+    badge: { zh: 'v0.0.905–909', en: 'v0.0.905–909' },
   },
   {
     id: 'diag-v904-codex-key-inbox-export-ios',

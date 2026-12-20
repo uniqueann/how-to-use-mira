@@ -1,4 +1,4 @@
-# How to Use Mira · Mira 开发者中英双语实战指南（v0.0.904）
+# How to Use Mira · Mira 开发者中英双语实战指南（v0.0.909）
 
 > **⚠️ 非官方社区实战教程 / Unofficial Community Guide**  
 > 本项目是由开发者与 Vibe Coder 社区维护的 **非官方** Mira 使用指南（MIT 开源协议），与 Mirasim, Inc. / Mira 官方无隶属关系。  
@@ -13,7 +13,7 @@
 
 [Mira](https://mira.pro)（原 Mirasim，2026-12-02 更名）是一个多人智能体工作台（Multiplayer AI Agent Workspace），支持零侵入运行 **Claude Code、Codex、Kimi Code、DSH、Pi、Antigravity、Qwen Code、ZCode、Grok Build、OpenCode、CodeBuddy Code** 共 **11 种原生 Agent**，提供 **AFV 本地明文落盘隐私**、多账号轮换、**2×–10× Mira Credits 实时竞价**、`/goal` 任务图编排、**Space Network**、**Mira Bot**、**35 平台 Live Data** 与 **`mirasim ui-cli`** 全量 JSON 控制。
 
-本教程站点同步至 **`Mira v0.0.904`（2026-12-18 发布，2026-12-19 同步）**，重点补齐官网菜单说明缺少的 **14 篇代码仓端到端实操指南（28 MDX）** 与 **6 个定制交互工具**（另含通用通关进度条）：
+本教程站点同步至 **`Mira v0.0.909`（2026-12-19 发布，2026-12-20 同步）**，重点补齐官网菜单说明缺少的 **14 篇代码仓端到端实操指南（28 MDX）** 与 **6 个定制交互工具**（另含通用通关进度条）：
 
 1. **`MiraSetupWizard`**：30 秒按系统（macOS / Windows / Linux / 无头 `install.sh`）、迁移来源（Orca / Conductor / T3 Code / OpenCode / `CC Switch`）与计费路线生成校验命令；
 2. **`BillingQuotaCalculator`**：对比自有订阅多号轮换（`$0` 平台费）、BYO API Key 与 Mira Credits（`2×–10×` 竞价 + 个人 Plus `$19/30 天` 加赠 `50%` 回本测算），醒目标注三源互不自动回落红线；
@@ -40,7 +40,7 @@
 | **10. Computer Use 与发布** | `/zh/docs/advanced/computer-use-and-apps/` | `/en/docs/advanced/computer-use-and-apps/` | 三种浏览器隔离模式、TCC 权限、空间应用与公开空间 0 抽成发布 |
 | **11. CLI / `ui-cli` / 手机端** | `/zh/docs/advanced/cli-uicli-and-mobile/` | `/en/docs/advanced/cli-uicli-and-mobile/` | `mirasim` 与 `ui-cli` JSON 协议、声明式 `config` 树、`mira.pro/spaces` 与手机闭环 |
 | **12. 五大实战剧本** | `/zh/docs/recipes/real-world-playbooks/` | `/en/docs/recipes/real-world-playbooks/` | 5 套真实代码仓端到端可复制 SOP |
-| **13. 更新雷达** | `/zh/docs/reference/whats-new/` | `/en/docs/reference/whats-new/` | `v0.0.859 → v0.0.904` 重点变更与目录兼容说明 |
+| **13. 更新雷达** | `/zh/docs/reference/whats-new/` | `/en/docs/reference/whats-new/` | `v0.0.859 → v0.0.909` 重点变更与目录兼容说明 |
 | **14. 速查与 FAQ** | `/zh/docs/reference/cheatsheet-and-faq/` | `/en/docs/reference/cheatsheet-and-faq/` | `MiraCheatSheetExplorer`、全量命令/快捷键与 8 大避坑 FAQ |
 
 ---
