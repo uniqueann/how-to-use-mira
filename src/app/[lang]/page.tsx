@@ -108,8 +108,8 @@ export default async function LangLandingPage({
                   <Zap className="size-3.5 shrink-0" />
                   <span className="truncate sm:whitespace-normal">
                     {isZh
-                      ? 'v0.0.909 更新雷达：Antigravity/Claude 模型与推理强度选择 · Google 三件套一键连接 · 超过 100 MB 拖入与任务优先排序 · 手机语音/绿点同步修复 →'
-                      : 'v0.0.909 Radar: Antigravity/Claude Models & Effort · 1-Click Google Suite · Over 100 MB Drag & Active-First Tasks · Mobile Voice & Sync Fixes →'}
+                      ? 'v0.0.911 更新雷达：单条回复只读分享 · 双击 Option 唤起 Tuanzi · 语音实时逐字净化 · 插件群聊发前确认 · 手机表格横滑与资料库图标 →'
+                      : 'v0.0.911 Radar: Read-Only Reply Links · Double-Click Option for Tuanzi · Live Cleaned Voice · Plugin Group Confirm · Mobile CSV/XLSX & Icons →'}
                   </span>
                 </Link>
               </div>

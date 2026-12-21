@@ -1,20 +1,20 @@
 ---
-title: What's New Radar (v0.0.859 → v0.0.909)
-description: Plain-language changelog radar from the Mirasim → Mira rebrand (v0.0.859 / 863) through v0.0.909—covering Windows Antigravity model list fix (v0.0.909), dragging files over 100 MB into local assistant desktop chats, active-first task ordering & green phone sync dot (v0.0.908), Antigravity/Claude models with Effort levels plus 8 fixes across Claude version labels, editing assistants, quota errors, mobile voice & headers (v0.0.907), 1-click Google Calendar/Drive/Gmail connect & 3 fixes (v0.0.905), and v0.0.904 Inbox/Discover overhaul.
+title: What's New Radar (v0.0.859 → v0.0.911)
+description: Plain-language changelog radar from the Mirasim → Mira rebrand (v0.0.859 / 863) through v0.0.911—covering single-reply read-only link sharing across desktop/web/phone, double-click Option to open Tuanzi with task lists and completion notifications, real-time character-by-character voice input with filler removal and spoken-number-to-digit conversion, plugins reading/following group messages with pre-post confirmation, mobile XLSX/CSV sideways swipe and Library group icons, plus fixes for long chat notes crashes, narrow-pane filename overlap, auto-hiding sidebar scrollbars, and Windows Antigravity model lists; building on v0.0.905–v0.0.909 and v0.0.904.
 icon: Sparkles
-miraVersion: "0.0.909"
-updatedAt: "2026-12-20"
+miraVersion: "0.0.911"
+updatedAt: "2026-12-21"
 readingTime: 6 min
 level: reference
 ---
 
 <Callout type="info" title="Verified Against mira.pro/changelog">
-This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.909`) into practical workflow upgrades for developers.
+This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.911`) into practical workflow upgrades for developers.
 </Callout>
 
 ## 🎯 Objectives
 
-- Catch up on the major UI, Agent, and Git upgrades shipped through `v0.0.909`.
+- Catch up on the major UI, Agent, and Git upgrades shipped through `v0.0.911`.
 - Understand backward compatibility following the Dec 2026 **Mirasim -> Mira** rebrand.
 
 ## 📋 Prerequisites
@@ -25,7 +25,17 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.909`) into p
 
 <Steps>
   <Step>
-    ### `v0.0.908 – v0.0.909` (Current Stable · 2026-12-19): Windows Antigravity Fix, Over 100 MB Drag & Active-First Tasks
+    ### `v0.0.911` (Current Stable · 2026-12-20): Read-Only Reply Links, Double-Click Option for Tuanzi, Live Cleaned Voice & Plugin Group Confirm
+
+    - **Read-Only Reply Sharing & Tuanzi Quick Tasks (2 New)**: Share a single reply as a read-only link from message mode on desktop, web, and phone; double-click `Option` to open **Tuanzi**, assign a task list, and get notified when it finishes.
+    - **Real-Time Cleaned Voice Input (2 New)**: Dictated text now appears character by character in real time on desktop and phone; voice input removes filler words and converts spoken numbers into digits automatically.
+    - **Plugin Group Read/Follow & Pre-Post Confirmation (1 New)**: Plugins can read and follow group messages, and ask you before posting.
+    - **Mobile Spreadsheet Swipe & Library Icons (2 New)**: Mobile: swipe sideways in XLSX and CSV previews to view more columns; Library groups now show distinct icons so you can tell them apart.
+    - **Stability & UI Fixes (4 Fixes)**: Long chat notes no longer cause the window to crash; file names no longer overlap in narrow panes; sidebar scrollbars now stay hidden until you scroll; Windows: Antigravity lists your models again.
+  </Step>
+
+  <Step>
+    ### `v0.0.908 – v0.0.909` (2026-12-19): Windows Antigravity Fix, Over 100 MB Drag & Active-First Tasks
 
     - **`v0.0.909` Fixed (1 Fix)**: Windows: Antigravity model lists now load instead of failing.
     - **`v0.0.908` New (2 New)**: Drag files **over 100 MB** into a direct chat with your local assistant on desktop; **running and queued tasks appear first** in each section, followed by unread results.
@@ -144,7 +154,9 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.909`) into p
 - **Want to wipe raw local agent history when deleting a session**: Since `v0.0.902`, deleting a session preserves the agent's local conversation by default; select permanent deletion explicitly to purge it.
 - **Codex fails before replying when using a custom API key**: Upgrade to `v0.0.904+`, which resolves that failure.
 - **Slack MCP verification fails with app not approved for MCP**: Until Mira is listed on the Slack Marketplace, Slack allows MCP access only in the workspace or Enterprise organization where the app was created (admin approval may also be required).
-- **Windows Antigravity model lists fail to load**: Upgrade to `v0.0.909+`, which resolves that failure.
+- **Windows Antigravity model lists fail to load or don't display**: Upgrade to `v0.0.909–v0.0.911+`, which resolves both loading failures and missing model lists.
+- **Long chat notes crash the window, narrow-pane filenames overlap, or sidebar scrollbars cover content**: Upgrade to `v0.0.911+`, which fixes all three.
+- **Worried about plugins posting unexpectedly in group chats**: Starting in `v0.0.911`, plugins can read and follow group messages and ask you before posting—review each prompt before approving.
 - **Custom keys showing unsupported models, false Antigravity team quota errors, unreadable personal-quota names, or blank chats after editing an assistant**: Upgrade to `v0.0.905–0.0.907+`.
 - **Prerequisites for 1-click Google suite & over 100 MB drags**: Configure your Google app before using 1-click Calendar/Drive/Gmail connect (`v0.0.905+`); over 100 MB drag-and-drop applies to direct chats with your local assistant on desktop (`v0.0.908+`).
 
@@ -154,7 +166,7 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.909`) into p
   docId="whats-new"
   lang="en"
   items={[
-    "Confirmed v0.0.909 is installed and tried Antigravity/Claude model & Effort picking, 1-click Google suite connect, over 100 MB drag-and-drop, or active-first task ordering",
+    "Confirmed v0.0.911 is installed and tried single-reply read-only link sharing, double-click Option for Tuanzi, live cleaned voice input, or plugin group-chat pre-post confirmation",
     "Tested 80%–200% desktop UI scaling or right-bar pinning/reordering",
     "Tried paste-to-clone Git URLs or HTML preview element comments",
     "Understood why ~/.mirasim/ and mirasim CLI names remain compatible post-rebrand",

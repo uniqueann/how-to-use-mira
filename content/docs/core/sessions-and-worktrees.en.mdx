@@ -2,14 +2,14 @@
 title: Parallel Sessions, Steer/Fork & Git Worktrees
 description: Run 11 native agents in parallel, switch agents mid-turn with backup models, steer running turns (including Pi since v0.0.893), compare approaches with Fork Tree, preview file rewinds, and handle dirty worktree deletion guards.
 icon: GitBranch
-miraVersion: "0.0.909"
-updatedAt: "2026-12-20"
+miraVersion: "0.0.911"
+updatedAt: "2026-12-21"
 readingTime: 8 min
 level: daily
 ---
 
-<Callout type="info" title="New in v0.0.893 – v0.0.909">
-Since `v0.0.893`, you can **send corrections in chat while Pi is running** without waiting for the turn to settle, switch between flat and grouped views, nest forks via **Fork Tree**, and inspect sub-agents grouped beneath the spawning turn. `v0.0.894` added collapse-to-top for long messages and voice transcript copying; `v0.0.896–0.0.898` let you **hover or long-press an assistant reply to see which model answered it**, consolidate default permissions into **Settings › Agents**, and fix Codex long-history startup hangs and Windows `Ctrl+C` agent exits; `v0.0.899` added **drag-a-pane onto a tab or `+` button to group sessions as tabs** and restored **Reply** in chat right-click menus; `v0.0.902` **keeps the agent's local conversation when deleting a session unless permanent deletion is selected**, while fixing duplicate tool calls after restart resume, stray file tags/temp paths in Codex replies, and custom ACP agents over `stdio MCP`; `v0.0.904` ensures **Codex conversations using your own API key reply normally** and keeps **unread task reports unread when scrolling down**; `v0.0.905` filters custom-account/key model lists to available models; `v0.0.907` lists your account's **Antigravity and Claude Code models with Effort levels**, drops "Default" in the Claude menu in favor of version labels (like Opus 5.5), and keeps desktop conversations intact after editing an assistant; and `v0.0.909` fixes **Windows Antigravity model list loading**.
+<Callout type="info" title="New in v0.0.893 – v0.0.911">
+Since `v0.0.893`, you can **send corrections in chat while Pi is running** without waiting for the turn to settle, switch between flat and grouped views, nest forks via **Fork Tree**, and inspect sub-agents grouped beneath the spawning turn. `v0.0.894` added collapse-to-top for long messages and voice transcript copying; `v0.0.896–0.0.898` let you **hover or long-press an assistant reply to see which model answered it**, consolidate default permissions into **Settings › Agents**, and fix Codex long-history startup hangs and Windows `Ctrl+C` agent exits; `v0.0.899` added **drag-a-pane onto a tab or `+` button to group sessions as tabs** and restored **Reply** in chat right-click menus; `v0.0.902` **keeps the agent's local conversation when deleting a session unless permanent deletion is selected**, while fixing duplicate tool calls after restart resume, stray file tags/temp paths in Codex replies, and custom ACP agents over `stdio MCP`; `v0.0.904` ensures **Codex conversations using your own API key reply normally** and keeps **unread task reports unread when scrolling down**; `v0.0.905` filters custom-account/key model lists to available models; `v0.0.907` lists your account's **Antigravity and Claude Code models with Effort levels**, drops "Default" in the Claude menu in favor of version labels (like Opus 5.5), and keeps desktop conversations intact after editing an assistant; `v0.0.909` fixes **Windows Antigravity model list loading**; and `v0.0.911` further ensures **Windows Antigravity lists your models again** while fixing long chat notes crashes, narrow-pane filename overlap, and sidebar scrollbars staying hidden until you scroll.
 </Callout>
 
 ## 🎯 Objectives
@@ -51,7 +51,7 @@ Since `v0.0.893`, you can **send corrections in chat while Pi is running** witho
     - **Swap agents, backups & reply model inspection**: Change agents mid-session while preserving prior context, configure a per-agent backup model (`v0.0.889`) and default permissions under **Settings › Agents** (consolidated out of the model picker in `v0.0.896`), and **hover or long-press any assistant reply** to verify which model answered it (`v0.0.898`).
     - **In-flight steering**: Instead of aborting a long turn, send follow-ups during execution—each gets a separate reply (`v0.0.867`)—or use `queue steer` to inject guidance immediately into an active run (including Pi as of `v0.0.893`).
     - **Pane tab grouping & restored message Reply (`v0.0.899`)**: When comparing parallel worktree runs, drag any session pane onto an existing tab or the `+` button to group sessions as tabs; **Reply** is also back in the right-click menu for chat messages when quoting a specific turn.
-    - **Model picker, Effort levels & editor stability (`v0.0.907 – v0.0.909`)**: The model picker lists your account's **Antigravity and Claude Code models with Effort levels**, and the Claude menu drops "Default" to show version labels like Opus 5.5; desktop conversations no longer go empty after editing an assistant (`v0.0.907`); custom accounts/API keys list only available models (`v0.0.905`); and Windows Antigravity model lists load cleanly instead of failing (`v0.0.909`).
+    - **Model picker, Effort levels & session stability (`v0.0.907 – v0.0.911`)**: The model picker lists your account's **Antigravity and Claude Code models with Effort levels**, and the Claude menu drops "Default" to show version labels like Opus 5.5; desktop conversations no longer go empty after editing an assistant (`v0.0.907`); custom accounts/API keys list only available models (`v0.0.905`); Windows Antigravity model lists load and display cleanly (`v0.0.909` & `v0.0.911`); and `v0.0.911` fixes long chat notes crashes, narrow-pane filename overlap, and sidebar scrollbars staying hidden until you scroll.
 
     ```bash
     "$HOME/.mirasim/bin/mirasim" ui-cli queue --session sess_xxx
@@ -96,7 +96,7 @@ Since `v0.0.893`, you can **send corrections in chat while Pi is running** witho
 - **Codex startup hangs on long history or Windows `Ctrl+C` exits**: Upgrade to `v0.0.898+`, which fixes Codex startup stalls with long past sessions and prevents `Ctrl+C` on a running command from terminating the Windows agent.
 - **Duplicate tool calls after restart, stray Codex paths, or failing custom ACP agents**: Upgrade to `v0.0.902+`, which removes duplicate tool calls when resuming a session after restart, keeps Codex replies free of stray file tags or temporary paths, and restores custom ACP agents connecting over `stdio MCP`.
 - **Codex custom API key failures or unread task reports prematurely marked read**: Upgrade to `v0.0.904+` so Codex conversations using your own API key reply normally and scrolling down a conversation keeps unread task reports unread.
-- **Windows Antigravity model list fails to load or chat goes blank after editing an assistant**: Upgrade to `v0.0.909+` (includes the `v0.0.907` assistant-edit fix and `v0.0.909` Windows Antigravity list fix).
+- **Windows Antigravity model list fails to load/display, chat goes blank after editing an assistant, or long chat notes crash the window**: Upgrade to `v0.0.911+` (includes the `v0.0.907` assistant-edit fix, `v0.0.909` & `v0.0.911` Windows Antigravity model list fixes, and `v0.0.911` long chat notes crash fix).
 
 ## ✅ Mastery Checklist
 

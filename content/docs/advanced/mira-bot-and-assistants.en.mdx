@@ -2,8 +2,8 @@
 title: Mira Bot Triage, Assistants & Session Handoff
 description: Understand Mira Bot's channel orchestration (Claude Code or Codex engine only), named assistants and Assistant Market packs, T-1… issue drill-down into real underlying sessions, and local assistant group chats (v0.0.859).
 icon: Bot
-miraVersion: "0.0.909"
-updatedAt: "2026-12-20"
+miraVersion: "0.0.911"
+updatedAt: "2026-12-21"
 readingTime: 7 min
 level: advanced
 ---
@@ -36,6 +36,7 @@ While Mira Workbench supports 11 native coding CLIs for direct sessions, the **M
     4. **Task assignment, composer mode & window sync (`v0.0.902`)**: Assign tasks to teammates from the `⋯` menu, switch the composer between **"Assign to Mira Bot"** and **"Comment only"** so team remarks don't trigger unintended bot runs, inspect files mentioned in an answer directly inside the topic with previews, and see latest results sync back into Mira Bot chat whenever you continue a task in its own window.
     5. **Daily brief quick actions & Inbox fixes (`v0.0.904`)**: Cleaner daily brief cards add quick archive and handoff actions; Inbox merges tasks and mentions by default, keeps assistant replies visible even when they quote your question, and leaves unread task reports unread while scrolling down a conversation.
     6. **Over 100 MB drag, active-first tasks & voice/edit fixes (`v0.0.905 – v0.0.908`)**: Drag files **over 100 MB** into a direct chat with your local assistant on desktop, and see running and queued tasks first followed by unread results (`v0.0.908`); desktop conversations no longer go empty after editing an assistant (`v0.0.907`); voice replies stay under your sent voice message showing Mira Bot’s full answer, and assistant task titles no longer display the yellow star (`v0.0.905`).
+    7. **Tuanzi task lists, read-only reply links & live cleaned voice (`v0.0.911`)**: Double-click `Option` to open **Tuanzi**, assign a task list, and get notified when it finishes; share a single reply as a read-only link from message mode on desktop, web, and phone; dictated text appears character by character in real time on desktop and phone with automatic filler removal and spoken-number-to-digit conversion; and long chat notes no longer cause the window to crash.
   </Step>
 
   <Step>
@@ -76,6 +77,7 @@ While Mira Workbench supports 11 native coding CLIs for direct sessions, the **M
 - **Looking for the default permissions switch in the model picker**: Since `v0.0.896`, default permissions moved into **Settings › Agents**.
 - **Debugging long tracebacks inside chat summaries**: Drill straight into the underlying session view (or inspect via `ui-cli history`) for full tool output and Git diffs.
 - **Blank chat after editing an assistant, or truncated Mira Bot voice reply**: Upgrade to `v0.0.905–0.0.907+`.
+- **Long chat notes crash the window**: Upgrade to `v0.0.911+`, which resolves that crash.
 
 ## ✅ Mastery Checklist
 

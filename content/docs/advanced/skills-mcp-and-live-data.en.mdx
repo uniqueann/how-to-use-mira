@@ -2,14 +2,14 @@
 title: Skills, Custom MCP & 35-Platform Live Data
 description: Author workspace and global .mirasim/skills invoked via /, sync existing agent skills, probe custom MCP servers with mcp health, search the official MCP Registry across 60+ connectors, and query 35-platform Live Data without external API keys.
 icon: Plug
-miraVersion: "0.0.909"
-updatedAt: "2026-12-20"
+miraVersion: "0.0.911"
+updatedAt: "2026-12-21"
 readingTime: 8 min
 level: advanced
 ---
 
-<Callout type="info" title="Unified Plugins Hub & Load Resilience (v0.0.886 – v0.0.909)">
-`Settings > Plugins` splits cleanly into two tabs with guided brand cards (`v0.0.886`), supports **importing connectors with their bundled skills straight from a link** (`v0.0.889`), avoids first-load freezes on source timeout while restoring custom ACP agents over `stdio MCP` (`v0.0.902`), launches a **redesigned Discover page with filters and compact cards**, fixes clicking outside the plugin menu to close it even over a preview, and pairs with the new **official Slack MCP integration guide** alongside Zoom (`v0.0.904`), lets you **connect Google Calendar, Drive, and Gmail in one click** once your Google app is set up (`v0.0.905`), and stops plugins opened from Messages from appearing inside hidden sessions (`v0.0.907`).
+<Callout type="info" title="Unified Plugins Hub & Load Resilience (v0.0.886 – v0.0.911)">
+`Settings > Plugins` splits cleanly into two tabs with guided brand cards (`v0.0.886`), supports **importing connectors with their bundled skills straight from a link** (`v0.0.889`), avoids first-load freezes on source timeout while restoring custom ACP agents over `stdio MCP` (`v0.0.902`), launches a **redesigned Discover page with filters and compact cards**, fixes clicking outside the plugin menu to close it even over a preview, and pairs with the new **official Slack MCP integration guide** alongside Zoom (`v0.0.904`), lets you **connect Google Calendar, Drive, and Gmail in one click** once your Google app is set up (`v0.0.905`), stops plugins opened from Messages from appearing inside hidden sessions (`v0.0.907`), and in `v0.0.911` lets **plugins read and follow group messages, and ask you before posting**.
 </Callout>
 
 ## 🎯 Objectives
@@ -63,6 +63,8 @@ level: advanced
     - **Eligibility & revocation**: Until Mira is listed on the Slack Marketplace, MCP access is restricted to the Slack workspace or Enterprise organization where the app was created (admin approval may apply). Disconnect via **`Plugins › Connectors › Added › My accounts`**, or click **Revoke** under `Your authorization` in Slack's app Configuration tab.
 
     **1-Click Google Calendar, Drive & Gmail (`v0.0.905`) & Plugin Session Isolation (`v0.0.907`)**: Once your Google app is configured, connect **Google Calendar, Drive, and Gmail in one click** instead of repeating setup per app; and starting in `v0.0.907`, plugins opened from Messages no longer appear inside a hidden session.
+
+    **Plugin Group-Chat Read/Follow & Pre-Post Confirmation (`v0.0.911`)**: Plugins can now read and follow group messages and **ask you before posting**, giving them group-thread context while keeping a human confirmation gate before outbound messages are sent.
   </Step>
 
   <Step>
@@ -80,6 +82,7 @@ level: advanced
 - **Clicking outside the plugin menu fails to close it over a preview**: Fixed in `v0.0.904+`.
 - **Slack accepted sign-in but Mira verification failed**: Check workspace eligibility (pre-Marketplace restriction) and ask your Slack admin to verify app access; granting extra scopes won't lift that restriction.
 - **Plugins opened from Messages appear inside a hidden session**: Upgrade to `v0.0.907+`, which resolves that behavior.
+- **Preventing unintended plugin posts in group chats**: Upgrade to `v0.0.911+`—plugins ask for your confirmation before posting to group messages, so review each draft before approving.
 
 ## ✅ Mastery Checklist
 

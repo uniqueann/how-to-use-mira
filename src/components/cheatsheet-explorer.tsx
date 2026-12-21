@@ -167,6 +167,20 @@ const ITEMS: ExplorerItem[] = [
     },
   },
   {
+    id: 'ui-v911-share-tuanzi-voice-plugin-mobile',
+    category: 'shortcuts',
+    title: {
+      zh: '单条回复只读分享、双击 Option 唤起 Tuanzi、实时净化语音、插件群聊确认与手机表格/图标',
+      en: 'Read-Only Reply Links, Double-Click Option for Tuanzi, Live Cleaned Voice, Plugin Group Confirm & Mobile CSV/Icons',
+    },
+    description: {
+      zh: '消息模式下可将单条回复分享为只读链接（支持桌面端、网页端和手机端）；双击 Option 键打开 Tuanzi，为其分配任务清单并在完成后收到通知；桌面端和手机端语音输入文字实时逐字显示，自动去除语气词并将数字转为阿拉伯数字；插件支持读取和关注群聊消息并在发送消息前征询确认；手机端预览 XLSX/CSV 支持左右滑动查看更多列，资料库分组新增图标以便区分。',
+      en: 'Share a single reply as a read-only link from message mode on desktop, web, and phone; double-click Option to open Tuanzi, assign a task list, and get notified when it finishes; dictated text appears character by character in real time on desktop and phone while automatically removing filler words and converting spoken numbers into digits; plugins can read and follow group messages and ask you before posting; on mobile, swipe sideways in XLSX/CSV previews to view more columns and see distinct icons on Library groups.',
+    },
+    shortcut: { mac: ['⌥', '⌥'], win: ['Option ×2 (macOS)'] },
+    badge: { zh: 'v0.0.911', en: 'v0.0.911' },
+  },
+  {
     id: 'ui-v905-908-models-google-largefile-sections',
     category: 'shortcuts',
     title: {
@@ -279,6 +293,20 @@ const ITEMS: ExplorerItem[] = [
       en: 'Probe host connectivity to relay edge and verify Linux bubblewrap/socat/setpriv.',
     },
     commands: ['mirasim ui-cli egress', 'which bwrap socat setpriv'],
+  },
+  {
+    id: 'diag-v911-notes-pane-scrollbar-antigravity-fixes',
+    category: 'privacy',
+    title: {
+      zh: '长对话备注防崩溃、窄窗格文件名防重叠、侧栏滚动条自动隐藏与 Windows Antigravity 模型列表修复',
+      en: 'Long Notes Crash, Narrow-Pane Filenames, Auto-Hide Scrollbars & Windows Antigravity Model List Fixes',
+    },
+    description: {
+      zh: 'v0.0.911 修复较长的对话备注不再导致窗口崩溃、较窄窗格中的文件名不再重叠、侧栏滚动条仅在滚动时显示不再遮挡内容，以及 Windows 上 Antigravity 可正常列出你的模型（不再无法显示）。',
+      en: 'v0.0.911 fixes long chat notes no longer crashing the window, file names no longer overlapping in narrow panes, sidebar scrollbars staying hidden until you scroll, and Windows Antigravity listing your models again.',
+    },
+    commands: ['mirasim version', 'mirasim agents'],
+    badge: { zh: 'v0.0.911', en: 'v0.0.911' },
   },
   {
     id: 'diag-v905-909-models-mobile-windows-fixes',
