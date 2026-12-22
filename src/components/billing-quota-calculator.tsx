@@ -48,8 +48,8 @@ const MODEL_TIERS: TierMeta[] = [
     zhLabel: 'Gemini 4 限时 (2×)',
     enLabel: 'Gemini 4 Promo (2x)',
     multiplier: 2,
-    zhNote: '长上下文检索与前端分析适用，限时 2× 竞价',
-    enNote: 'Long-context analysis at promo 2x live bidding rate',
+    zhNote: '顶栏限时活动标注同等额度 2×（至 2 月 1 日 08:00 UTC）；2026-12-21 价目表内 Gemini 分组未标限时，请以 mira.pro/models 实时扣费为准',
+    enNote: 'Top banner advertises 2x usage through Feb 1, 08:00 UTC; the 2026-12-21 models table lists Gemini without a promo tag—verify live rates on mira.pro/models',
   },
   {
     id: 'mixed',

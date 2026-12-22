@@ -2,13 +2,13 @@
 title: Install Everywhere & Migrate from Orca / Conductor
 description: Verified macOS, Windows, Linux, and headless install.sh setups with SHA-256 checksums, onboarding credit rewards, and lossless migration from Orca, Conductor, T3 Code, OpenCode, and CC Switch.
 icon: Download
-miraVersion: "0.0.911"
-updatedAt: "2026-12-21"
+miraVersion: "0.0.913"
+updatedAt: "2026-12-22"
 readingTime: 8 min
 level: beginner
 ---
 
-<Callout type="info" title="Verified Against mira.pro/install.md (v0.0.911)">
+<Callout type="info" title="Verified Against mira.pro/install.md (v0.0.913)">
 Every official installer path redirects to the active stable binary and can be checked against `https://mira.pro/d/SHA256SUMS`. Coding agents can also install autonomously using `https://mira.pro/install.md`.
 </Callout>
 
@@ -76,7 +76,7 @@ Every official installer path redirects to the active stable binary and can be c
 
 ## ⚠️ Common Pitfalls
 
-- **Auto-updates when leaving the window in front**: Starting in `v0.0.898`, Mira updates itself automatically once you step away—even if its desktop window stays in front. Since `v0.0.904`, restarting Mira after an update no longer prompts you to import projects again.
+- **Auto-updates when leaving the window in front**: Starting in `v0.0.898`, Mira updates itself automatically once you step away—even if its desktop window stays in front. Since `v0.0.904`, restarting Mira after an update no longer prompts you to import projects again. Starting in `v0.0.913`, desktop and web switch to the new interface by default on upgrade.
 - **Putting `Mira.AppImage` in a read-only folder**: Self-updates replace the AppImage binary in place, so store it in a user-writable directory like `$HOME/`.
 - **Running `install.sh` alongside the desktop app**: `install.sh` exits if Mira desktop is already installed; enable "Make it a collab space" directly in the desktop UI instead.
 - **`~/.mirasim/` directory naming**: Even after the Dec 2026 rename from Mirasim to Mira, CLI binaries and config files remain under `~/.mirasim/` for backward compatibility.

@@ -2,8 +2,8 @@
 title: Account Rotation, BYO Keys & Mira Credits
 description: Master Mira's three strictly isolated billing sources, cache-aware multi-account rotation for Claude/Codex/Antigravity, 2x–10x live bidding credits, Personal Plus break-even math, and 5-dimension Traffic ledgers.
 icon: Calculator
-miraVersion: "0.0.911"
-updatedAt: "2026-12-21"
+miraVersion: "0.0.913"
+updatedAt: "2026-12-22"
 readingTime: 8 min
 level: beginner
 ---
@@ -63,7 +63,7 @@ Mira supports three per-session routes: **Own Subscriptions**, **BYO API Keys / 
   <Step>
     ### Route 3: Live Bidding Credits & Personal Plus Break-Even
 
-    - **Pay-As-You-Go**: `$1 = 1 credit`, `$10` minimum pack, 6-month validity, **9 providers / 25 models** (updated `2026-12-18`, including 2 Gemini image models: `Gemini 3 Pro Image` and `Gemini 3.1 Flash Image`). Live bidding (as of `v0.0.911`) delivers **Claude Opus/Sonnet 2×**, **GPT-6.2/6.3 promo 10×**, and **Gemini 4 promo 2×**.
+    - **Pay-As-You-Go**: `$1 = 1 credit`, `$10` minimum pack, 6-month validity, **8 providers / 24 models** (updated `2026-12-21`: Claude 5 / OpenAI 7 / Kimi 1 / Gemini 7 / GLM 1 / DeepSeek 1 / Grok 1 / MiniMax 1; Qwen removed from the pricing table; still includes `Gemini 3 Pro Image` and `Gemini 3.1 Flash Image`). Core live bidding (as of `v0.0.913`) delivers **Claude Opus/Sonnet 2×** and **GPT-6.2/6.3 promo 10×**. **Gemini 4 banner vs. table note**: the site-wide top banner advertises *"Limited time: Gemini 4 price drop: 2× the usage for the same credits (Ends Feb 1, 08:00 UTC)"*, while the `2026-12-21` [`mira.pro/models`](https://mira.pro/models) table omits a promo tag on Gemini and lists rates matching official API prices (e.g., Gemini 4 Carbon `4/20/0.2`, Neon `3/15/0.15`, Hydrogen `1.5/7.5/0.075`)—verify live charges on `mira.pro/models` and in `Settings › Traffic` before heavy runs.
     - **Plan Tiers**:
       - **Free `$0`**: Full local workbench, all 3 routes, and free local E2EE collab spaces (owner + 3 collaborators + 100 observers).
       - **Personal Plus `$19 / 30 days`**: Includes **10 credits** (`$9` net membership cost) + **50% bonus credits on every top-up** + 10-machine Space Network + 35-platform Live Data + priority lane. **Break-even math: buying `$18+` in extra credit packs (`+9` bonus credits) pays back the net `$9` cost.**
@@ -88,6 +88,7 @@ Mira supports three per-session routes: **Own Subscriptions**, **BYO API Keys / 
 - **Buying Credits while `relay.mode` stays `local`**: Check `mirasim relay` if sessions still hit local accounts.
 - **OpenAI-compatible wire mismatches**: Pass `--wire-api responses|chat|auto` and verify with `ui-cli provider validate`.
 - **Unsupported models under custom keys, false Antigravity team quota errors, or unreadable personal-quota names**: Upgrade to `v0.0.905–0.0.907+`.
+- **Gemini 4 promo banner vs. models table mismatch**: As of `2026-12-21`, the site-wide top banner advertises 2× usage for Gemini 4 through Feb 1, 08:00 UTC, whereas the models table omits a promo tag and matches official API list rates; run a small test and verify actual deduction in `Settings › Traffic` (`ui-cli traffic calls`) before large batches.
 
 ## ✅ Mastery Checklist
 

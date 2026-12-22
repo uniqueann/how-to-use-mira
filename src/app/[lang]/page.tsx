@@ -108,8 +108,8 @@ export default async function LangLandingPage({
                   <Zap className="size-3.5 shrink-0" />
                   <span className="truncate sm:whitespace-normal">
                     {isZh
-                      ? 'v0.0.911 更新雷达：单条回复只读分享 · 双击 Option 唤起 Tuanzi · 语音实时逐字净化 · 插件群聊发前确认 · 手机表格横滑与资料库图标 →'
-                      : 'v0.0.911 Radar: Read-Only Reply Links · Double-Click Option for Tuanzi · Live Cleaned Voice · Plugin Group Confirm · Mobile CSV/XLSX & Icons →'}
+                      ? 'v0.0.913 更新雷达：默认启用新版界面 · 统一搜索高亮 · 工作区外编辑与 Markdown 贴图 · 资源库统一视图 · 目标多维分组与自动化改版 · 企业微信 Mira Bot · 多 AWS / 腾讯会议 →'
+                      : 'v0.0.913 Radar: Default New UI · Unified Search Highlights · Outside-Workspace Edits & Markdown Images · Library Views · Grouped Goals & Automations · WeCom Mira Bot · Multi-AWS & Tencent Meeting →'}
                   </span>
                 </Link>
               </div>

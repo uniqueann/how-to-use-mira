@@ -2,8 +2,8 @@
 title: 多账号轮换、BYO Key 与 Mira Credits 控本
 description: 彻底搞懂 Mira 三大互不自动回落的计费源、Claude/Codex/Antigravity 多账号按缓存与重置倒计时轮换、2×–10× 实时竞价与个人 Plus 50% 加赠回本点，以及 5 维用量账本导出。
 icon: Calculator
-miraVersion: "0.0.911"
-updatedAt: "2026-12-21"
+miraVersion: "0.0.913"
+updatedAt: "2026-12-22"
 readingTime: 8 分钟
 level: beginner
 ---
@@ -71,8 +71,8 @@ Mira 按会话支持三大计费路线：**自有订阅账号**、**自带 BYO A
   <Step>
     ### 路线三：Mira Credits 实时竞价与个人 Plus 回本公式
 
-    - **基础兑换**：`$1 = 1 额度`，`$10` 起充随用随付，**6 个月有效期**，免去多平台办卡，覆盖 **9 厂商 25 个模型**（`2026-12-18` 更新，含 `Gemini 3 Pro Image` 与 `Gemini 3.1 Flash Image` 两个图像模型）。
-    - **实时竞价倍率（截至 `v0.0.911`）**：**Claude Opus / Sonnet `2×`**、**GPT-6.2 / 6.3 限时 `10×`**、**Gemini 4 限时 `2×`**。
+    - **基础兑换**：`$1 = 1 额度`，`$10` 起充随用随付，**6 个月有效期**，免去多平台办卡，覆盖 **8 厂商 24 个模型**（`2026-12-21` 更新：Claude 5 / OpenAI 7 / Kimi 1 / Gemini 7 / GLM 1 / DeepSeek 1 / Grok 1 / MiniMax 1；价目表不再含 Qwen，仍含 `Gemini 3 Pro Image` 与 `Gemini 3.1 Flash Image` 两个图像模型）。
+    - **实时竞价倍率（截至 `v0.0.913`）**：**Claude Opus / Sonnet `2×`**、**GPT-6.2 / 6.3 限时 `10×`**。**Gemini 4 活动与价目表对照**：全站顶栏标注「限时：Gemini 4 全系降价，同等额度多用 1 倍（至 2 月 1 日 08:00 UTC）」，但 `2026-12-21` [`mira.pro/zh/models`](https://mira.pro/zh/models) 表内 Gemini 分组未标「限时」且表列单价（如 Gemini 4 Carbon `4/20/0.2`、Neon `3/15/0.15`、Hydrogen `1.5/7.5/0.075`）与官方 API 价一致；高频使用前请以 `mira.pro/zh/models` 及 `设置 › 用量` 实时扣费为准。
     - **三档套餐边界**：
       - **免费版 `$0`**：完整本地工作台、3 条路线任意切换、本机 E2EE 协作空间（含主人 3 协作 + 100 观察）。
       - **个人 Plus `$19 / 30 天`**：内含 **10 额度**（等价 `$10`，相当于会员功能净成本 `$9`）+ **买额度包多送 50%** + 10 台电脑 Space Network 组网 + 35 平台 Live Data + 会员专线。**数学回本点：只要当月额外购包金额超过 `$18`（多送 9 额度），Plus 即完全回本并开始净赚。**
@@ -100,6 +100,7 @@ Mira 按会话支持三大计费路线：**自有订阅账号**、**自带 BYO A
 - **只充了 `$10` Credits 却忘了切换全局或会话路由**：若 `relay.mode` 仍停在 `local`，即使余额充足也不会消耗平台额度。用 `mirasim relay` 检查当前全局路由状态。
 - **混用 OpenAI 兼容接口报错**：`ui-cli provider save` 支持指定 `--wire-api responses|chat|auto` 并运行 `provider validate` 验证端点实际支持 `responses` 还是 `chat` 协议。
 - **自定义账号/API Key 误显不可用模型、Antigravity 团队用量误报或个人额度模型名难辨认**：请升级至 `v0.0.905–0.0.907+`（分别修复模型列表过滤与团队/个人额度显示）。
+- **Gemini 4 限时横幅与价目表标价不一致**：`2026-12-21` 官网顶栏宣传 Gemini 4 限时同等额度多用 1 倍（至 2 月 1 日 08:00 UTC），但价目表内 Gemini 分组未标「限时」且数值与官方 API 价一致；大额批量调用前建议先小额跑单并在 `设置 › 用量`（或 `ui-cli traffic calls`）核对实际扣费。
 
 ## ✅ 本篇通关清单
 

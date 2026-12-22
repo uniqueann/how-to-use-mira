@@ -144,8 +144,8 @@ curl -fsSL https://mira.pro/install.sh | sh
         cmd: `"$HOME/.mirasim/bin/mirasim" ui-cli models && "$HOME/.mirasim/bin/mirasim" ui-cli local probe`,
       },
       'mira-credits': {
-        zh: '切到 Mira Credits 云端实时竞价路由（$1 = 1 额度、$10 起、6 个月有效，支持 Claude 2×、GPT-6.2/6.3 限时 10×、Gemini 4 限时 2×）。注意：三种来源互不自动回落。',
-        en: 'Switch to Mira Platform Credits ($1 = 1 credit, $10 min, 6-month validity; real-time bidding yields Claude 2x, GPT-6.2/6.3 promo 10x, Gemini 4 promo 2x). Note: billing sources never auto-fallback.',
+        zh: '切到 Mira Credits 云端实时竞价路由（$1 = 1 额度、$10 起、6 个月有效，支持 Claude 2×、GPT-6.2/6.3 限时 10×；顶栏标注 Gemini 4 限时活动至 2 月 1 日 08:00 UTC，具体以 mira.pro/models 实时标价为准）。注意：三种来源互不自动回落。',
+        en: 'Switch to Mira Platform Credits ($1 = 1 credit, $10 min, 6-month validity; Claude 2x, GPT-6.2/6.3 promo 10x; top banner advertises Gemini 4 promo through Feb 1, 08:00 UTC—verify live rates on mira.pro/models). Note: billing sources never auto-fallback.',
         cmd: `"$HOME/.mirasim/bin/mirasim" relay mode cloud && "$HOME/.mirasim/bin/mirasim" relay`,
       },
     };

@@ -167,6 +167,19 @@ const ITEMS: ExplorerItem[] = [
     },
   },
   {
+    id: 'ui-v913-new-ui-search-library-goals-wecom-aws',
+    category: 'shortcuts',
+    title: {
+      zh: '默认新版界面、统一搜索高亮、工作区外编辑/Markdown 贴图、资源库统一视图、目标分组/自动化改版、企业微信 Mira Bot、多 AWS 与腾讯会议',
+      en: 'Default New UI, Unified Search Highlights, Outside-Workspace Edits & Markdown Images, Library Views, Grouped Goals/Automations, WeCom Mira Bot, Multi-AWS & Tencent Meeting',
+    },
+    description: {
+      zh: '桌面端与网页版升级后默认启用新版界面；统一搜索覆盖会话、对话与文档并支持匹配高亮；支持直接编辑工作区外的文件，并可在本地 Markdown 中粘贴或拖入图片；资源库统一列表与网格视图，支持悬停预览和折叠会话分组；目标支持按负责人、标签、截止日期或子项进度分组；桌面端自动化页面改版，支持侧栏筛选、分组列表和分栏详情；支持在企业微信单聊和群聊中与 Mira Bot 对话（回复实时流式输出）；支持连接多个个人 AWS 账号，可设默认账号并按别名切换；连接器支持关联腾讯会议空间账号。',
+      en: 'Desktop and web switch to the new interface by default on upgrade; unified search across Sessions, Chat, and Docs highlights matching results; edit files outside a workspace directly and paste or drop images into local Markdown; unified Library list and grid views add hover previews and collapsible session groups; group Goals by owner, tag, due date, or item progress; desktop Automations is redesigned with sidebar filters, grouped lists, and split details; chat with Mira Bot in WeCom DMs and group chats with streaming replies; connect multiple personal AWS accounts, set a default, and switch by alias; connect a Tencent Meeting space account from Connectors.',
+    },
+    badge: { zh: 'v0.0.913', en: 'v0.0.913' },
+  },
+  {
     id: 'ui-v911-share-tuanzi-voice-plugin-mobile',
     category: 'shortcuts',
     title: {
@@ -293,6 +306,20 @@ const ITEMS: ExplorerItem[] = [
       en: 'Probe host connectivity to relay edge and verify Linux bubblewrap/socat/setpriv.',
     },
     commands: ['mirasim ui-cli egress', 'which bwrap socat setpriv'],
+  },
+  {
+    id: 'diag-v913-plugin-retired-midturn-inbox-mobile-fixes',
+    category: 'privacy',
+    title: {
+      zh: '插件保存大文件/更新横幅/内置预览/按钮、已下线智能体历史会话、回合防重、决策卡片移除与手机端去重按钮修复',
+      en: 'Plugin Large-File Save/Banner/Preview/Button, Retired-Agent History, Mid-Turn Dedup, Decision Card & Mobile Duplicate Button Fixes',
+    },
+    description: {
+      zh: 'v0.0.913 修复从插件保存大文件不再中途失败、已下线智能体的历史会话恢复正常查看、回合中间的回复不再重复出现图片和文档、已处理的决策卡片立即从收件箱移除不再滞留、关闭文件插件后恢复使用内置预览、插件更新横幅显示真实名称不再一直转圈、没有匹配的文件插件时隐藏相关按钮，以及手机端头像旁不再重复显示添加空间按钮。',
+      en: 'v0.0.913 fixes saving large files from plugins no longer failing midway, past sessions from retired agents being readable again, images and docs no longer appearing twice across mid-turn replies, answered decision cards clearing from your Inbox right away, turning off a file plugin restoring the built-in preview, plugin update banners showing real names instead of spinning forever, hiding the file plugin button when no matching plugin applies, and removing the duplicate Add Space button next to your avatar on mobile.',
+    },
+    commands: ['mirasim version', 'mirasim ui-cli mcp health'],
+    badge: { zh: 'v0.0.913', en: 'v0.0.913' },
   },
   {
     id: 'diag-v911-notes-pane-scrollbar-antigravity-fixes',
