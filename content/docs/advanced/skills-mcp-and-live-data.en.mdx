@@ -2,14 +2,14 @@
 title: Skills, Custom MCP & 35-Platform Live Data
 description: Author workspace and global .mirasim/skills invoked via /, sync existing agent skills, probe custom MCP servers with mcp health, search the official MCP Registry across 60+ connectors, and query 35-platform Live Data without external API keys.
 icon: Plug
-miraVersion: "0.0.913"
-updatedAt: "2026-12-22"
+miraVersion: "0.0.915"
+updatedAt: "2026-12-23"
 readingTime: 8 min
 level: advanced
 ---
 
-<Callout type="info" title="Unified Plugins Hub & Load Resilience (v0.0.886 – v0.0.913)">
-`Settings > Plugins` splits cleanly into two tabs with guided brand cards (`v0.0.886`), supports **importing connectors with their bundled skills straight from a link** (`v0.0.889`), avoids first-load freezes on source timeout while restoring custom ACP agents over `stdio MCP` (`v0.0.902`), launches a **redesigned Discover page with filters and compact cards**, fixes clicking outside the plugin menu to close it even over a preview, and pairs with the new **official Slack MCP integration guide** alongside Zoom (`v0.0.904`), lets you **connect Google Calendar, Drive, and Gmail in one click** once your Google app is set up (`v0.0.905`), stops plugins opened from Messages from appearing inside hidden sessions (`v0.0.907`), in `v0.0.911` lets **plugins read and follow group messages, and ask you before posting**, and in `v0.0.913` adds **multiple personal AWS accounts (set default and switch by alias)** and a **Tencent Meeting space account connector**, plus fixes for large-file plugin saves, built-in preview restoration, real plugin update banner names, and hiding unmatched file plugin buttons.
+<Callout type="info" title="Unified Plugins Hub & Load Resilience (v0.0.886 – v0.0.915)">
+`Settings > Plugins` splits cleanly into two tabs with guided brand cards (`v0.0.886`), supports **importing connectors with their bundled skills straight from a link** (`v0.0.889`), avoids first-load freezes on source timeout while restoring custom ACP agents over `stdio MCP` (`v0.0.902`), launches a **redesigned Discover page with filters and compact cards**, fixes clicking outside the plugin menu to close it even over a preview, and pairs with the new **official Slack MCP integration guide** alongside Zoom (`v0.0.904`), lets you **connect Google Calendar, Drive, and Gmail in one click** once your Google app is set up (`v0.0.905`), stops plugins opened from Messages from appearing inside hidden sessions (`v0.0.907`), in `v0.0.911` lets **plugins read and follow group messages, and ask you before posting**, and in `v0.0.913` adds **multiple personal AWS accounts (set default and switch by alias)** and a **Tencent Meeting space account connector**, plus fixes for large-file plugin saves, built-in preview restoration, real plugin update banner names, and hiding unmatched file plugin buttons, and in `v0.0.915` lets you **see what each plugin does before opening its sheet** while keeping your current plugin when a newer version cannot be installed and keeping Plugin Market usable when an image fails to load.
 </Callout>
 
 ## 🎯 Objectives
@@ -67,6 +67,8 @@ level: advanced
     **Plugin Group-Chat Read/Follow & Pre-Post Confirmation (`v0.0.911`)**: Plugins can now read and follow group messages and **ask you before posting**, giving them group-thread context while keeping a human confirmation gate before outbound messages are sent.
 
     **Multiple Personal AWS Accounts, Tencent Meeting Connector & 4 Plugin Fixes (`v0.0.913`)**: Connect **multiple personal AWS accounts, set a default, and switch by alias**, and connect a **Tencent Meeting space account** from Connectors. Fixes ensure saving large files from plugins no longer fails midway, turning off a file plugin restores the built-in preview, plugin update banners show real names instead of spinning forever, and the file plugin button stays hidden when no matching plugin applies.
+
+    **Inline Plugin Descriptions & Upgrade/Image Resilience Fixes (`v0.0.915`)**: **See what each plugin does before you open its sheet**; fixes also keep your current plugin when a newer version cannot be installed and keep Plugin Market usable when an image fails to load.
   </Step>
 
   <Step>
@@ -86,6 +88,7 @@ level: advanced
 - **Plugins opened from Messages appear inside a hidden session**: Upgrade to `v0.0.907+`, which resolves that behavior.
 - **Preventing unintended plugin posts in group chats**: Upgrade to `v0.0.911+`—plugins ask for your confirmation before posting to group messages, so review each draft before approving.
 - **Large-file plugin save failures, missing built-in previews after disabling a plugin, spinning update banners, or stray file plugin buttons**: Upgrade to `v0.0.913+`, which resolves all four plugin issues.
+- **Failed plugin upgrade disrupting an existing plugin, or broken images affecting Plugin Market**: Upgrade to `v0.0.915+`, which keeps your current plugin version intact and keeps Plugin Market usable when an image fails to load.
 
 ## ✅ Mastery Checklist
 

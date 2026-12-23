@@ -1,20 +1,20 @@
 ---
-title: What's New Radar (v0.0.859 → v0.0.913)
-description: Plain-language changelog radar from the Mirasim → Mira rebrand (v0.0.859 / 863) through v0.0.913—covering default new UI on desktop and web, unified search with match highlights across Sessions/Chat/Docs, direct edits outside workspaces and image paste/drop in local Markdown, unified Library list/grid views with hover previews and collapsible session groups, Goal grouping, redesigned desktop Automations, WeCom DM/group Mira Bot streaming replies, multiple personal AWS accounts with default/alias switching, Tencent Meeting space account connector, plus 8 fixes across plugin large-file saves/previews/banners/buttons, retired-agent history, mid-turn dedup, Inbox decision cards, and mobile duplicate Add Space button; plus the 2026-12-21 model catalog update (8 providers / 24 models, Qwen removed).
+title: What's New Radar (v0.0.859 → v0.0.915)
+description: Plain-language changelog radar from the Mirasim → Mira rebrand (v0.0.859 / 863) through v0.0.915—covering 3 new features (space members switching agents across shared API keys, local accounts, and personal credits; snoozing inbox threads from the full-thread view on desktop and mobile; inline plugin descriptions before opening the sheet) and 6 fixes (unshared API keys no longer blocking members/chats/Mira Bot, instant UI updates when moving a session to another workspace, keeping onboarding choices on "Later", keeping current plugin when upgrades fail, usable Plugin Market on broken images, and consistent mobile Feedback question mark icon).
 icon: Sparkles
-miraVersion: "0.0.913"
-updatedAt: "2026-12-22"
+miraVersion: "0.0.915"
+updatedAt: "2026-12-23"
 readingTime: 6 min
 level: reference
 ---
 
 <Callout type="info" title="Verified Against mira.pro/changelog">
-This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.913`) into practical workflow upgrades for developers.
+This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.915`) into practical workflow upgrades for developers.
 </Callout>
 
 ## 🎯 Objectives
 
-- Catch up on the major UI, Agent, and Git upgrades shipped through `v0.0.913`.
+- Catch up on the major UI, Agent, and Git upgrades shipped through `v0.0.915`.
 - Understand backward compatibility following the Dec 2026 **Mirasim -> Mira** rebrand.
 
 ## 📋 Prerequisites
@@ -25,7 +25,16 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.913`) into p
 
 <Steps>
   <Step>
-    ### `v0.0.913` (Current Stable · 2026-12-21): Default New UI, Unified Search Highlights, Library Views, WeCom Mira Bot, Multi-AWS & Tencent Meeting
+    ### `v0.0.915` (Current Stable · 2026-12-22): Space Member Route Switching, Full-Thread Inbox Snooze, Inline Plugin Descriptions & 6 Fixes
+
+    - **New (3 New)**: Space members can switch agents between **shared API keys, local accounts, and personal credits**; **snooze inbox threads from the full-thread view** on desktop and mobile; **see what each plugin does before you open its sheet**.
+    - **Space, Session & Onboarding Fixes (3 Fixes)**: Unshared API keys in a space no longer lock out members or break new chats and Mira Bot; move a session to another workspace and see the change right away; your setup choices are kept when you choose "Later" during onboarding.
+    - **Plugin & Mobile Fixes (3 Fixes, incl. expandable changelog items)**: Your current plugin is kept when a newer version cannot be installed; Plugin Market stays usable when an image fails to load; mobile: the Feedback question mark icon now appears consistently.
+    - **Model Catalog & Pricing Check (Verified 2026-12-23)**: No `v0.0.914` release was published; [`mira.pro/models`](https://mira.pro/models) remains dated `2026-12-21` (**8 providers / 24 models**), and plan pricing (Free `$0`, Personal Plus `$19/mo`, Space Plus from `$19/space/mo`, Cloud Space from `$49/mo`), core multipliers (Claude Opus/Sonnet `2×`, GPT-6.2/6.3 promo `10×`, and the Gemini 4 top banner), official docs (**27 subpages**), and **11 native agents** are unchanged.
+  </Step>
+
+  <Step>
+    ### `v0.0.913` (2026-12-21): Default New UI, Unified Search Highlights, Library Views, WeCom Mira Bot, Multi-AWS & Tencent Meeting
 
     - **UI & Workbench (4 New)**: Desktop and web switch to the **new interface by default on upgrade**; **unified search** across Sessions, Chat, and Docs highlights matching results; **edit files outside a workspace directly**, and paste or drop images into local Markdown; unified **Library** list and grid views add hover previews and collapsible session groups.
     - **Goals & Automations (2 New)**: Group **Goals** by owner, tag, due date, or item progress; **Desktop: redesigned Automations** with sidebar filters, grouped lists, and split details.
@@ -160,6 +169,8 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.913`) into p
 
 ## ⚠️ Common Pitfalls
 
+- **Unshared API keys blocking members/new chats/Mira Bot, session moves needing refresh, or onboarding losing choices on "Later"**: Upgrade to `v0.0.915+`, which fixes all three.
+- **Failed plugin upgrades disrupting active plugins, broken images breaking Plugin Market, or mobile Feedback `?` icon disappearing**: Upgrade to `v0.0.915+`, which fixes all three.
 - **Looking for `~/.mira/` after the rename**: The CLI binary (`mirasim`) and local directory (`~/.mirasim/`) intentionally retain their names so existing scripts stay intact.
 - **Missing default permissions toggle in the model picker**: Starting in `v0.0.896`, default permissions moved into **Settings › Agents**.
 - **Want to wipe raw local agent history when deleting a session**: Since `v0.0.902`, deleting a session preserves the agent's local conversation by default; select permanent deletion explicitly to purge it.
@@ -179,7 +190,7 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.913`) into p
   docId="whats-new"
   lang="en"
   items={[
-    "Confirmed v0.0.913 is installed and tried the default new UI, unified search highlights, outside-workspace edits/Markdown images, Library views, Goal grouping, or redesigned desktop Automations",
+    "Confirmed v0.0.915 is installed and tried space member switching across shared API keys / local accounts / personal credits, full-thread Inbox snooze, or inline plugin descriptions",
     "Tested 80%–200% desktop UI scaling or right-bar pinning/reordering",
     "Tried paste-to-clone Git URLs or HTML preview element comments",
     "Understood why ~/.mirasim/ and mirasim CLI names remain compatible post-rebrand",

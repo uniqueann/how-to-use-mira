@@ -167,6 +167,19 @@ const ITEMS: ExplorerItem[] = [
     },
   },
   {
+    id: 'ui-v915-member-route-snooze-plugin-desc',
+    category: 'shortcuts',
+    title: {
+      zh: '空间成员三源自由切换、收件箱完整对话视图稍后提醒与插件功能说明直览',
+      en: 'Space Member Route Switching, Full-Thread Inbox Snooze & Inline Plugin Descriptions',
+    },
+    description: {
+      zh: '空间成员可将智能体在共享 API 密钥、本地账号与个人额度间切换；电脑端和手机端可在收件箱完整对话视图中将消息设为稍后提醒（Snooze）；无需打开插件详情即可直接查看每个插件的功能说明。',
+      en: 'Space members can switch agents between shared API keys, local accounts, and personal credits; snooze inbox threads directly from the full-thread view on desktop and mobile; and see what each plugin does before opening its sheet.',
+    },
+    badge: { zh: 'v0.0.915', en: 'v0.0.915' },
+  },
+  {
     id: 'ui-v913-new-ui-search-library-goals-wecom-aws',
     category: 'shortcuts',
     title: {
@@ -306,6 +319,20 @@ const ITEMS: ExplorerItem[] = [
       en: 'Probe host connectivity to relay edge and verify Linux bubblewrap/socat/setpriv.',
     },
     commands: ['mirasim ui-cli egress', 'which bwrap socat setpriv'],
+  },
+  {
+    id: 'diag-v915-unshared-key-move-onboarding-plugin-mobile-fixes',
+    category: 'privacy',
+    title: {
+      zh: '未共享密钥不阻断 Mira Bot、移动会话即时生效、引导「稍后」保配置、插件升级回退与图片/手机反馈修复',
+      en: 'Unshared-Key Chat/Bot Fix, Instant Session Move, Onboarding "Later" Retention, Plugin Fallback & Mobile Feedback Fix',
+    },
+    description: {
+      zh: 'v0.0.915 修复空间有未共享 API 密钥时新对话与 Mira Bot 可正常使用、成员不再受阻；将会话移至其他工作区后界面立即显示变更无需等待或刷新；引导设置中选择「稍后」时保留已选配置不再丢失；插件新版本无法安装时保留当前版本不影响使用；插件市场中有图片加载失败时页面仍可正常使用；手机端反馈的问号图标稳定显示不再偶尔消失。',
+      en: 'v0.0.915 fixes unshared API keys in a space no longer locking out members or breaking new chats and Mira Bot, moving a session to another workspace showing the change right away, onboarding keeping your setup choices when choosing "Later", keeping your current plugin when a newer version cannot be installed, Plugin Market staying usable when an image fails to load, and mobile displaying the Feedback question mark icon consistently.',
+    },
+    commands: ['mirasim version', 'mirasim ui-cli accounts --fresh'],
+    badge: { zh: 'v0.0.915', en: 'v0.0.915' },
   },
   {
     id: 'diag-v913-plugin-retired-midturn-inbox-mobile-fixes',

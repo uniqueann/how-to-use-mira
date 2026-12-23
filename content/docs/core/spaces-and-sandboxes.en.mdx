@@ -2,8 +2,8 @@
 title: Spaces Tiering & Seatbelt / bubblewrap Sandboxes
 description: Compare free local E2EE spaces (1+3+100), Spaces Plus ($19+/mo with 10-machine Space Network and sandboxing), and Managed Cloud Spaces ($49+/mo Linux/Apple Silicon), plus macOS Seatbelt, Linux bubblewrap deps, and Windows limits.
 icon: Shield
-miraVersion: "0.0.913"
-updatedAt: "2026-12-22"
+miraVersion: "0.0.915"
+updatedAt: "2026-12-23"
 readingTime: 7 min
 level: daily
 ---
@@ -39,6 +39,8 @@ level: daily
     | **Host** | Your own laptop/desktop | Your host + Space Network | Always-on Mira cloud VM/Mac |
     | **Specs** | E2EE relay · **Owner + 3 collaborators + 100 observers** | **6 seats**, **Space Network**, per-workspace sandboxing & publish | Linux `2C4G / 4C8G / 8C16G` or **Apple Silicon `10C16G` macOS** |
     | **Best For** | Personal cross-device continuation | Multi-machine fleets (up to 10) & team permissions | 24/7 lid-closed runs & isolated team cloud |
+
+    **`v0.0.915` Space Member Route Switching & Unshared-Key Fix**: Space members can switch agents between **shared API keys, local accounts, and personal credits**, and **unshared API keys in a space no longer lock out members or break new chats and Mira Bot**.
 
     ```bash
     "$HOME/.mirasim/bin/mirasim" ui-cli machines list
@@ -79,6 +81,7 @@ level: daily
 
 - **Missing `socat` on Linux**: Having `bwrap` without `socat` breaks sandboxed network bridging—verify all three binaries (`bwrap`, `socat`, `setpriv`).
 - **Unrestricted invite links**: Configure `--approval required` and `--max-joins` with `ui-cli machines link` before sharing space invites.
+- **Unshared API keys in a space locking out members or breaking new chats / Mira Bot**: Upgrade to `v0.0.915+`, which resolves that issue.
 
 ## ✅ Mastery Checklist
 

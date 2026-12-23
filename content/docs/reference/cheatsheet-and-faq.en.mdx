@@ -2,14 +2,14 @@
 title: CLI & Shortcut Cheat Sheet + FAQ
 description: Filter every mirasim and ui-cli command, macOS/Windows-Linux shortcuts, local telemetry opt-out switches, and troubleshooting FAQs covering no-fallback billing, Mira Bot engine limits, dirty worktrees, Windows Goal/sandbox limits, and Linux bubblewrap.
 icon: Terminal
-miraVersion: "0.0.913"
-updatedAt: "2026-12-22"
+miraVersion: "0.0.915"
+updatedAt: "2026-12-23"
 readingTime: 8 min
 level: reference
 ---
 
-<Callout type="info" title="Instant Search Across Verified v0.0.913 Commands">
-Use the interactive explorer below to filter verified `mirasim` (official baseline and local host CLI `v0.0.913`) and `ui-cli` commands, keyboard shortcuts, and privacy toggles with one-click copy.
+<Callout type="info" title="Instant Search Across Verified v0.0.915 Commands">
+Use the interactive explorer below to filter verified `mirasim` (official baseline and local host CLI `v0.0.915`) and `ui-cli` commands, keyboard shortcuts, and privacy toggles with one-click copy.
 </Callout>
 
 ## 🎯 Objectives
@@ -59,7 +59,7 @@ Apply all three:
 2. Run `touch "$HOME/.mirasim/capture.off"`.
 3. Toggle off **"Help improve Mira"** in desktop Settings.
 
-### 8. What changed across `v0.0.896–0.0.913` (default permissions, model inspection, Inbox overhaul, Discover plugins & fixes)?
+### 8. What changed across `v0.0.896–0.0.915` (default permissions, model inspection, Inbox overhaul, Discover plugins & fixes)?
 - **Default permissions moved**: Starting in `v0.0.896`, the default permissions switch was removed from the model picker and consolidated into **Settings › Agents** (`mirasim ui-cli --port 4970 ui settings.open --value agents`).
 - **Verify answering model**: Since `v0.0.898`, **hover or long-press any assistant reply** to inspect which model produced it.
 - **Codex startup hangs or Windows `Ctrl+C` exits**: Upgrade to `v0.0.898+`, which fixes Codex startup hangs on long session histories and prevents `Ctrl+C` on a running command from quitting the Windows agent.
@@ -70,6 +70,7 @@ Apply all three:
 - **Over 100 MB drag, active-first tasks & sync/Windows fixes (`v0.0.908 – v0.0.909`)**: Drag files **over 100 MB** into a direct chat with your local assistant on desktop, see running and queued tasks first followed by unread results, and get a green connection dot once your phone finishes syncing (`v0.0.908`); plus Windows Antigravity model lists now load instead of failing (`v0.0.909`).
 - **Read-only reply links, double-click Option for Tuanzi, live cleaned voice, plugin group confirmation & 4 fixes (`v0.0.911`)**: Share a single reply as a read-only link from message mode on desktop, web, and phone; double-click `Option` to open **Tuanzi**, assign a task list, and get notified when it finishes; dictated text appears character by character in real time on desktop and phone while automatically removing filler words and converting spoken numbers into digits; plugins can read and follow group messages and ask you before posting; on mobile, swipe sideways in XLSX and CSV previews to view more columns and see distinct icons on Library groups; plus fixes ensuring long chat notes no longer crash the window, file names no longer overlap in narrow panes, sidebar scrollbars stay hidden until you scroll, and Windows Antigravity lists your models again.
 - **Default new UI, unified search highlights, Library views, WeCom Mira Bot, multi-AWS / Tencent Meeting & 8 fixes (`v0.0.913`)**: Desktop and web switch to the new interface by default on upgrade; unified search across Sessions, Chat, and Docs highlights matching results; edit files outside a workspace directly and paste or drop images into local Markdown; unified Library list and grid views add hover previews and collapsible session groups; group Goals by owner, tag, due date, or item progress; desktop Automations is redesigned with sidebar filters, grouped lists, and split details; chat with Mira Bot in WeCom DMs and group chats with streaming replies; connect multiple personal AWS accounts, set a default, and switch by alias; connect a Tencent Meeting space account from Connectors. Plus 8 fixes: saving large files from plugins no longer fails midway, past sessions from retired agents are readable again, images and docs no longer appear twice across mid-turn replies, answered decision cards clear from your Inbox right away, turning off a file plugin restores the built-in preview, plugin update banners show real names instead of spinning forever, the file plugin button stays hidden when no matching plugin applies, and mobile removed a duplicate Add Space button next to your avatar.
+- **Space member route switching, full-thread Inbox snooze, inline plugin descriptions & 6 fixes (`v0.0.915`)**: Space members can switch agents between shared API keys, local accounts, and personal credits; snooze inbox threads from the full-thread view on desktop and mobile; see what each plugin does before you open its sheet. Plus 6 fixes: unshared API keys in a space no longer lock out members or break new chats and Mira Bot, move a session to another workspace and see the change right away, setup choices are kept when choosing "Later" during onboarding, your current plugin is kept when a newer version cannot be installed, Plugin Market stays usable when an image fails to load, and mobile shows the Feedback question mark icon consistently.
 
 ## ✅ Mastery Checklist
 

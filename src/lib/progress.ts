@@ -108,8 +108,8 @@ export const DOC_CATALOG: readonly DocCatalogItem[] = [
   {
     id: 'whats-new',
     slug: '/docs/reference/whats-new',
-    zhTitle: '人话版更新雷达 (v0.0.859 → v0.0.913)',
-    enTitle: "What's New Radar (v0.0.859 → v0.0.913)",
+    zhTitle: '人话版更新雷达 (v0.0.859 → v0.0.915)',
+    enTitle: "What's New Radar (v0.0.859 → v0.0.915)",
     stage: 'reference',
   },
   {

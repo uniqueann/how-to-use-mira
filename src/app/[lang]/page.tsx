@@ -108,8 +108,8 @@ export default async function LangLandingPage({
                   <Zap className="size-3.5 shrink-0" />
                   <span className="truncate sm:whitespace-normal">
                     {isZh
-                      ? 'v0.0.913 更新雷达：默认启用新版界面 · 统一搜索高亮 · 工作区外编辑与 Markdown 贴图 · 资源库统一视图 · 目标多维分组与自动化改版 · 企业微信 Mira Bot · 多 AWS / 腾讯会议 →'
-                      : 'v0.0.913 Radar: Default New UI · Unified Search Highlights · Outside-Workspace Edits & Markdown Images · Library Views · Grouped Goals & Automations · WeCom Mira Bot · Multi-AWS & Tencent Meeting →'}
+                      ? 'v0.0.915 更新雷达：空间成员三源自由切换 · 收件箱完整对话视图稍后提醒 · 插件功能说明直览 · 未共享密钥不阻断 Mira Bot · 移动会话即时生效与 4 项插件/引导/手机修复 →'
+                      : 'v0.0.915 Radar: Space Member Route Switching · Full-Thread Inbox Snooze · Inline Plugin Descriptions · Unshared Keys Fix for Chats/Mira Bot · Instant Workspace Moves & 4 Plugin/Onboarding/Mobile Fixes →'}
                   </span>
                 </Link>
               </div>
