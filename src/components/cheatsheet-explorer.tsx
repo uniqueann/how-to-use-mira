@@ -167,6 +167,20 @@ const ITEMS: ExplorerItem[] = [
     },
   },
   {
+    id: 'ui-v919-space-invite-stop-video-voice-jira-antigravity',
+    category: 'shortcuts',
+    title: {
+      zh: '空间内邀请与审批、对话直停回复/打开会话、视频大图直播、Esc 取消语音、自建 Jira 导入与 Antigravity 状态',
+      en: 'Space Invites & Approvals, Stop Replies / Open Sessions, Inline Video, Esc Voice Cancel, Self-Hosted Jira & Antigravity Status',
+    },
+    description: {
+      zh: '支持在空间内邀请成员、在收件箱审批加入请求并欢迎新成员；手机端支持在空间设置中退出空间；可在对话中直接停止正在生成的回复，或打开对应会话；对话中分享的视频支持大图预览、显示时长，桌面端可直接播放；按 Esc 可取消任意语音回合，误按 Option 键不再触发；支持从自建 Jira 导入任务，并在连接失败时给出明确提示；Antigravity 运行时可显示重试与慢启动状态。',
+      en: 'Invite teammates from a space, approve requests in Inbox, and welcome new members; leave a space from its settings on your phone; stop an in-progress reply or open its session right from the conversation; shared videos in chat show a large preview and duration, and play inline on desktop; press Esc to cancel any voice turn, and accidental Option presses no longer start one; import tasks from self-hosted Jira, with clear connection error messages; and Antigravity shows retry and slow-start status while working.',
+    },
+    shortcut: { mac: ['Esc'], win: ['Esc'] },
+    badge: { zh: 'v0.0.919', en: 'v0.0.919' },
+  },
+  {
     id: 'ui-v915-member-route-snooze-plugin-desc',
     category: 'shortcuts',
     title: {
@@ -319,6 +333,20 @@ const ITEMS: ExplorerItem[] = [
       en: 'Probe host connectivity to relay edge and verify Linux bubblewrap/socat/setpriv.',
     },
     commands: ['mirasim ui-cli egress', 'which bwrap socat setpriv'],
+  },
+  {
+    id: 'diag-v919-install-pdf-ultra-scroll-inbox-plugin-mobile-fixes',
+    category: 'privacy',
+    title: {
+      zh: '安装更新/PDF 预览、Claude Ultra 恢复、长对话滚动与性能、收件箱/⋯/分享统一及插件/移动端 19 项修复',
+      en: 'Install/Update, PDF, Claude Ultra, Long Scroll, Inbox/⋯/Share Consistency, Plugin Viewer & Mobile (19 Fixes)',
+    },
+    description: {
+      zh: 'v0.0.919 修复：Windows 上首次安装后不再自行关闭；Linux 上 AppImage 更新后可自动重新打开；iPad 横屏状态下收起键盘时不再重新加载页面；预览 PDF 时不再导致整个窗口卡顿；使用自己的账号时，Claude Code 的 Ultra 选项已恢复；滚动浏览长对话时不再突然跳回几小时前；收件箱中的任务仅显示单一状态，运行中的任务不再看似已完成；等待后台执行的任务会保持「进行中」状态，并在完成后将结果发回话题；已归档的对话不再影响会话列表；本机高负载时，会话列表刷新更快；目录暂时不可用时，远程电脑窗口仍会保持选中状态；统一了所有 ⋯ 菜单的排序，手机端分组更清晰；统一了 Mira 各处「分享」的名称与图标；任务详情页精简了重复信息，状态、负责人与助手合并为一行显示；窄面板下，排队消息的操作按钮保持为图标样式；插件的编辑视图与只读视图现已合并为同一个查看器；手机端在休眠或切换网络后可更快重连，并优先加载列表；iPhone 上在助手对话中输入文字保持流畅，不再卡顿；手机端入口现显示为蓝色，并在打开后清除首次使用角标。',
+      en: 'v0.0.919 fixes: Windows first install no longer closes by itself; Linux AppImage reopens automatically after an update; iPad landscape mode no longer reloads when closing the keyboard; PDF previews no longer slow down the whole window; Claude Code Ultra is available again when using your own account; scrolling long conversations no longer jumps back hours; a task shows one status in Inbox (running work no longer looks finished); tasks waiting on background work stay in progress and post results back to the topic; archived conversations no longer affect session lists; session lists refresh faster when this machine is busy; remote computer windows stay selected when a directory is temporarily unavailable; every ⋯ menu follows the same order with clearer groups on your phone; Share uses one consistent name and icon across Mira; task pages remove duplicate info with status, owner, and assistant on one line; narrow panels keep queued-message actions as icon buttons; a plugin editor and read-only view appear in one viewer; your phone reconnects faster after sleep or a network switch and loads lists first; iPhone typing in assistant chats stays smooth without lag; and the phone entry turns blue and clears its first-use badge on open.',
+    },
+    commands: ['mirasim version', 'mirasim agents'],
+    badge: { zh: 'v0.0.919', en: 'v0.0.919' },
   },
   {
     id: 'diag-v915-unshared-key-move-onboarding-plugin-mobile-fixes',

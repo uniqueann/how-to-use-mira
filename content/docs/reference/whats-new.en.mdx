@@ -1,20 +1,20 @@
 ---
-title: What's New Radar (v0.0.859 → v0.0.915)
-description: Plain-language changelog radar from the Mirasim → Mira rebrand (v0.0.859 / 863) through v0.0.915—covering 3 new features (space members switching agents across shared API keys, local accounts, and personal credits; snoozing inbox threads from the full-thread view on desktop and mobile; inline plugin descriptions before opening the sheet) and 6 fixes (unshared API keys no longer blocking members/chats/Mira Bot, instant UI updates when moving a session to another workspace, keeping onboarding choices on "Later", keeping current plugin when upgrades fail, usable Plugin Market on broken images, and consistent mobile Feedback question mark icon).
+title: What's New Radar (v0.0.859 → v0.0.919)
+description: Plain-language changelog radar from the Mirasim → Mira rebrand (v0.0.859 / 863) through v0.0.919—covering 7 new features (space invites/approvals/leave on phone, stop replies or open sessions from chat, inline desktop video previews with duration, Esc voice cancel & Option guard, self-hosted Jira import, Antigravity retry/slow-start status) and 19 fixes, plus the 2026-12-23 GPT 5x pricing update, new "Multiplier ×" column, Mira Gift Cards, and MiniMax Code agent naming correction.
 icon: Sparkles
-miraVersion: "0.0.915"
-updatedAt: "2026-12-23"
+miraVersion: "0.0.919"
+updatedAt: "2026-12-24"
 readingTime: 6 min
 level: reference
 ---
 
 <Callout type="info" title="Verified Against mira.pro/changelog">
-This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.915`) into practical workflow upgrades for developers.
+This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.919`) into practical workflow upgrades for developers.
 </Callout>
 
 ## 🎯 Objectives
 
-- Catch up on the major UI, Agent, and Git upgrades shipped through `v0.0.915`.
+- Catch up on the major UI, Agent, and Git upgrades shipped through `v0.0.919`.
 - Understand backward compatibility following the Dec 2026 **Mirasim -> Mira** rebrand.
 
 ## 📋 Prerequisites
@@ -25,12 +25,26 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.915`) into p
 
 <Steps>
   <Step>
-    ### `v0.0.915` (Current Stable · 2026-12-22): Space Member Route Switching, Full-Thread Inbox Snooze, Inline Plugin Descriptions & 6 Fixes
+    ### `v0.0.919` (Current Stable · 2026-12-23): Space Invites & Approvals, Stop Replies/Inline Video, Voice Cancel, Self-Hosted Jira, Antigravity Status & 19 Fixes
+
+    - **New (7 New, incl. expandable changelog items)**:
+      - **Spaces (2 New)**: Invite teammates from a space, approve requests in Inbox, and welcome new members; leave a space from its settings on your phone.
+      - **Chat, Video & Voice (3 New)**: Stop an in-progress reply or open its session right from the conversation; shared videos in chat show a large preview and duration, and play inline on desktop; press `Esc` to cancel any voice turn, and accidental `Option` presses no longer start one.
+      - **Integrations & Runtime (2 New)**: Import tasks from self-hosted Jira, with clear connection error messages; Antigravity shows retry and slow-start status while working.
+    - **Install & Preview Fixes (4 Fixes)**: Windows: a first install no longer closes by itself; Linux: the AppImage reopens automatically after an update; iPad: landscape mode no longer reloads when closing the keyboard; PDF previews no longer slow down the whole window.
+    - **Account, Session & Performance Fixes (6 Fixes)**: Claude Code: `Ultra` is available again when using your own account; scrolling long conversations no longer jumps back hours; archived conversations no longer affect session lists; session lists refresh faster when this machine is busy; remote computer windows stay selected when a directory is temporarily unavailable; narrow panels keep queued-message actions as icon buttons.
+    - **Inbox, Task & UI Consistency Fixes (6 Fixes)**: A task shows one status in Inbox — running work no longer looks finished; tasks waiting on background work stay in progress and post results back to the topic; task pages remove duplicate info — status, owner, and assistant sit on one line; every `⋯` menu follows the same order, with clearer groups on your phone; Share now uses one consistent name and icon across Mira; a plugin's editor and read-only view now appear in one viewer.
+    - **Mobile Fixes (3 Fixes, completing all 19 fixes)**: Your phone reconnects faster after sleep or a network switch and loads lists first; iPhone: typing in assistant chats stays smooth without lag; the phone entry turns blue and clears its first-use badge on open.
+    - **Model Catalog, Pricing Multipliers, Gift Cards & Agent Naming (2026-12-23 / 2026-12-24)**: No `v0.0.916–v0.0.918` releases were published. On `2026-12-23`, [`mira.pro/models`](https://mira.pro/models) adjusted the **GPT limited-time usage multiple from `10×` to `5×`** (homepage and pricing page now headline *"Up to 5× the usage"* / *"GPT: 5× for a limited time"*; OpenAI limited-time rates per 1M tokens updated to `GPT-6.2/6.3 Astra: 1.6 / 8 / 0.08`, `GPT-6.2/6.1 Sol: 0.4 / 2 / 0.02`) and added a unified **"Multiplier ×"** burn column (credits per 10M tokens at ~95% cache reads: `Claude Opus 5.5` `2.5×`, `Sonnet 5.5` `1.25×`, `GPT-6.2/6.3 Astra` `2×`, `MiniMax M4` `1×`, `DeepSeek V4.1 Flash` `0.127×`). The catalog stays at **8 providers / 24 models** with unchanged plan pricing (Free `$0`, Personal Plus `$19/mo`, Space Plus from `$19/space/mo`, Cloud Space from `$49/mo`, Enterprise from `$30/seat/mo`), unchanged Gemini 4 top banner (Ends Feb 1, 08:00 UTC; no promo tag inside the table), and **27 official doc subpages**. Added [**Mira Gift Cards** (`mira.pro/gift`)](https://mira.pro/gift) rules (Personal Plus `$19` / `$57` / `$39` bundle or `$20 / $50 / $100 / $500` Credits, link/email/keep delivery, 30-day auto-redeem to buyer, no `+50%` member bonus or bonus codes), and corrected the 11th native agent name across this guide to **`MiniMax Code`**.
+  </Step>
+
+  <Step>
+    ### `v0.0.915` (2026-12-22): Space Member Route Switching, Full-Thread Inbox Snooze, Inline Plugin Descriptions & 6 Fixes
 
     - **New (3 New)**: Space members can switch agents between **shared API keys, local accounts, and personal credits**; **snooze inbox threads from the full-thread view** on desktop and mobile; **see what each plugin does before you open its sheet**.
     - **Space, Session & Onboarding Fixes (3 Fixes)**: Unshared API keys in a space no longer lock out members or break new chats and Mira Bot; move a session to another workspace and see the change right away; your setup choices are kept when you choose "Later" during onboarding.
     - **Plugin & Mobile Fixes (3 Fixes, incl. expandable changelog items)**: Your current plugin is kept when a newer version cannot be installed; Plugin Market stays usable when an image fails to load; mobile: the Feedback question mark icon now appears consistently.
-    - **Model Catalog & Pricing Check (Verified 2026-12-23)**: No `v0.0.914` release was published; [`mira.pro/models`](https://mira.pro/models) remains dated `2026-12-21` (**8 providers / 24 models**), and plan pricing (Free `$0`, Personal Plus `$19/mo`, Space Plus from `$19/space/mo`, Cloud Space from `$49/mo`), core multipliers (Claude Opus/Sonnet `2×`, GPT-6.2/6.3 promo `10×`, and the Gemini 4 top banner), official docs (**27 subpages**), and **11 native agents** are unchanged.
+    - **Model Catalog & Pricing Check (Verified 2026-12-23)**: No `v0.0.914` release was published; [`mira.pro/models`](https://mira.pro/models) remains dated `2026-12-21` (**8 providers / 24 models**), and plan pricing (Free `$0`, Personal Plus `$19/mo`, Space Plus from `$19/space/mo`, Cloud Space from `$49/mo`), core multipliers (Claude Opus/Sonnet `2×`, GPT-6.2/6.3 promo `10×` (adjusted to `5×` on `2026-12-23`), and the Gemini 4 top banner), official docs (**27 subpages**), and **11 native agents** are unchanged.
   </Step>
 
   <Step>
@@ -41,7 +55,7 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.915`) into p
     - **IM Channels & Connectors (3 New)**: Chat with **Mira Bot in WeCom DMs and group chats** with streaming replies; connect **multiple personal AWS accounts**, set a default, and switch by alias; connect a **Tencent Meeting** space account from Connectors.
     - **Plugin Fixes (4 Fixes)**: Saving large files from plugins no longer fails midway; turning off a file plugin restores the built-in preview; plugin update banners show real names instead of spinning forever; the file plugin button stays hidden when no matching plugin applies.
     - **Session, Inbox & Mobile Fixes (4 Fixes)**: Past sessions from retired agents are readable again; images and docs no longer appear twice across mid-turn replies; answered decision cards clear from your Inbox right away; mobile removed a duplicate Add Space button next to your avatar.
-    - **Model Catalog & Pricing Sync (2026-12-21)**: [`mira.pro/models`](https://mira.pro/models) updated from 9 providers / 25 models (`2026-12-18`) to **8 providers / 24 models** (Claude 5 / OpenAI 7 / Kimi 1 / Gemini 7 / GLM 1 / DeepSeek 1 / Grok 1 / MiniMax 1; **Qwen removed**; still includes `Gemini 3 Pro Image` and `Gemini 3.1 Flash Image`). The site-wide top banner displays *"Limited time: Gemini 4 price drop: 2× the usage for the same credits (Ends Feb 1, 08:00 UTC)"*, while the `2026-12-21` models table lists Gemini without a promo tag and shows rates matching official API list prices (e.g., Gemini 4 Carbon `4/20/0.2`, Neon `3/15/0.15`, Hydrogen `1.5/7.5/0.075`)—verify live charges on `mira.pro/models` and in `Settings › Traffic`. Plan pricing (Free `$0`, Personal Plus `$19`, Space Plus from `$19`, Cloud Space from `$49`, Enterprise from `$30/seat`), core multipliers (Claude Opus/Sonnet `2×`, GPT-6.2/6.3 promo `10×`), official docs (**27 subpages**), and **11 native agents** are unchanged.
+    - **Model Catalog & Pricing Sync (2026-12-21)**: [`mira.pro/models`](https://mira.pro/models) updated from 9 providers / 25 models (`2026-12-18`) to **8 providers / 24 models** (Claude 5 / OpenAI 7 / Kimi 1 / Gemini 7 / GLM 1 / DeepSeek 1 / Grok 1 / MiniMax 1; **Qwen removed**; still includes `Gemini 3 Pro Image` and `Gemini 3.1 Flash Image`). The site-wide top banner displays *"Limited time: Gemini 4 price drop: 2× the usage for the same credits (Ends Feb 1, 08:00 UTC)"*, while the `2026-12-21` models table lists Gemini without a promo tag and shows rates matching official API list prices (e.g., Gemini 4 Carbon `4/20/0.2`, Neon `3/15/0.15`, Hydrogen `1.5/7.5/0.075`)—verify live charges on `mira.pro/models` and in `Settings › Traffic`. Plan pricing (Free `$0`, Personal Plus `$19`, Space Plus from `$19`, Cloud Space from `$49`, Enterprise from `$30/seat`), core multipliers (Claude Opus/Sonnet `2×`, GPT-6.2/6.3 promo `10×` (adjusted to `5×` on `2026-12-23`)), official docs (**27 subpages**), and **11 native agents** are unchanged.
   </Step>
 
   <Step>
@@ -169,6 +183,10 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.915`) into p
 
 ## ⚠️ Common Pitfalls
 
+- **Windows first install closing, Linux AppImage not reopening, slow PDF previews, or iPad landscape reloading on keyboard dismiss**: Upgrade to **`v0.0.919+`**, which fixes all four.
+- **Missing Claude Code `Ultra` on own account, long-chat scrolling jumping back hours, sluggish busy session lists, archived conversations leaking into lists, or remote windows losing selection**: Upgrade to **`v0.0.919+`**, which also keeps queued-message actions as icon buttons in narrow panels.
+- **Background-waiting tasks looking finished, duplicated task metadata, inconsistent `⋯`/Share menus, or iPhone assistant typing lag**: Upgrade to **`v0.0.919+`**, alongside clearer self-hosted Jira connection errors and merged plugin edit/read-only viewers.
+- **Confusing table "Multiplier ×" with savings multiples (`2×–5×`)**: Starting `2026-12-23`, `mira.pro/models` uses "Multiplier ×" for credit burn per 10M tokens (higher = faster spend), whereas `2×–5×` (GPT promo adjusted from `10×` to `5×`) on the homepage/pricing page indicates extra usage vs. official API rates (higher = cheaper).
 - **Unshared API keys blocking members/new chats/Mira Bot, session moves needing refresh, or onboarding losing choices on "Later"**: Upgrade to `v0.0.915+`, which fixes all three.
 - **Failed plugin upgrades disrupting active plugins, broken images breaking Plugin Market, or mobile Feedback `?` icon disappearing**: Upgrade to `v0.0.915+`, which fixes all three.
 - **Looking for `~/.mira/` after the rename**: The CLI binary (`mirasim`) and local directory (`~/.mirasim/`) intentionally retain their names so existing scripts stay intact.
@@ -190,7 +208,7 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.915`) into p
   docId="whats-new"
   lang="en"
   items={[
-    "Confirmed v0.0.915 is installed and tried space member switching across shared API keys / local accounts / personal credits, full-thread Inbox snooze, or inline plugin descriptions",
+    "Confirmed v0.0.919 is installed and tried space invites/approvals, stopping replies from chat, inline video previews, Esc voice cancel, self-hosted Jira import, or Antigravity status",
     "Tested 80%–200% desktop UI scaling or right-bar pinning/reordering",
     "Tried paste-to-clone Git URLs or HTML preview element comments",
     "Understood why ~/.mirasim/ and mirasim CLI names remain compatible post-rebrand",

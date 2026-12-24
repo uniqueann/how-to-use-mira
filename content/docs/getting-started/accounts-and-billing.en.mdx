@@ -1,9 +1,9 @@
 ---
 title: Account Rotation, BYO Keys & Mira Credits
-description: Master Mira's three strictly isolated billing sources, cache-aware multi-account rotation for Claude/Codex/Antigravity, 2x–10x live bidding credits, Personal Plus break-even math, and 5-dimension Traffic ledgers.
+description: Master Mira's three strictly isolated billing sources, cache-aware multi-account rotation for Claude/Codex/Antigravity, 2x–5x live bidding credits, the new "Multiplier ×" burn column, Personal Plus break-even math, Mira Gift Cards, and 5-dimension Traffic ledgers.
 icon: Calculator
-miraVersion: "0.0.915"
-updatedAt: "2026-12-23"
+miraVersion: "0.0.919"
+updatedAt: "2026-12-24"
 readingTime: 8 min
 level: beginner
 ---
@@ -34,7 +34,7 @@ Mira supports three per-session routes: **Own Subscriptions**, **BYO API Keys / 
     ### Route 1: Multi-Account Rotation (`$0` Mira Fee)
 
     - **Auto-rotating CLIs**: **Claude Code**, **Codex**, and **Antigravity** balance sessions by prompt-cache affinity and rate-limit reset timers (with auto-resume after reset). **DSH** supports pooling multiple DeepSeek API keys.
-    - **Simpler account lists & quota display fixes (`v0.0.904 – v0.0.907`)**: Streamlined account list layouts on both desktop and mobile make checking multiple accounts and balances clearer at a glance (`v0.0.904`); `v0.0.907` clears **false usage errors on Antigravity team accounts** and makes **personal-quota model names readable in the model picker**.
+    - **Simpler account lists & quota/option fixes (`v0.0.904 – v0.0.919`)**: Streamlined account list layouts on both desktop and mobile make checking multiple accounts and balances clearer at a glance (`v0.0.904`); `v0.0.907` clears **false usage errors on Antigravity team accounts** and makes **personal-quota model names readable in the model picker**; and **`v0.0.919` restores Claude Code's `Ultra` option when using your own account**.
 
     ```bash
     "$HOME/.mirasim/bin/mirasim" ui-cli accounts --fresh
@@ -63,11 +63,14 @@ Mira supports three per-session routes: **Own Subscriptions**, **BYO API Keys / 
   <Step>
     ### Route 3: Live Bidding Credits & Personal Plus Break-Even
 
-    - **Pay-As-You-Go**: `$1 = 1 credit`, `$10` minimum pack, 6-month validity, **8 providers / 24 models** (updated `2026-12-21`: Claude 5 / OpenAI 7 / Kimi 1 / Gemini 7 / GLM 1 / DeepSeek 1 / Grok 1 / MiniMax 1; Qwen removed from the pricing table; still includes `Gemini 3 Pro Image` and `Gemini 3.1 Flash Image`). Core live bidding (as of `v0.0.915`) delivers **Claude Opus/Sonnet 2×** and **GPT-6.2/6.3 promo 10×**. **Gemini 4 banner vs. table note**: the site-wide top banner advertises *"Limited time: Gemini 4 price drop: 2× the usage for the same credits (Ends Feb 1, 08:00 UTC)"*, while the `2026-12-21` [`mira.pro/models`](https://mira.pro/models) table omits a promo tag on Gemini and lists rates matching official API prices (e.g., Gemini 4 Carbon `4/20/0.2`, Neon `3/15/0.15`, Hydrogen `1.5/7.5/0.075`)—verify live charges on `mira.pro/models` and in `Settings › Traffic` before heavy runs.
-    - **Plan Tiers**:
+    - **Pay-As-You-Go**: `$1 = 1 credit`, `$10` minimum pack, 6-month validity, **8 providers / 24 models** (updated `2026-12-23`: Claude 5 / OpenAI 7 / Kimi 1 / Gemini 7 / GLM 1 / DeepSeek 1 / Grok 1 / MiniMax 1; Qwen absent from the pricing table; still includes `Gemini 3 Pro Image` and `Gemini 3.1 Flash Image`).
+    - **Live bidding usage multiples vs. official API (`2026-12-23` update)**: The homepage and pricing page now headline **"Up to 5× the usage"**—**Claude Opus/Sonnet/Haiku `2×`** (Fable 5.2 `1.4×`) and **GPT-6.2/6.3 promo adjusted from `10×` to `5×`** (OpenAI limited-time rates per 1M tokens as input / output / cache read: `GPT-6.3 Astra` `1.6 / 8 / 0.08`, `GPT-6.2 Astra` `1.6 / 8 / 0.08`, `GPT-6.2 Sol` `0.4 / 2 / 0.02`, `GPT-6.1 Sol` `0.4 / 2 / 0.02`, `GPT-6 Astra` `2 / 10 / 0.2`, `GPT-6.1 Terra` `0.2 / 1 / 0.01`, `GPT-6 Luna` `0.02 / 0.1 / 0.002`). **Gemini 4 banner vs. table note**: the site-wide top banner advertises *"Limited time: Gemini 4 price drop: 2× the usage for the same credits (Ends Feb 1, 08:00 UTC)"*, while the `2026-12-23` [`mira.pro/models`](https://mira.pro/models) table omits a promo tag on Gemini and lists rates matching official API prices (e.g., Gemini 4 Carbon `4/20/0.2`, Neon `3/15/0.15`, Hydrogen `1.5/7.5/0.075`)—verify live charges on `mira.pro/models` and in `Settings › Traffic` before heavy runs.
+    - **New "Multiplier ×" burn column (`2026-12-23`)**: [`mira.pro/models`](https://mira.pro/models) adds a unified **"Multiplier ×"** column defined as credits charged **per 10M tokens in typical agent use (~95% cache reads)** (`1×` = 1 credit per 10M tokens; higher burns faster, while actual calls still meter input/output/cache separately). Examples: `Claude Opus 5.5` `2.5×`, `Claude Sonnet 5.5` `1.25×`, `Claude Haiku 5.5` `0.43×`, `GPT-6.2/6.3 Astra` `2×`, `GPT-6.2/6.1 Sol` `0.5×`, `Gemini 4 Carbon/Argon` `4.7×`, `Gemini 4 Neon` `3.5×`, `Gemini 4 Hydrogen` `1.76×`, `Kimi K3.1 Pro` `1.65×`, `GLM-5.4` `3.3×`, `Grok 4.7` `3×`, `MiniMax M4` `1×`, `DeepSeek V4.1 Flash` `0.127×`. Do not confuse this table burn multiplier with the `2×–5×` savings multiples vs. official API pricing.
+    - **Plan Tiers (unchanged pricing)**:
       - **Free `$0`**: Full local workbench, all 3 routes, and free local E2EE collab spaces (owner + 3 collaborators + 100 observers).
-      - **Personal Plus `$19 / 30 days`**: Includes **10 credits** (`$9` net membership cost) + **50% bonus credits on every top-up** + 10-machine Space Network + 35-platform Live Data + priority lane. **Break-even math: buying `$18+` in extra credit packs (`+9` bonus credits) pays back the net `$9` cost.**
-      - **Enterprise `$30+/seat/mo`**: Pooled credits, audit logs, SSO/SCIM, and private vLLM deployment.
+      - **Personal Plus `$19 / 30 days`**: Includes **10 credits** (`$9` net membership cost) + **50% bonus credits on every top-up** (up to 500 bonus credits per 30 days) + 10-machine Space Network + 35-platform Live Data + priority lane. **Break-even math: buying `$18+` in extra credit packs (`+9` bonus credits) pays back the net `$9` cost.**
+      - **Space Plus from `$19 / space / mo`** (6 seats included, extra seats `$6/mo`), **Cloud Space from `$49 / mo`**, and **Enterprise `$30+/seat/mo`**: Pooled credits, audit logs, SSO/SCIM, and private vLLM deployment.
+    - **Mira Gift Cards ([`mira.pro/gift`](https://mira.pro/gift))**: Sold at regular price for **Personal Plus** (1 month `$19` / 3 months `$57` / bundle 1 month + 20 credits `$39`; 10 credits included per month) or **Credits** (`$20 / $50 / $100 / $500`, valid 6 months after redemption). Deliver via **shareable link** (anyone with the link can redeem; regenerating voids the old link), **auto-email after payment**, or **keep for yourself**. **Unredeemed cards auto-redeem to the buyer's account after 30 days**; **member `+50%` bonuses and bonus codes do not apply**. Existing Plus subscribers extend up to 6 months ahead (beyond that, or with auto-renew on, Plus converts at face value: `19 credits/month`). Unredeemed cards are refundable under the refund policy; redeemed cards are not.
   </Step>
 
   <Step>
@@ -89,9 +92,10 @@ Mira supports three per-session routes: **Own Subscriptions**, **BYO API Keys / 
 
 - **Buying Credits while `relay.mode` stays `local`**: Check `mirasim relay` if sessions still hit local accounts.
 - **OpenAI-compatible wire mismatches**: Pass `--wire-api responses|chat|auto` and verify with `ui-cli provider validate`.
-- **Unsupported models under custom keys, false Antigravity team quota errors, or unreadable personal-quota names**: Upgrade to `v0.0.905–0.0.907+`.
+- **Unsupported models under custom keys, false Antigravity team quota errors, unreadable personal-quota names, or missing Claude Code `Ultra` option**: Upgrade to `v0.0.919+` (`v0.0.905–0.0.907` filter custom models and clean up quota labels; `v0.0.919` restores `Ultra` when using your own Claude Code account).
 - **Unshared API keys in a space locking out members or breaking new chats/Mira Bot**: Upgrade to `v0.0.915+`, which fixes the lockout and lets space members switch agents between shared API keys, local accounts, and personal credits.
-- **Gemini 4 promo banner vs. models table mismatch**: As of `2026-12-21`, the site-wide top banner advertises 2× usage for Gemini 4 through Feb 1, 08:00 UTC, whereas the models table omits a promo tag and matches official API list rates; run a small test and verify actual deduction in `Settings › Traffic` (`ui-cli traffic calls`) before large batches.
+- **Expecting Mira Gift Cards to stack `+50%` bonuses or stay unredeemed indefinitely**: Gift cards sell at regular price without member `+50%` bonuses or bonus codes, and auto-redeem to the buyer's account if unredeemed after 30 days.
+- **Gemini 4 promo banner vs. models table mismatch**: As of `2026-12-23`, the site-wide top banner advertises 2× usage for Gemini 4 through Feb 1, 08:00 UTC, whereas the models table omits a promo tag and matches official API list rates; run a small test and verify actual deduction in `Settings › Traffic` (`ui-cli traffic calls`) before large batches.
 
 ## ✅ Mastery Checklist
 

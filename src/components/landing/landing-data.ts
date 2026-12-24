@@ -41,8 +41,8 @@ export function getLearningPaths(lang: LandingLocale): LearningPathItem[] {
         ? 'AFV 隐私、全端安装与三源控本'
         : 'AFV Privacy, Install & 3-Route Billing',
       description: isZh
-        ? '吃透 Mira 11 种原生 Agent 与本地明文落盘红线，一键只读导入 Orca / Conductor / CC Switch，并用计算器对比多号轮换与 2×–10× Mira Credits 回本点。'
-        : 'Master 11 native CLIs and AFV local storage, run 1-click read-only imports from Orca / Conductor / CC Switch, and model multi-account rotation vs 2x–10x Mira Credits.',
+        ? '吃透 Mira 11 种原生 Agent 与本地明文落盘红线，一键只读导入 Orca / Conductor / CC Switch，并用计算器对比多号轮换与 2×–5× Mira Credits 回本点。'
+        : 'Master 11 native CLIs and AFV local storage, run 1-click read-only imports from Orca / Conductor / CC Switch, and model multi-account rotation vs 2x–5x Mira Credits.',
       topics: isZh
         ? [
             '11 种原生 Agent 与 AFV 本地隐私红线',
@@ -130,8 +130,8 @@ export function getComparisonRows(lang: LandingLocale): ComparisonRow[] {
     {
       dimension: isZh ? '计费与模型路由' : 'Billing & Routing',
       mira: isZh
-        ? '本地自有号轮换 $0 + BYO Key / Ollama + 可选 Credits 实时竞价（2×–10×）'
-        : '$0 local multi-account rotation + BYO Key / Ollama + optional 2x–10x Credits',
+        ? '本地自有号轮换 $0 + BYO Key / Ollama + 可选 Credits 实时竞价（2×–5×）'
+        : '$0 local multi-account rotation + BYO Key / Ollama + optional 2x–5x Credits',
       orca: isZh
         ? 'MIT 免费 · 纯 BYO 订阅/密钥，无统一竞价额度池'
         : 'MIT free · pure BYO subscriptions/keys, no unified credit relay',
@@ -272,7 +272,7 @@ export function getPitfallCards(lang: LandingLocale): PitfallCardItem[] {
           href: `/${lang}/docs/core/spaces-and-sandboxes/`,
         },
         {
-          label: isZh ? 'v0.0.859–915 更新雷达' : 'v0.0.859–915 Release Radar',
+          label: isZh ? 'v0.0.859–919 更新雷达' : 'v0.0.859–919 Release Radar',
           href: `/${lang}/docs/reference/whats-new/`,
         },
       ],

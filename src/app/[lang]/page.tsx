@@ -51,8 +51,8 @@ export async function generateMetadata({
       ? 'Mira 实战指南 — 开发者与 Vibe Coder 多智能体并行手册'
       : 'Mira Field Guide — Parallel AI Agent Workspace Handbook',
     description: isZh
-      ? '非官方社区深度实战教程（14 篇中英双语 / 28 篇 MDX）：涵盖 11 种原生 Agent 并发、AFV 本地隐私、多号轮换与 2×–10× Credits 测算、/goal 编排、Seatbelt/bubblewrap 沙盒、Mira Bot、Skills/MCP 与 ui-cli 脚本化。'
-      : 'Unofficial bilingual community guide (14 guides / 28 MDX) for Mira (mira.pro): 11 native coding CLIs, AFV local privacy, account rotation vs 2x–10x Credits, /goal orchestration, sandboxes, Mira Bot, Skills/MCP & ui-cli.',
+      ? '非官方社区深度实战教程（14 篇中英双语 / 28 篇 MDX）：涵盖 11 种原生 Agent 并发、AFV 本地隐私、多号轮换与 2×–5× Credits 测算、/goal 编排、Seatbelt/bubblewrap 沙盒、Mira Bot、Skills/MCP 与 ui-cli 脚本化。'
+      : 'Unofficial bilingual community guide (14 guides / 28 MDX) for Mira (mira.pro): 11 native coding CLIs, AFV local privacy, account rotation vs 2x–5x Credits, /goal orchestration, sandboxes, Mira Bot, Skills/MCP & ui-cli.',
   };
 }
 
@@ -73,13 +73,13 @@ export default async function LangLandingPage({
     ? [
         { value: '11 种', label: '原生编码 Agent 并发' },
         { value: '$0 本地', label: '自有账号直连 / AFV 落盘' },
-        { value: '2×–10×', label: 'Mira Credits 实时竞价' },
+        { value: '2×–5×', label: 'Mira Credits 实时竞价' },
         { value: '14 篇 · 6 工具', label: '双语 SOP + 交互测算' },
       ]
     : [
         { value: '11 CLIs', label: 'Native Parallel Agents' },
         { value: '$0 Local', label: 'Direct Own Accounts & AFV' },
-        { value: '2x–10x', label: 'Live Bidding Credits' },
+        { value: '2x–5x', label: 'Live Bidding Credits' },
         { value: '14 Docs · 6 Tools', label: 'Bilingual SOPs & Calculators' },
       ];
 
@@ -108,8 +108,8 @@ export default async function LangLandingPage({
                   <Zap className="size-3.5 shrink-0" />
                   <span className="truncate sm:whitespace-normal">
                     {isZh
-                      ? 'v0.0.915 更新雷达：空间成员三源自由切换 · 收件箱完整对话视图稍后提醒 · 插件功能说明直览 · 未共享密钥不阻断 Mira Bot · 移动会话即时生效与 4 项插件/引导/手机修复 →'
-                      : 'v0.0.915 Radar: Space Member Route Switching · Full-Thread Inbox Snooze · Inline Plugin Descriptions · Unshared Keys Fix for Chats/Mira Bot · Instant Workspace Moves & 4 Plugin/Onboarding/Mobile Fixes →'}
+                      ? 'v0.0.919 更新雷达：空间邀请与审批 · 对话直停回复/打开会话 · 视频大图直播 · Esc 取消语音 · 自建 Jira 导入 · Antigravity 状态 · GPT 限时调为 5× 与 19 项修复 →'
+                      : 'v0.0.919 Radar: Space Invites & Approvals · Stop Replies / Open Sessions · Inline Video · Esc Voice Cancel · Self-Hosted Jira · Antigravity Status · GPT Promo 5x & 19 Fixes →'}
                   </span>
                 </Link>
               </div>
@@ -310,13 +310,13 @@ export default async function LangLandingPage({
                         {isZh ? '三源计费与 Plus 回本测算器' : 'Billing & Plus Break-Even Calc'}
                       </h3>
                       <span className="rounded-full border border-[#B47812]/30 bg-[#B47812]/10 px-2 py-0.5 font-mono text-[10px] font-medium text-[#9A630C] dark:border-[#F2C661]/30 dark:bg-[#F2C661]/12 dark:text-[#F2C661]">
-                        2×–10× · +50%
+                        2×–5× · +50%
                       </span>
                     </div>
                     <p className="mt-1 text-xs leading-relaxed text-fd-muted-foreground sm:text-sm">
                       {isZh
-                        ? '精算自有订阅多号轮换、BYO Key 与 Mira Credits（Claude 2×、GPT 10×、Plus $19 含 10 额度与买包 +50%）的实际月费。'
-                        : 'Compare own-account rotation, BYO Keys, and Mira Credits (2x–10x bidding + $19 Plus 50% top-up bonus).'}
+                        ? '精算自有订阅多号轮换、BYO Key 与 Mira Credits（Claude 2×、GPT 5×、Plus $19 含 10 额度与买包 +50%）的实际月费。'
+                        : 'Compare own-account rotation, BYO Keys, and Mira Credits (2x–5x bidding + $19 Plus 50% top-up bonus).'}
                     </p>
                   </div>
                 </div>
@@ -376,8 +376,8 @@ export default async function LangLandingPage({
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-fd-muted-foreground sm:text-base">
                   {isZh
-                    ? '相比单人 ADE（Orca）与代码编辑器（Cursor），Mira 把多 Agent 本地落盘工作台、可选 2×–10× 实时竞价额度池、Mira Bot 与跨机/手机端协作统一起来。'
-                    : 'Compared with solo ADEs (Orca) and IDEs (Cursor), Mira combines plain-file local multi-CLI sessions with optional 2x–10x bidding credits, Mira Bot, and mobile approval.'}
+                    ? '相比单人 ADE（Orca）与代码编辑器（Cursor），Mira 把多 Agent 本地落盘工作台、可选 2×–5× 实时竞价额度池、Mira Bot 与跨机/手机端协作统一起来。'
+                    : 'Compared with solo ADEs (Orca) and IDEs (Cursor), Mira combines plain-file local multi-CLI sessions with optional 2x–5x bidding credits, Mira Bot, and mobile approval.'}
                 </p>
               </div>
               <Link

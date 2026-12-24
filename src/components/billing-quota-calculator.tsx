@@ -15,7 +15,7 @@ export interface BillingQuotaCalculatorProps {
   lang?: 'zh' | 'en';
 }
 
-type ModelTierId = 'claude-2x' | 'gpt-10x' | 'gemini-2x' | 'mixed';
+type ModelTierId = 'claude-2x' | 'gpt-5x' | 'gemini-2x' | 'mixed';
 
 interface TierMeta {
   id: ModelTierId;
@@ -32,32 +32,32 @@ const MODEL_TIERS: TierMeta[] = [
     zhLabel: 'Claude Opus / Sonnet (2×)',
     enLabel: 'Claude Opus / Sonnet (2x)',
     multiplier: 2,
-    zhNote: '日常代码主力，竞价路由约等值官方 API 2 倍额度',
-    enNote: 'Core coding tier (~2x effective tokens vs official API rates)',
+    zhNote: '日常代码主力，竞价相对官方约 2× 用量（2026-12-23 价目表倍率示例：Opus 5.5 为 2.5×、Sonnet 5.5 为 1.25×）',
+    enNote: 'Core coding tier (~2x usage vs official API; 2026-12-23 pricing table burn multipliers: Opus 5.5 2.5x, Sonnet 5.5 1.25x)',
   },
   {
-    id: 'gpt-10x',
-    zhLabel: 'GPT-6.2 / 6.3 限时 (10×)',
-    enLabel: 'GPT-6.2 / 6.3 Promo (10x)',
-    multiplier: 10,
-    zhNote: '限时 10× 实时竞价档位，大上下文重构性价比极高',
-    enNote: 'Promo 10x live bidding tier for heavy Codex / reasoning runs',
+    id: 'gpt-5x',
+    zhLabel: 'GPT-6.2 / 6.3 限时 (5×)',
+    enLabel: 'GPT-6.2 / 6.3 Promo (5x)',
+    multiplier: 5,
+    zhNote: '2026-12-23 起 GPT 限时调整为 5× 用量倍数（价目表 Astra 2×：1.6/8/0.08，Sol 0.5×：0.4/2/0.02）',
+    enNote: 'GPT limited-time tier at 5x usage as of 2026-12-23 (pricing table: Astra 2x burn = 1.6/8/0.08, Sol 0.5x = 0.4/2/0.02)',
   },
   {
     id: 'gemini-2x',
     zhLabel: 'Gemini 4 限时 (2×)',
     enLabel: 'Gemini 4 Promo (2x)',
     multiplier: 2,
-    zhNote: '顶栏限时活动标注同等额度 2×（至 2 月 1 日 08:00 UTC）；2026-12-21 价目表内 Gemini 分组未标限时，请以 mira.pro/models 实时扣费为准',
-    enNote: 'Top banner advertises 2x usage through Feb 1, 08:00 UTC; the 2026-12-21 models table lists Gemini without a promo tag—verify live rates on mira.pro/models',
+    zhNote: '顶栏限时活动标注同等额度 2×（至 2 月 1 日 08:00 UTC）；2026-12-23 价目表内 Gemini 分组未标限时，请以 mira.pro/models 实时扣费为准',
+    enNote: 'Top banner advertises 2x usage through Feb 1, 08:00 UTC; the 2026-12-23 models table lists Gemini without a promo tag—verify live rates on mira.pro/models',
   },
   {
     id: 'mixed',
-    zhLabel: '工程混合估算 (综合 3×)',
-    enLabel: 'Mixed Fleet (~3x blended)',
-    multiplier: 3,
-    zhNote: '假设 60% Claude + 25% GPT 限时 + 15% Gemini 混跑',
-    enNote: 'Assumes 60% Claude + 25% GPT promo + 15% Gemini mix',
+    zhLabel: '工程混合估算 (综合 2.5×)',
+    enLabel: 'Mixed Fleet (~2.5x blended)',
+    multiplier: 2.5,
+    zhNote: '假设 60% Claude (2×) + 25% GPT 限时 (5×) + 15% Gemini 混跑',
+    enNote: 'Assumes 60% Claude (2x) + 25% GPT promo (5x) + 15% Gemini mix',
   },
 ];
 
@@ -113,7 +113,7 @@ export function BillingQuotaCalculator({ lang }: BillingQuotaCalculatorProps) {
             </h3>
             <p className="text-xs text-fd-muted-foreground">
               {isZh
-                ? '对比自有订阅轮换 ($0)、BYO API Key 与 Mira Credits (2×–10× 竞价 + Plus 50% 加赠)'
+                ? '对比自有订阅轮换 ($0)、BYO API Key 与 Mira Credits (2×–5× 竞价 + Plus 50% 加赠)'
                 : 'Compare Own Account Rotation ($0), BYO Keys, Pay-As-You-Go Credits, and Personal Plus (+50% bonus)'}
             </p>
           </div>
@@ -174,6 +174,11 @@ export function BillingQuotaCalculator({ lang }: BillingQuotaCalculatorProps) {
             </div>
             <p className="mt-1.5 text-[11px] text-fd-muted-foreground">
               {isZh ? selectedTier.zhNote : selectedTier.enNote}
+            </p>
+            <p className="mt-1 text-[11px] leading-relaxed text-fd-muted-foreground">
+              {isZh
+                ? '口径提示：本测算器按「相对官方 API 用量倍数（2×–5×，越高越省）」估算；2026-12-23 起 mira.pro/models 新增「倍率 ×」列（按约 95% 缓存每 1000 万 Token 扣减额度，如 Opus 5.5 为 2.5×、Sonnet 5.5 为 1.25×、GPT-6.2/6.3 Astra 为 2×，数值越大扣费越快）。'
+                : 'Note: This calculator uses effective usage vs. official API rates (2x–5x, higher = cheaper). Starting 2026-12-23, mira.pro/models adds a "Multiplier ×" burn column (credits per 10M tokens at ~95% cache reads: Opus 5.5 2.5x, Sonnet 5.5 1.25x, GPT-6.2/6.3 Astra 2x; higher = faster spend).'}
             </p>
           </div>
 

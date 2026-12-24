@@ -2,14 +2,14 @@
 title: 认识 Mira、AFV 隐私与 11 种 Agent
 description: 全面了解 Mira（原 Mirasim）的多人智能体工作台定位、AFV 本地明文落盘隐私边界、11 种原生 Coding Agent 矩阵，以及 14 篇实战路线图。
 icon: Compass
-miraVersion: "0.0.915"
-updatedAt: "2026-12-23"
+miraVersion: "0.0.919"
+updatedAt: "2026-12-24"
 readingTime: 6 分钟
 level: beginner
 ---
 
-<Callout type="info" title="非官方社区实战指南（已同步至 Mira v0.0.915）">
-本站是由开发者与 Vibe Coder 社区维护的**非官方实战手册**（共 **14 篇中英双语教程 / 28 篇 MDX**），与 Mirasim, Inc. / [mira.pro](https://mira.pro) 无官方隶属关系。重点补齐官网文档缺少的真实代码仓 SOP、计费回本测算、交互模拟器与踩坑清单。近期 `v0.0.915` 新增空间成员在共享 API 密钥、本地账号与个人额度间切换，支持电脑端和手机端在收件箱完整对话视图中将消息设为稍后提醒（Snooze），无需打开插件详情即可直接查看功能说明；并修复空间未共享 API 密钥阻断成员/新对话与 Mira Bot、移动会话至其他工作区界面未即时更新、引导设置选「稍后」丢失已选配置、插件新版本无法安装时保留当前版本、插件市场图片加载失败仍可用及手机端反馈问号图标稳定显示等 6 项问题。官方下载与原版说明请访问 [mira.pro](https://mira.pro)。
+<Callout type="info" title="非官方社区实战指南（已同步至 Mira v0.0.919）">
+本站是由开发者与 Vibe Coder 社区维护的**非官方实战手册**（共 **14 篇中英双语教程 / 28 篇 MDX**），与 Mirasim, Inc. / [mira.pro](https://mira.pro) 无官方隶属关系。重点补齐官网文档缺少的真实代码仓 SOP、计费回本测算、交互模拟器与踩坑清单。最新 **`v0.0.919`** 新增 7 项功能（空间内邀请成员/收件箱审批与手机端退出空间、对话中直接停止回复或打开对应会话、视频大图预览/显示时长与桌面端直接播放、`Esc` 取消语音回合且误按 `Option` 不触发、自建 Jira 导入与明确错误提示、Antigravity 重试与慢启动状态）与 19 项修复（Win 首次安装不自关、Linux AppImage 更新自动重开、PDF 预览不卡顿、自有账号 Claude Code `Ultra` 恢复、长对话滚动稳定、收件箱/详情/`⋯`/分享统一、插件合并查看器及 iPad/iPhone 与重连优化）；同步更新 **`2026-12-23` 计费价目表**（GPT 限时用量倍数由 `10×` 下调为 **`5×`**，新增统一「**倍率 ×**」列，上线 **Mira 礼品卡** `mira.pro/gift`），并将第 11 款原生 Agent 校正为 **`MiniMax Code`**。官方下载与原版说明请访问 [mira.pro](https://mira.pro)。
 </Callout>
 
 <LearningProgressBanner lang="zh" />
@@ -68,17 +68,17 @@ level: beginner
     | **DSH (DeepSeek Harness)** | 高性价比推理与算法补全 | 支持绑定多个 DeepSeek API Key | 仅作会话/自定义助手 |
     | **Antigravity (`agy`)** | 深度工程任务与 ACP 集成 | 支持 `/btw` 旁路提问 | 仅作会话/自定义助手 |
     | **OpenCode** | 多模型自由路由与本地调试 | 免搬配置直连原会话与用量追踪 | 仅作会话/自定义助手 |
-    | **Qwen Code / ZCode / Grok Build / CodeBuddy Code** | 各自模型生态与特定语言栈 | 统一会话视图、Worktree 与备用模型 | 仅作会话/自定义助手 |
+    | **Qwen Code / ZCode / Grok Build / MiniMax Code** | 各自模型生态与特定语言栈 | 统一会话视图、Worktree 与备用模型 | 仅作会话/自定义助手 |
   </Step>
 
   <Step>
     ### 横向选型：Mira vs Orca vs Cursor vs Conductor
 
-    | 对比维度 | Mira (`v0.0.915`) | Orca | Cursor | Conductor |
+    | 对比维度 | Mira (`v0.0.919`) | Orca | Cursor | Conductor |
     | --- | --- | --- | --- | --- |
     | **核心形态** | 多人智能体工作台（桌面 + Web + 手机 + Bot） | 开源单人 ADE（桌面 + Worktree） | AI 代码编辑器（IDE） | 早期多 Agent 封装 |
     | **原生 Agent 覆盖** | 11 种原生 CLI 混跑与中途切换 | 20+ CLI 聚合 | 内置面板为主 | 有限闭源封装 |
-    | **计费与省钱模式** | 本地自有号 `$0` + 可选 `2×–10×` Credits 竞价 | MIT 免费，纯自带账号 | 付费订阅 + 内置额度 | 进入退场维护期 |
+    | **计费与省钱模式** | 本地自有号 `$0` + 可选 `2×–5×` Credits 竞价 | MIT 免费，纯自带账号 | 付费订阅 + 内置额度 | 进入退场维护期 |
     | **协同与扩展** | 频道/DM + Mira Bot + 35 平台 Live Data + 空间应用 | `orca.yaml` + Keychain + 插件 | IDE 扩展生态 | 仅单人本地工作区 |
 
     如果你是独立开发者且已有顺手的编辑器：把 **Cursor / Neovim** 留作手写微调，把 **Mira** 作为多路并行任务、账号自动轮换、`/goal` 长程推进和手机端远程审批的总控台。
