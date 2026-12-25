@@ -2,8 +2,8 @@
 title: Mira Bot Triage, Assistants & Session Handoff
 description: Understand Mira Bot's channel orchestration (Claude Code or Codex engine only), named assistants and Assistant Market packs, T-1… issue drill-down into real underlying sessions, and local assistant group chats (v0.0.859).
 icon: Bot
-miraVersion: "0.0.919"
-updatedAt: "2026-12-24"
+miraVersion: "0.0.924"
+updatedAt: "2026-12-25"
 readingTime: 7 min
 level: advanced
 ---
@@ -40,6 +40,7 @@ While Mira Workbench supports 11 native coding CLIs for direct sessions, the **M
     8. **WeCom DM/group Mira Bot streaming replies & history/Inbox fixes (`v0.0.913`)**: Chat with **Mira Bot in WeCom DMs and group chats with streaming replies**; plus fixes ensuring images and docs no longer appear twice across mid-turn replies, past sessions from retired agents are readable again, and answered decision cards clear from your Inbox right away.
     9. **Space member route switching, unshared-key fix & full-thread snooze (`v0.0.915`)**: Space members can switch agents between **shared API keys, local accounts, and personal credits**; **unshared API keys in a space no longer lock out members or break new chats and Mira Bot**; and desktop and mobile let you **snooze inbox threads from the full-thread view**.
     10. **Stop replies/inline video, voice cancel, single task status & smooth iPhone typing (`v0.0.919`)**: **Stop an in-progress reply or open its session right from the conversation**; shared videos show a **large preview and duration and play inline on desktop**; press **`Esc` to cancel any voice turn, and accidental `Option` presses no longer start one**; Inbox tasks show a **single status** (running work no longer looks finished) and tasks waiting on background work **stay in progress and post results back to the topic**; task pages put **status, owner, and assistant on one line**; and **iPhone typing in assistant chats stays smooth without lag**.
+    11. **Japanese assistant localization, long-discussion fixes, right-panel repos/PRs & instant read (`v0.0.923 – v0.0.924`)**: **Ask for an assistant in Japanese to get its card, role, and intro in Japanese**; announcements can open with a picture (starting with a snowy holiday scene); long-discussion items open again without crashing and unlinked sessions stay unlinked (`v0.0.923`). **`v0.0.924`** adds right-panel repositories and PRs for a conversation, instant mark-all-read, and continuing broken conversation history in a fresh session.
   </Step>
 
   <Step>
@@ -83,7 +84,8 @@ While Mira Workbench supports 11 native coding CLIs for direct sessions, the **M
 - **Long chat notes crash the window**: Upgrade to `v0.0.911+`, which resolves that crash.
 - **Duplicate mid-turn images/docs, unreadable retired-agent history, or lingering answered decision cards**: Upgrade to `v0.0.913+`, which resolves all three.
 - **Unshared API keys in a space locking out members or breaking new chats / Mira Bot**: Upgrade to `v0.0.915+`, which resolves that issue.
-- **Background-waiting tasks looking finished, duplicated task metadata, or iPhone assistant typing lag**: Upgrade to **`v0.0.919+`**, which keeps tasks in progress until results post back, sits status/owner/assistant on one line, and smooths iPhone typing in assistant chats.
+- **Background-waiting tasks looking finished, duplicated task metadata, or iPhone assistant typing lag**: Upgrade to `v0.0.919+`, which keeps tasks in progress until results post back, sits status/owner/assistant on one line, and smooths iPhone typing in assistant chats.
+- **Long-discussion items crashing on open or unlinked sessions re-linking**: Upgrade to **`v0.0.923+`**, which fixes both.
 
 ## ✅ Mastery Checklist
 

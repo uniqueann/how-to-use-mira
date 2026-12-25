@@ -2,13 +2,13 @@
 title: 全端安装与 Orca / Conductor / CC Switch 迁移
 description: 覆盖 macOS、Windows、Linux、无头服务器 install.sh（含 SHA-256 校验与 install.md），强制登录引导奖励，以及 Orca / Conductor / T3 Code / OpenCode / CC Switch 无损迁移步骤。
 icon: Download
-miraVersion: "0.0.919"
-updatedAt: "2026-12-24"
+miraVersion: "0.0.924"
+updatedAt: "2026-12-25"
 readingTime: 8 分钟
 level: beginner
 ---
 
-<Callout type="info" title="依据 mira.pro/install.md（v0.0.919）实测整理">
+<Callout type="info" title="依据 mira.pro/install.md（v0.0.924）实测整理">
 所有安装包均提供官方短链重定向与 `https://mira.pro/d/SHA256SUMS` 校验文件；无头服务器命令也可直接交给现有编码 Agent 照 `https://mira.pro/install.md` 自动探测环境安装。
 </Callout>
 
@@ -85,7 +85,8 @@ level: beginner
 
 ## ⚠️ 常见错误与避坑
 
-- **Windows 首次安装后自行关闭或 Linux AppImage 更新后未自动重开**：请升级至 **`v0.0.919+`**，已修复 Windows 首次安装后不再自行关闭，以及 Linux AppImage 更新后自动重新打开。
+- **Windows 首次安装后自行关闭或 Linux AppImage 更新后未自动重开**：请升级至 `v0.0.919+`，已修复 Windows 首次安装后不再自行关闭，以及 Linux AppImage 更新后自动重新打开。
+- **macOS 重启出现第二个程序坞图标或慢 MCP 拖慢启动**：请升级至 **`v0.0.923+`**，macOS 重新启动应用不再出现第二个程序坞图标，且应用启动不再等待较慢的 MCP 服务（工具就绪后自动接入）。
 - **离开电脑时桌面版是否会自动更新**：自 `v0.0.898` 起，当你离开电脑进入闲置状态后，即使 Mira 窗口仍停留在前台，客户端也会自动完成升级；自 `v0.0.904` 起，更新后重启 Mira 不再反复提示导入项目；自 `v0.0.913` 起，桌面端与网页版升级后默认启用新版界面。
 - **引导设置中选择「稍后」后已选配置丢失**：请升级至 `v0.0.915+`，已修复为保留已选配置。
 - **Linux 桌面把 AppImage 放在只读目录**：AppImage 自更新时会原地替换文件，请务必放到 `$HOME/Mira.AppImage` 等用户可写目录。

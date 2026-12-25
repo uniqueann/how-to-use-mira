@@ -2,14 +2,14 @@
 title: 认识 Mira、AFV 隐私与 11 种 Agent
 description: 全面了解 Mira（原 Mirasim）的多人智能体工作台定位、AFV 本地明文落盘隐私边界、11 种原生 Coding Agent 矩阵，以及 14 篇实战路线图。
 icon: Compass
-miraVersion: "0.0.919"
-updatedAt: "2026-12-24"
+miraVersion: "0.0.924"
+updatedAt: "2026-12-25"
 readingTime: 6 分钟
 level: beginner
 ---
 
-<Callout type="info" title="非官方社区实战指南（已同步至 Mira v0.0.919）">
-本站是由开发者与 Vibe Coder 社区维护的**非官方实战手册**（共 **14 篇中英双语教程 / 28 篇 MDX**），与 Mirasim, Inc. / [mira.pro](https://mira.pro) 无官方隶属关系。重点补齐官网文档缺少的真实代码仓 SOP、计费回本测算、交互模拟器与踩坑清单。最新 **`v0.0.919`** 新增 7 项功能（空间内邀请成员/收件箱审批与手机端退出空间、对话中直接停止回复或打开对应会话、视频大图预览/显示时长与桌面端直接播放、`Esc` 取消语音回合且误按 `Option` 不触发、自建 Jira 导入与明确错误提示、Antigravity 重试与慢启动状态）与 19 项修复（Win 首次安装不自关、Linux AppImage 更新自动重开、PDF 预览不卡顿、自有账号 Claude Code `Ultra` 恢复、长对话滚动稳定、收件箱/详情/`⋯`/分享统一、插件合并查看器及 iPad/iPhone 与重连优化）；同步更新 **`2026-12-23` 计费价目表**（GPT 限时用量倍数由 `10×` 下调为 **`5×`**，新增统一「**倍率 ×**」列，上线 **Mira 礼品卡** `mira.pro/gift`），并将第 11 款原生 Agent 校正为 **`MiniMax Code`**。官方下载与原版说明请访问 [mira.pro](https://mira.pro)。
+<Callout type="info" title="非官方社区实战指南（已同步至 Mira v0.0.924）">
+本站是由开发者与 Vibe Coder 社区维护的**非官方实战手册**（共 **14 篇中英双语教程 / 28 篇 MDX**），与 Mirasim, Inc. / [mira.pro](https://mira.pro) 无官方隶属关系。重点补齐官网文档缺少的真实代码仓 SOP、计费回本测算、交互模拟器与踩坑清单。最新 **`v0.0.924`**（含 `v0.0.923`）新增 6 项功能（右侧面板查看对话关联代码仓与 PR、文档复制为 Markdown 保留图片与链接、Antigravity 无法压缩时说明原因并支持一键切换其他模型、日语助手卡片/角色/简介本地化、公告支持配图开篇及手机端长按菜单默认展开一半并上拉查看全部）与 11 项修复（异常历史转新会话继续对话、长对话优先加载当前位置附近消息、全部标为已读立刻完成、长讨论条目打开不崩溃且取消关联的会话保持解除、启动不再等待慢 MCP 服务、搜索可检索较早会话文本、Claude 1M 默认在 400K 压缩并保留自定义上限、切换所用额度保留可用原模型、文档顶栏恢复全屏按钮、macOS 重启不再出现第二个程序坞图标）；同步 **`2026-12-24` 模型目录（9 厂商 28 个模型）**，新增 `Claude Opus 5.6` / `Claude Sonnet 5.6` 与新厂商 **Xiaomi MiMo**（`MiMo V2.6 Pro` / `MiMo V2.6 Flash`），并补充 **Mira 礼品卡**未兑换付款后 3 天内全额退款细则。官方下载与原版说明请访问 [mira.pro](https://mira.pro)。
 </Callout>
 
 <LearningProgressBanner lang="zh" />
@@ -74,7 +74,7 @@ level: beginner
   <Step>
     ### 横向选型：Mira vs Orca vs Cursor vs Conductor
 
-    | 对比维度 | Mira (`v0.0.919`) | Orca | Cursor | Conductor |
+    | 对比维度 | Mira (`v0.0.924`) | Orca | Cursor | Conductor |
     | --- | --- | --- | --- | --- |
     | **核心形态** | 多人智能体工作台（桌面 + Web + 手机 + Bot） | 开源单人 ADE（桌面 + Worktree） | AI 代码编辑器（IDE） | 早期多 Agent 封装 |
     | **原生 Agent 覆盖** | 11 种原生 CLI 混跑与中途切换 | 20+ CLI 聚合 | 内置面板为主 | 有限闭源封装 |

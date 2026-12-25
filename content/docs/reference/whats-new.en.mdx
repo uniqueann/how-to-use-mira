@@ -1,20 +1,20 @@
 ---
-title: What's New Radar (v0.0.859 → v0.0.919)
-description: Plain-language changelog radar from the Mirasim → Mira rebrand (v0.0.859 / 863) through v0.0.919—covering 7 new features (space invites/approvals/leave on phone, stop replies or open sessions from chat, inline desktop video previews with duration, Esc voice cancel & Option guard, self-hosted Jira import, Antigravity retry/slow-start status) and 19 fixes, plus the 2026-12-23 GPT 5x pricing update, new "Multiplier ×" column, Mira Gift Cards, and MiniMax Code agent naming correction.
+title: What's New Radar (v0.0.859 → v0.0.924)
+description: "Plain-language changelog radar from the Mirasim → Mira rebrand (v0.0.859 / 863) through v0.0.924—covering v0.0.924 (right-panel repos & PRs plus 3 recovery/speed fixes) and v0.0.923 (5 new / 8 fixes: copy docs as Markdown, Antigravity compact switch, Japanese assistants, picture announcements, mobile half-open menus, async MCP startup, Claude 1M 400K compaction, and more), alongside the 2026-12-24 9-provider / 28-model catalog (Claude Opus/Sonnet 5.6 + Xiaomi MiMo) and Gift Card 3-day unredeemed refund policy."
 icon: Sparkles
-miraVersion: "0.0.919"
-updatedAt: "2026-12-24"
+miraVersion: "0.0.924"
+updatedAt: "2026-12-25"
 readingTime: 6 min
 level: reference
 ---
 
 <Callout type="info" title="Verified Against mira.pro/changelog">
-This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.919`) into practical workflow upgrades for developers.
+This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.924`) into practical workflow upgrades for developers.
 </Callout>
 
 ## 🎯 Objectives
 
-- Catch up on the major UI, Agent, and Git upgrades shipped through `v0.0.919`.
+- Catch up on the major UI, Agent, and Git upgrades shipped through `v0.0.924`.
 - Understand backward compatibility following the Dec 2026 **Mirasim -> Mira** rebrand.
 
 ## 📋 Prerequisites
@@ -25,7 +25,42 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.919`) into p
 
 <Steps>
   <Step>
-    ### `v0.0.919` (Current Stable · 2026-12-23): Space Invites & Approvals, Stop Replies/Inline Video, Voice Cancel, Self-Hosted Jira, Antigravity Status & 19 Fixes
+    ### `v0.0.924` (Current Stable · 2026-12-24): Right-Panel Repos & PRs Plus 3 Recovery & Speed Fixes
+
+    - **New (1 New)**: View repositories and pull requests from a conversation in the right panel.
+    - **Fixed (3 Fixes)**:
+      - Continue chatting in a fresh session when conversation history breaks instead of getting stuck;
+      - Open long conversations faster by loading messages near your current position;
+      - Mark all messages as read right away without a long pause.
+    - **Model Catalog & Gift Card Sync (2026-12-24 / 2026-12-25)**: No separate `v0.0.920–v0.0.922` entries were published. On `2026-12-24`, [`mira.pro/models`](https://mira.pro/models) expanded from **8 providers / 24 models** to **9 providers / 28 models** (Claude 7 / OpenAI 7 / Kimi 1 / Gemini 7 / GLM 1 / DeepSeek 1 / Grok 1 / **Xiaomi MiMo 2** / MiniMax 1):
+      - **Claude (5 → 7)**: Added `Claude Opus 5.6` (`2.5×`, `2 / 10 / 0.1`) and `Claude Sonnet 5.6` (`1.25×`, `1 / 5 / 0.05`).
+      - **New Provider Xiaomi MiMo (+2)**: `MiMo V2.6 Pro` (`0.143×`, `0.2175 / 0.435 / 0.0018`) and `MiMo V2.6 Flash` (`0.054×`, `0.07 / 0.14 / 0.0014`).
+      - **Gift Card Refund Detail ([`mira.pro/gift`](https://mira.pro/gift))**: If nobody has redeemed the card, you can get a **full refund within 3 days of payment** (redeemed cards cannot be refunded); unredeemed cards auto-redeem to the buyer's account after 30 days.
+      - **Unchanged Check**: Plan pricing (Free `$0`, Personal Plus `$19/mo`, Space Plus from `$19/space/mo`, Cloud Space from `$49/mo`, Enterprise from `$30/seat/mo`), core savings multiples (Claude `2×`, GPT limited-time `5×`), Gemini 4 top banner (Ends Feb 1, 08:00 UTC; table still omits promo tag on Gemini), **11 native agents**, and **27 official doc subpages** remain unchanged.
+  </Step>
+
+  <Step>
+    ### `v0.0.923` (2026-12-24): Copy Docs as Markdown, Antigravity Compact Switch, Japanese Assistants, Picture Announcements, Half-Open Mobile Menus & 8 Fixes
+
+    - **New (5 New, incl. expandable changelog items)**:
+      - Copy a document as Markdown, including its pictures and links;
+      - Antigravity explains when it cannot compact a conversation, with one click to use another model;
+      - Ask for an assistant in Japanese to get its card, role, and intro in Japanese;
+      - Announcements can now open with a picture — starting with a snowy holiday scene;
+      - Mobile: long-press menus open halfway, and pull up to show all.
+    - **Fixed (8 Fixes, incl. expandable changelog items)**:
+      - Long-discussion items open again without crashing;
+      - The app starts right away without waiting for slow MCP servers — tools join when ready;
+      - Search finds text in older sessions again;
+      - Claude 1M models compact at 400K by default, or keep the limit you chose;
+      - Switching whose credit you use keeps the same model when it is available;
+      - A session you unlink from an item stays unlinked;
+      - Full screen is back in a document's top bar;
+      - macOS no longer shows a second Dock icon on relaunch.
+  </Step>
+
+  <Step>
+    ### `v0.0.919` (2026-12-23): Space Invites & Approvals, Stop Replies/Inline Video, Voice Cancel, Self-Hosted Jira, Antigravity Status & 19 Fixes
 
     - **New (7 New, incl. expandable changelog items)**:
       - **Spaces (2 New)**: Invite teammates from a space, approve requests in Inbox, and welcome new members; leave a space from its settings on your phone.
@@ -183,6 +218,9 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.919`) into p
 
 ## ⚠️ Common Pitfalls
 
+- **Broken conversation history getting stuck, slow long-chat opens, or paused mark-all-read**: Upgrade to **`v0.0.924+`**, which continues broken history in a fresh session, loads messages near your current position first, and marks all read right away.
+- **Slow MCP servers delaying startup, search missing older sessions, missing doc full-screen button, or a second macOS Dock icon on relaunch**: Upgrade to **`v0.0.923+`**, which resolves all four (slow MCP tools join when ready).
+- **Claude 1M compaction threshold, Antigravity compaction failures, model resetting on credit switch, or long-discussion crashes / unlinked sessions**: Upgrade to **`v0.0.923+`** (Claude 1M compacts at 400K by default while keeping custom limits, Antigravity explains failures with a 1-click model switch, switching credits keeps the same available model, and long-discussion items open cleanly while unlinked sessions stay unlinked).
 - **Windows first install closing, Linux AppImage not reopening, slow PDF previews, or iPad landscape reloading on keyboard dismiss**: Upgrade to **`v0.0.919+`**, which fixes all four.
 - **Missing Claude Code `Ultra` on own account, long-chat scrolling jumping back hours, sluggish busy session lists, archived conversations leaking into lists, or remote windows losing selection**: Upgrade to **`v0.0.919+`**, which also keeps queued-message actions as icon buttons in narrow panels.
 - **Background-waiting tasks looking finished, duplicated task metadata, inconsistent `⋯`/Share menus, or iPhone assistant typing lag**: Upgrade to **`v0.0.919+`**, alongside clearer self-hosted Jira connection errors and merged plugin edit/read-only viewers.
@@ -208,7 +246,7 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.919`) into p
   docId="whats-new"
   lang="en"
   items={[
-    "Confirmed v0.0.919 is installed and tried space invites/approvals, stopping replies from chat, inline video previews, Esc voice cancel, self-hosted Jira import, or Antigravity status",
+    "Confirmed v0.0.924 is installed and tried right-panel repos & PRs, copying docs as Markdown, Antigravity compact model switch, async MCP startup, or the 9-provider / 28-model catalog",
     "Tested 80%–200% desktop UI scaling or right-bar pinning/reordering",
     "Tried paste-to-clone Git URLs or HTML preview element comments",
     "Understood why ~/.mirasim/ and mirasim CLI names remain compatible post-rebrand",

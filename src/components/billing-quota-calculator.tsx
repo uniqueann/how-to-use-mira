@@ -32,8 +32,8 @@ const MODEL_TIERS: TierMeta[] = [
     zhLabel: 'Claude Opus / Sonnet (2×)',
     enLabel: 'Claude Opus / Sonnet (2x)',
     multiplier: 2,
-    zhNote: '日常代码主力，竞价相对官方约 2× 用量（2026-12-23 价目表倍率示例：Opus 5.5 为 2.5×、Sonnet 5.5 为 1.25×）',
-    enNote: 'Core coding tier (~2x usage vs official API; 2026-12-23 pricing table burn multipliers: Opus 5.5 2.5x, Sonnet 5.5 1.25x)',
+    zhNote: '日常代码主力，竞价相对官方约 2× 用量（2026-12-24 价目表倍率示例：Opus 5.6/5.5 为 2.5×、Sonnet 5.6/5.5 为 1.25×）',
+    enNote: 'Core coding tier (~2x usage vs official API; 2026-12-24 pricing table burn multipliers: Opus 5.6/5.5 2.5x, Sonnet 5.6/5.5 1.25x)',
   },
   {
     id: 'gpt-5x',
@@ -48,8 +48,8 @@ const MODEL_TIERS: TierMeta[] = [
     zhLabel: 'Gemini 4 限时 (2×)',
     enLabel: 'Gemini 4 Promo (2x)',
     multiplier: 2,
-    zhNote: '顶栏限时活动标注同等额度 2×（至 2 月 1 日 08:00 UTC）；2026-12-23 价目表内 Gemini 分组未标限时，请以 mira.pro/models 实时扣费为准',
-    enNote: 'Top banner advertises 2x usage through Feb 1, 08:00 UTC; the 2026-12-23 models table lists Gemini without a promo tag—verify live rates on mira.pro/models',
+    zhNote: '顶栏限时活动标注同等额度 2×（至 2 月 1 日 08:00 UTC）；2026-12-24 价目表内 Gemini 分组未标限时，请以 mira.pro/models 实时扣费为准',
+    enNote: 'Top banner advertises 2x usage through Feb 1, 08:00 UTC; the 2026-12-24 models table lists Gemini without a promo tag—verify live rates on mira.pro/models',
   },
   {
     id: 'mixed',
@@ -177,8 +177,8 @@ export function BillingQuotaCalculator({ lang }: BillingQuotaCalculatorProps) {
             </p>
             <p className="mt-1 text-[11px] leading-relaxed text-fd-muted-foreground">
               {isZh
-                ? '口径提示：本测算器按「相对官方 API 用量倍数（2×–5×，越高越省）」估算；2026-12-23 起 mira.pro/models 新增「倍率 ×」列（按约 95% 缓存每 1000 万 Token 扣减额度，如 Opus 5.5 为 2.5×、Sonnet 5.5 为 1.25×、GPT-6.2/6.3 Astra 为 2×，数值越大扣费越快）。'
-                : 'Note: This calculator uses effective usage vs. official API rates (2x–5x, higher = cheaper). Starting 2026-12-23, mira.pro/models adds a "Multiplier ×" burn column (credits per 10M tokens at ~95% cache reads: Opus 5.5 2.5x, Sonnet 5.5 1.25x, GPT-6.2/6.3 Astra 2x; higher = faster spend).'}
+                ? '口径提示：本测算器按「相对官方 API 用量倍数（2×–5×，越高越省）」估算；2026-12-24 起 mira.pro/models 涵盖 9 厂商 28 个模型并显示「倍率 ×」列（按约 95% 缓存每 1000 万 Token 扣减额度，如 Opus 5.6/5.5 为 2.5×、Sonnet 5.6/5.5 为 1.25×、GPT-6.2/6.3 Astra 为 2×、MiMo V2.6 Pro 为 0.143×，数值越大扣费越快）。'
+                : 'Note: This calculator uses effective usage vs. official API rates (2x–5x, higher = cheaper). As of 2026-12-24, mira.pro/models covers 9 providers / 28 models with a "Multiplier ×" burn column (credits per 10M tokens at ~95% cache reads: Opus 5.6/5.5 2.5x, Sonnet 5.6/5.5 1.25x, GPT-6.2/6.3 Astra 2x, MiMo V2.6 Pro 0.143x; higher = faster spend).'}
             </p>
           </div>
 

@@ -167,6 +167,19 @@ const ITEMS: ExplorerItem[] = [
     },
   },
   {
+    id: 'ui-v923-924-right-panel-pr-markdown-antigravity-jp-announcement-mobile',
+    category: 'shortcuts',
+    title: {
+      zh: '右栏代码仓与 PR、文档复制 Markdown、Antigravity 压缩切模型、日语助手、配图公告与手机长按半屏菜单',
+      en: 'Right-Panel Repos & PRs, Copy Doc as Markdown, Antigravity Compact Switch, Japanese Assistants, Picture Announcements & Half-Open Mobile Menus',
+    },
+    description: {
+      zh: '可在右侧面板查看当前对话关联的代码仓与 PR（v0.0.924）；文档支持复制为 Markdown 并保留图片与链接；Antigravity 无法压缩对话时会说明原因并支持一键切换其他模型；用日语请求助手时其卡片、角色与简介以日语显示；公告支持配图开篇（首期为雪景假日画面）；手机端长按菜单默认展开一半，上拉可查看全部（v0.0.923）。',
+      en: 'View repositories and pull requests from a conversation in the right panel (v0.0.924); copy a document as Markdown including its pictures and links; Antigravity explains when it cannot compact a conversation with one click to use another model; ask for an assistant in Japanese to get its card, role, and intro in Japanese; announcements can open with a picture starting with a snowy holiday scene; and mobile long-press menus open halfway with pull up to show all (v0.0.923).',
+    },
+    badge: { zh: 'v0.0.923–924', en: 'v0.0.923–924' },
+  },
+  {
     id: 'ui-v919-space-invite-stop-video-voice-jira-antigravity',
     category: 'shortcuts',
     title: {
@@ -333,6 +346,20 @@ const ITEMS: ExplorerItem[] = [
       en: 'Probe host connectivity to relay edge and verify Linux bubblewrap/socat/setpriv.',
     },
     commands: ['mirasim ui-cli egress', 'which bwrap socat setpriv'],
+  },
+  {
+    id: 'diag-v923-924-session-recovery-mcp-compact-credit-search-dock-fixes',
+    category: 'privacy',
+    title: {
+      zh: '异常历史转新会话、长对话近位加载/全已读即时完成、慢 MCP 异步启动、Claude 1M 400K 压缩与 macOS 单图标等 11 项修复',
+      en: 'Broken-History Recovery, Fast Long Chats, Instant Mark-All-Read, Async MCP Startup, Claude 1M 400K Compact & Single Dock Icon (11 Fixes)',
+    },
+    description: {
+      zh: 'v0.0.924 修复：对话历史异常时可转到新会话继续对话，不再因此中断；打开长对话时优先加载当前位置附近的消息，不再长时间等待；将全部消息标为已读时立刻完成，不再长时间卡顿。v0.0.923 修复：包含长讨论的条目可正常打开，不再导致崩溃；应用启动时不再等待较慢的 MCP 服务，工具就绪后自动接入；搜索功能可正常检索较早会话中的文本；Claude 1M 模型默认在 400K 时压缩对话，已自定义的上限保持不变；切换所用额度时，若当前模型可用会保持原选择；从条目中取消关联的会话会保持解除状态；文档顶部栏重新显示全屏按钮；macOS 上重新启动应用时不再出现第二个程序坞图标。',
+      en: 'v0.0.924 fixes: continue chatting in a fresh session when conversation history breaks instead of getting stuck; open long conversations faster by loading messages near your current position; mark all messages as read right away without a long pause. v0.0.923 fixes: long-discussion items open again without crashing; the app starts right away without waiting for slow MCP servers — tools join when ready; search finds text in older sessions again; Claude 1M models compact at 400K by default, or keep the limit you chose; switching whose credit you use keeps the same model when it is available; a session you unlink from an item stays unlinked; full screen is back in a document’s top bar; macOS no longer shows a second Dock icon on relaunch.',
+    },
+    commands: ['mirasim version', 'mirasim ui-cli mcp health'],
+    badge: { zh: 'v0.0.923–924', en: 'v0.0.923–924' },
   },
   {
     id: 'diag-v919-install-pdf-ultra-scroll-inbox-plugin-mobile-fixes',

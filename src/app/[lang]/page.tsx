@@ -108,8 +108,8 @@ export default async function LangLandingPage({
                   <Zap className="size-3.5 shrink-0" />
                   <span className="truncate sm:whitespace-normal">
                     {isZh
-                      ? 'v0.0.919 更新雷达：空间邀请与审批 · 对话直停回复/打开会话 · 视频大图直播 · Esc 取消语音 · 自建 Jira 导入 · Antigravity 状态 · GPT 限时调为 5× 与 19 项修复 →'
-                      : 'v0.0.919 Radar: Space Invites & Approvals · Stop Replies / Open Sessions · Inline Video · Esc Voice Cancel · Self-Hosted Jira · Antigravity Status · GPT Promo 5x & 19 Fixes →'}
+                      ? 'v0.0.924 更新雷达：右栏代码仓与 PR · 文档复制 Markdown · 慢 MCP 异步启动 · Claude 1M 400K 压缩 · Antigravity 一键切模型 · 9 厂商 28 模型（Claude 5.6 + MiMo）→'
+                      : 'v0.0.924 Radar: Right-Panel Repos & PRs · Copy Docs as Markdown · Non-Blocking MCP Startup · Claude 1M 400K Compact · Antigravity Model Switch · 9 Providers / 28 Models (Claude 5.6 + MiMo) →'}
                   </span>
                 </Link>
               </div>
