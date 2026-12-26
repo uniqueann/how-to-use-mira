@@ -1,20 +1,20 @@
 ---
-title: What's New Radar (v0.0.859 → v0.0.924)
-description: "Plain-language changelog radar from the Mirasim → Mira rebrand (v0.0.859 / 863) through v0.0.924—covering v0.0.924 (right-panel repos & PRs plus 3 recovery/speed fixes) and v0.0.923 (5 new / 8 fixes: copy docs as Markdown, Antigravity compact switch, Japanese assistants, picture announcements, mobile half-open menus, async MCP startup, Claude 1M 400K compaction, and more), alongside the 2026-12-24 9-provider / 28-model catalog (Claude Opus/Sonnet 5.6 + Xiaomi MiMo) and Gift Card 3-day unredeemed refund policy."
+title: What's New Radar (v0.0.859 → v0.0.928)
+description: "Plain-language changelog radar from the Mirasim → Mira rebrand (v0.0.859 / 863) through v0.0.928—covering v0.0.928 (11 new / 11 fixes: reply to waiting assistants, side connector screens, full Japanese & language sync, redesigned Plugins / Themes / Settings › Plugins, China/Intl skill editions, per-platform Live Data toggles, hover Send shortcut, Jotform / OpenCode slash models, DND/keywords removed for mute chats) plus v0.0.924 / v0.0.923, with the 9-provider / 28-model catalog, pricing, and Gift Cards unchanged."
 icon: Sparkles
-miraVersion: "0.0.924"
-updatedAt: "2026-12-25"
+miraVersion: "0.0.928"
+updatedAt: "2026-12-26"
 readingTime: 6 min
 level: reference
 ---
 
 <Callout type="info" title="Verified Against mira.pro/changelog">
-This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.924`) into practical workflow upgrades for developers.
+This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.928`) into practical workflow upgrades for developers.
 </Callout>
 
 ## 🎯 Objectives
 
-- Catch up on the major UI, Agent, and Git upgrades shipped through `v0.0.924`.
+- Catch up on the major UI, Agent, and Git upgrades shipped through `v0.0.928`.
 - Understand backward compatibility following the Dec 2026 **Mirasim -> Mira** rebrand.
 
 ## 📋 Prerequisites
@@ -25,7 +25,32 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.924`) into p
 
 <Steps>
   <Step>
-    ### `v0.0.924` (Current Stable · 2026-12-24): Right-Panel Repos & PRs Plus 3 Recovery & Speed Fixes
+    ### `v0.0.928` (Current Stable · 2026-12-25): Reply to Waiting Assistants, Redesigned Plugins & Themes, Full Japanese, Per-Platform Live Data & 11 Fixes
+
+    - **New (11 New, incl. expandable changelog items)**:
+      - **Assistants & Language (5 New)**:
+        - See when an assistant is waiting for you in chat, and reply directly to answer;
+        - Open a connector's own screen from the reply, beside the chat;
+        - Interface text follows your app language with full Japanese, and assistants reply in yours;
+        - Pick China or International skill editions per assistant in Assistant Settings;
+        - Inbox opens the original conversation five earlier messages at a time.
+      - **Plugins, Themes & Live Data (4 New)**:
+        - Install appearance themes from Mira Plugins under the new Themes category;
+        - Choose which Live Data platforms are on, one by one;
+        - Plugins now shows categories on the left with a full-width page on the right;
+        - Plugin category is renamed to Fun & games with a cleaner filter bar.
+      - **Desktop UX & Shortcuts (2 New)**:
+        - Desktop prompts you to restart the local service if it stops responding;
+        - Hover over Send to see its keyboard shortcut.
+    - **Fixed & Entry Changes (11 Fixes, incl. expandable changelog items)**:
+      - **Entry & Feature Removals (2)**: On desktop, Plugins is now only in **Settings › Plugins**; **Do Not Disturb timers and keyword alerts are removed — mute chats instead**.
+      - **Sessions, Windows & Stability (5)**: Your session list no longer stalls right after a restart; what you confirm on an interactive page in chat now reaches the assistant; slow mounted network drives no longer freeze workspace size checks; Mira reopens only the windows you still had open when you quit; macOS: Mira opens again automatically after a full update.
+      - **Connectors, Models & UI Fixes (4)**: Jotform's tools now show up once you connect it; OpenCode with your own API key now supports model names with slashes; clicking an image in an older message opens that exact image; browser extension dialog now clarifies which computer it connects to.
+    - **Official Baseline Check (2026-12-26)**: No separate `v0.0.925–v0.0.927` entries were published. [`mira.pro/models`](https://mira.pro/models) remains dated `2026-12-24` (**9 providers / 28 models**, incl. Claude Opus/Sonnet 5.6 & Xiaomi MiMo), and plan pricing (Free `$0`, Personal Plus `$19/mo`, Space Plus from `$19/space/mo`, Cloud Space from `$49/mo`, Enterprise from `$30/seat/mo`), savings multiples (Claude `2×`, GPT promo `5×`), the Gemini 4 top banner, **11 native agents**, Gift Card 3-day unredeemed refund policy, and **27 official doc subpages** remain unchanged.
+  </Step>
+
+  <Step>
+    ### `v0.0.924` (2026-12-24): Right-Panel Repos & PRs Plus 3 Recovery & Speed Fixes
 
     - **New (1 New)**: View repositories and pull requests from a conversation in the right panel.
     - **Fixed (3 Fixes)**:
@@ -218,6 +243,9 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.924`) into p
 
 ## ⚠️ Common Pitfalls
 
+- **Missing standalone Plugins entry or removed Do Not Disturb timers / keyword alerts**: Starting in **`v0.0.928`**, desktop Plugins lives exclusively in **Settings › Plugins**; **Do Not Disturb timers and keyword alerts are removed — mute chats instead**.
+- **Session list stalling after restart, unresponsive desktop, slow mounted network drives freezing workspace size checks, macOS full update not reopening, or older images opening the wrong file**: Upgrade to **`v0.0.928+`** (desktop also prompts to restart the local service when unresponsive, and Mira reopens only the windows still open when you quit).
+- **Interactive page confirmations not reaching assistants, missing Jotform tools, OpenCode BYOK slash model names failing, or unclear browser extension computer target**: Upgrade to **`v0.0.928+`**, which fixes all four.
 - **Broken conversation history getting stuck, slow long-chat opens, or paused mark-all-read**: Upgrade to **`v0.0.924+`**, which continues broken history in a fresh session, loads messages near your current position first, and marks all read right away.
 - **Slow MCP servers delaying startup, search missing older sessions, missing doc full-screen button, or a second macOS Dock icon on relaunch**: Upgrade to **`v0.0.923+`**, which resolves all four (slow MCP tools join when ready).
 - **Claude 1M compaction threshold, Antigravity compaction failures, model resetting on credit switch, or long-discussion crashes / unlinked sessions**: Upgrade to **`v0.0.923+`** (Claude 1M compacts at 400K by default while keeping custom limits, Antigravity explains failures with a 1-click model switch, switching credits keeps the same available model, and long-discussion items open cleanly while unlinked sessions stay unlinked).
@@ -246,7 +274,7 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.924`) into p
   docId="whats-new"
   lang="en"
   items={[
-    "Confirmed v0.0.924 is installed and tried right-panel repos & PRs, copying docs as Markdown, Antigravity compact model switch, async MCP startup, or the 9-provider / 28-model catalog",
+    "Confirmed v0.0.928 is installed and noted Settings › Plugins, Themes category, China/Intl skill editions, per-platform Live Data toggles, and mute chats replacing DND timers / keyword alerts",
     "Tested 80%–200% desktop UI scaling or right-bar pinning/reordering",
     "Tried paste-to-clone Git URLs or HTML preview element comments",
     "Understood why ~/.mirasim/ and mirasim CLI names remain compatible post-rebrand",

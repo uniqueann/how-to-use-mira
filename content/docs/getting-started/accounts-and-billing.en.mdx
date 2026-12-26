@@ -2,8 +2,8 @@
 title: Account Rotation, BYO Keys & Mira Credits
 description: Master Mira's three strictly isolated billing sources, cache-aware multi-account rotation for Claude/Codex/Antigravity, 9 providers / 28 models (incl. Claude 5.6 & Xiaomi MiMo), 2x–5x live bidding credits, the "Multiplier ×" burn column, Personal Plus break-even math, Mira Gift Cards 3-day unredeemed refund, and 5-dimension Traffic ledgers.
 icon: Calculator
-miraVersion: "0.0.924"
-updatedAt: "2026-12-25"
+miraVersion: "0.0.928"
+updatedAt: "2026-12-26"
 readingTime: 8 min
 level: beginner
 ---
@@ -46,7 +46,7 @@ Mira supports three per-session routes: **Own Subscriptions**, **BYO API Keys / 
   <Step>
     ### Route 2: BYO API Keys & Local Ollama / `mlx-lm`
 
-    Connect Anthropic, OpenAI, Google, OpenAI-compatible (including Magpie auto-sync with no model limit since `v0.0.856`), OpenRouter, or managed Ollama / `mlx-lm` backends. Starting in `v0.0.905`, **using your own account or API key lists only its actually available models**:
+    Connect Anthropic, OpenAI, Google, OpenAI-compatible (including Magpie auto-sync with no model limit since `v0.0.856`), OpenRouter, or managed Ollama / `mlx-lm` backends. Starting in `v0.0.905`, **using your own account or API key lists only its actually available models**, and starting in **`v0.0.928`**, **OpenCode with your own API key now supports model names with slashes** (such as `provider/model` on OpenRouter or custom gateways):
 
     ```bash
     "$HOME/.mirasim/bin/mirasim" ui-cli provider save \
@@ -92,6 +92,7 @@ Mira supports three per-session routes: **Own Subscriptions**, **BYO API Keys / 
 
 - **Buying Credits while `relay.mode` stays `local`**: Check `mirasim relay` if sessions still hit local accounts.
 - **OpenAI-compatible wire mismatches**: Pass `--wire-api responses|chat|auto` and verify with `ui-cli provider validate`.
+- **OpenCode BYOK failing on model names with slashes**: Upgrade to **`v0.0.928+`** — OpenCode with your own API key now supports model names with slashes.
 - **Unsupported models under custom keys, false Antigravity team quota errors, unreadable personal-quota names, missing Claude Code `Ultra` option, or model resetting when switching credits**: Upgrade to **`v0.0.923+`** (`v0.0.905–0.0.907` filter custom models and clean up quota labels; `v0.0.919` restores `Ultra` when using your own Claude Code account; `v0.0.923` keeps the same model when switching whose credit you use if it is available).
 - **Unshared API keys in a space locking out members or breaking new chats/Mira Bot**: Upgrade to `v0.0.915+`, which fixes the lockout and lets space members switch agents between shared API keys, local accounts, and personal credits.
 - **Expecting Mira Gift Cards to stack `+50%` bonuses or remain refundable anytime**: Gift cards sell at regular price without member `+50%` bonuses or bonus codes; unredeemed cards qualify for a **full refund within 3 days of payment** (redeemed cards cannot be refunded) and auto-redeem to the buyer's account if unredeemed after 30 days.

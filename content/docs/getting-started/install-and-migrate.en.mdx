@@ -2,13 +2,13 @@
 title: Install Everywhere & Migrate from Orca / Conductor
 description: Verified macOS, Windows, Linux, and headless install.sh setups with SHA-256 checksums, onboarding credit rewards, and lossless migration from Orca, Conductor, T3 Code, OpenCode, and CC Switch.
 icon: Download
-miraVersion: "0.0.924"
-updatedAt: "2026-12-25"
+miraVersion: "0.0.928"
+updatedAt: "2026-12-26"
 readingTime: 8 min
 level: beginner
 ---
 
-<Callout type="info" title="Verified Against mira.pro/install.md (v0.0.924)">
+<Callout type="info" title="Verified Against mira.pro/install.md (v0.0.928)">
 Every official installer path redirects to the active stable binary and can be checked against `https://mira.pro/d/SHA256SUMS`. Coding agents can also install autonomously using `https://mira.pro/install.md`.
 </Callout>
 
@@ -77,7 +77,8 @@ Every official installer path redirects to the active stable binary and can be c
 ## ⚠️ Common Pitfalls
 
 - **Windows first install closing by itself or Linux AppImage not reopening after update**: Upgrade to `v0.0.919+`, which fixes both Windows first installs closing by themselves and Linux AppImages reopening automatically after an update.
-- **Second macOS Dock icon on relaunch or slow MCP servers delaying startup**: Upgrade to **`v0.0.923+`** — macOS no longer shows a second Dock icon on relaunch, and the app starts right away without waiting for slow MCP servers (tools join when ready).
+- **Second macOS Dock icon on relaunch or slow MCP servers delaying startup**: Upgrade to `v0.0.923+` — macOS no longer shows a second Dock icon on relaunch, and the app starts right away without waiting for slow MCP servers (tools join when ready).
+- **macOS full update not reopening automatically, reopening closed windows, or unresponsive desktop**: Upgrade to **`v0.0.928+`** — macOS opens Mira again automatically after a full update, Mira reopens only the windows you still had open when you quit, and desktop prompts you to restart the local service if it stops responding.
 - **Auto-updates when leaving the window in front**: Starting in `v0.0.898`, Mira updates itself automatically once you step away—even if its desktop window stays in front. Since `v0.0.904`, restarting Mira after an update no longer prompts you to import projects again. Starting in `v0.0.913`, desktop and web switch to the new interface by default on upgrade.
 - **Setup choices lost when choosing "Later" during onboarding**: Upgrade to `v0.0.915+`, which preserves your choices.
 - **Putting `Mira.AppImage` in a read-only folder**: Self-updates replace the AppImage binary in place, so store it in a user-writable directory like `$HOME/`.

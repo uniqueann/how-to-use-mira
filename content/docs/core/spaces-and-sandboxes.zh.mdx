@@ -2,8 +2,8 @@
 title: 三种空间选型与 Seatbelt / bubblewrap 沙盒
 description: 对比本机免费 E2EE 协作空间（1+3+100）、空间 Plus（$19+/月，10 台组网与沙盒权限）和托管云空间（$49+/月 Linux/Apple Silicon 规格），详解 macOS Seatbelt、Linux bubblewrap 依赖与 Windows 限制。
 icon: Shield
-miraVersion: "0.0.924"
-updatedAt: "2026-12-25"
+miraVersion: "0.0.928"
+updatedAt: "2026-12-26"
 readingTime: 7 分钟
 level: daily
 ---
@@ -57,7 +57,7 @@ level: daily
   <Step>
     ### 跨机 Space Network（最多 10 台电脑组网）
 
-    在个人 Plus 或空间 Plus 下，你可以把笔记本、家用 Mac Studio 与云端 Linux 机纳入同一张 **Space Network**，从任意一台直接对其它节点查文件、执行命令或让该机器上的原生 Agent 跑任务（`v0.0.902` 修复了空间列表重复列出同一台机器的问题，并支持在手机与 iPad 端同步显示自定义空间图标；**`v0.0.919` 修复目录暂时不可用时，远程电脑窗口仍会保持选中状态**）：
+    在个人 Plus 或空间 Plus 下，你可以把笔记本、家用 Mac Studio 与云端 Linux 机纳入同一张 **Space Network**，从任意一台直接对其它节点查文件、执行命令或让该机器上的原生 Agent 跑任务（`v0.0.902` 修复了空间列表重复列出同一台机器的问题，并支持在手机与 iPad 端同步显示自定义空间图标；`v0.0.919` 修复目录暂时不可用时，远程电脑窗口仍会保持选中状态；**`v0.0.928` 在浏览器扩展弹窗中明确显示所连接的电脑，并修复挂载较慢的网络驱动器时检查工作区大小不再卡死**）：
 
     ```bash
     # 1. 查看联网空间清单与状态

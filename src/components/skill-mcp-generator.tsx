@@ -242,27 +242,34 @@ mirasim ui-cli connectors import --scan`,
         ) : null}
 
         {tab === 'livedata' ? (
-          <div className="flex flex-wrap gap-1.5">
-            {(
-              [
-                { id: 'seo-traffic', zh: '竞品流量与关键词', en: 'Traffic & SEO' },
-                { id: 'social-sentiment', zh: 'X / Reddit 社媒舆情', en: 'Social Sentiment' },
-                { id: 'repo-intel', zh: '开源生态与版本雷达', en: 'OSS Release Intel' },
-              ] as const
-            ).map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setLiveDomain(item.id)}
-                className={`cursor-pointer rounded-lg border px-2.5 py-1.5 text-xs font-medium ${
-                  liveDomain === item.id
-                    ? 'border-fd-primary bg-fd-primary/15 text-fd-primary'
-                    : 'border-fd-border bg-fd-muted/50 text-fd-muted-foreground'
-                }`}
-              >
-                {isZh ? item.zh : item.en}
-              </button>
-            ))}
+          <div className="space-y-2">
+            <div className="flex flex-wrap gap-1.5">
+              {(
+                [
+                  { id: 'seo-traffic', zh: '竞品流量与关键词', en: 'Traffic & SEO' },
+                  { id: 'social-sentiment', zh: 'X / Reddit 社媒舆情', en: 'Social Sentiment' },
+                  { id: 'repo-intel', zh: '开源生态与版本雷达', en: 'OSS Release Intel' },
+                ] as const
+              ).map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setLiveDomain(item.id)}
+                  className={`cursor-pointer rounded-lg border px-2.5 py-1.5 text-xs font-medium ${
+                    liveDomain === item.id
+                      ? 'border-fd-primary bg-fd-primary/15 text-fd-primary'
+                      : 'border-fd-border bg-fd-muted/50 text-fd-muted-foreground'
+                  }`}
+                >
+                  {isZh ? item.zh : item.en}
+                </button>
+              ))}
+            </div>
+            <p className="text-xs text-fd-muted-foreground">
+              {isZh
+                ? '提示（v0.0.928）：支持在「设置 › 插件」中逐个开启或关闭各个 Live Data 平台。'
+                : 'Tip (v0.0.928): Enable or disable Live Data platforms one by one under Settings › Plugins.'}
+            </p>
           </div>
         ) : null}
 

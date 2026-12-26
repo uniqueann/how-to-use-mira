@@ -167,6 +167,19 @@ const ITEMS: ExplorerItem[] = [
     },
   },
   {
+    id: 'ui-v928-assistants-plugins-themes-japanese-livedata-send-hover',
+    category: 'shortcuts',
+    title: {
+      zh: '助手等回复直答、连接器旁开界面、完整日语/语言跟随、插件改版与主题分类、助手中/国际版技能、Live Data 逐平台开关、悬停发送快捷键与设置 › 插件统一入口',
+      en: 'Waiting-Assistant Replies, Side Connector Screens, Full Japanese/Language Sync, Redesigned Plugins & Themes, China/Intl Skills, Per-Platform Live Data, Hover Send Shortcut & Settings › Plugins',
+    },
+    description: {
+      zh: '对话中可查看助手是否在等你回复并直接回复作答；助手使用自带界面的连接器时可从回复旁直接打开该界面；界面文字随应用语言切换并完整支持日语，助手也会用你的语言回复；Mira 插件新增「主题」分类支持安装外观主题；可在「助手设置」中为每个助手选择中国版或国际版技能；支持逐个开启或关闭各个 Live Data 平台；桌面端无响应时会提示重启本地服务；从收件箱打开原对话时每次加载 5 条更早的消息；插件页面改版为左侧分类、右侧全宽展示；插件分类更名为「Fun & games」且筛选栏更简洁；鼠标悬停在「发送」按钮上可查看快捷键。桌面端的插件入口统一收至「设置 › 插件」，已移除勿扰定时和关键词提醒，请改用静音对话。',
+      en: 'See when an assistant is waiting for you in chat and reply directly to answer; open a connector’s own screen from the reply beside the chat; interface text follows your app language with full Japanese and assistants reply in yours; install appearance themes from Mira Plugins under the new Themes category; pick China or International skill editions per assistant in Assistant Settings; choose which Live Data platforms are on one by one; desktop prompts you to restart the local service if it stops responding; Inbox opens the original conversation five earlier messages at a time; Plugins shows categories on the left with a full-width page on the right; plugin category is renamed to Fun & games with a cleaner filter bar; hover over Send to see its keyboard shortcut. On desktop, Plugins is now only in Settings › Plugins, and Do Not Disturb timers and keyword alerts are removed — mute chats instead.',
+    },
+    badge: { zh: 'v0.0.928', en: 'v0.0.928' },
+  },
+  {
     id: 'ui-v923-924-right-panel-pr-markdown-antigravity-jp-announcement-mobile',
     category: 'shortcuts',
     title: {
@@ -346,6 +359,20 @@ const ITEMS: ExplorerItem[] = [
       en: 'Probe host connectivity to relay edge and verify Linux bubblewrap/socat/setpriv.',
     },
     commands: ['mirasim ui-cli egress', 'which bwrap socat setpriv'],
+  },
+  {
+    id: 'diag-v928-restart-interactive-netdrive-windows-macos-jotform-opencode-image-ext-fixes',
+    category: 'privacy',
+    title: {
+      zh: '重启会话即载、交互页确认回传、慢网络盘防卡死、恢复窗口/macOS 自动重开、Jotform/OpenCode 斜杠模型、旧图定位、扩展弹窗与入口变更（11 项修复）',
+      en: 'Instant Session Reload, Interactive Confirm, Slow Network Drives, Window Restore/macOS Auto-Reopen, Jotform/OpenCode Slash Models, Exact Older Image, Extension Dialog & Entry Changes (11 Fixes)',
+    },
+    description: {
+      zh: 'v0.0.928 修复：重启应用后会话列表立即加载，不再卡住；在对话的交互页面上确认操作后，结果能正常传给助手；挂载较慢的网络驱动器时，检查工作区大小不再卡死；重新打开 Mira 时仅恢复退出前仍开启的窗口；macOS 上完成完整更新后，Mira 会自动重新打开；连接 Jotform 后可正常显示其工具，不再缺失；在 OpenCode 中使用自有 API 密钥时，支持带斜杠的模型名称；点击较早消息中的图片时，会准确打开对应的那一张；浏览器扩展弹窗现会明确显示所连接的电脑；桌面端的插件入口统一收至「设置 › 插件」；已移除勿扰定时和关键词提醒，请改用静音对话。',
+      en: 'v0.0.928 fixes: your session list no longer stalls right after a restart; what you confirm on an interactive page in chat now reaches the assistant; slow mounted network drives no longer freeze workspace size checks; Mira reopens only the windows you still had open when you quit; macOS: Mira opens again automatically after a full update; Jotform’s tools now show up once you connect it; OpenCode with your own API key now supports model names with slashes; clicking an image in an older message opens that exact image; browser extension dialog now clarifies which computer it connects to; on desktop, Plugins is now only in Settings › Plugins; Do Not Disturb timers and keyword alerts are removed — mute chats instead.',
+    },
+    commands: ['mirasim version', 'mirasim doctor'],
+    badge: { zh: 'v0.0.928', en: 'v0.0.928' },
   },
   {
     id: 'diag-v923-924-session-recovery-mcp-compact-credit-search-dock-fixes',

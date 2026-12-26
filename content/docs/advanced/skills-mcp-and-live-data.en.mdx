@@ -2,14 +2,14 @@
 title: Skills, Custom MCP & 35-Platform Live Data
 description: Author workspace and global .mirasim/skills invoked via /, sync existing agent skills, probe custom MCP servers with mcp health, search the official MCP Registry across 60+ connectors, and query 35-platform Live Data without external API keys.
 icon: Plug
-miraVersion: "0.0.924"
-updatedAt: "2026-12-25"
+miraVersion: "0.0.928"
+updatedAt: "2026-12-26"
 readingTime: 8 min
 level: advanced
 ---
 
-<Callout type="info" title="Unified Plugins Hub & Load Resilience (v0.0.886 – v0.0.924)">
-`Settings > Plugins` splits cleanly into two tabs with guided brand cards (`v0.0.886`), supports **importing connectors with their bundled skills straight from a link** (`v0.0.889`), avoids first-load freezes on source timeout while restoring custom ACP agents over `stdio MCP` (`v0.0.902`), launches a **redesigned Discover page with filters and compact cards**, fixes clicking outside the plugin menu to close it even over a preview, and pairs with the new **official Slack MCP integration guide** alongside Zoom (`v0.0.904`), lets you **connect Google Calendar, Drive, and Gmail in one click** once your Google app is set up (`v0.0.905`), stops plugins opened from Messages from appearing inside hidden sessions (`v0.0.907`), in `v0.0.911` lets **plugins read and follow group messages, and ask you before posting**, in `v0.0.913` adds **multiple personal AWS accounts (set default and switch by alias)** and a **Tencent Meeting space account connector**, plus fixes for large-file plugin saves, built-in preview restoration, real plugin update banner names, and hiding unmatched file plugin buttons, in `v0.0.915` lets you **see what each plugin does before opening its sheet** while keeping your current plugin when a newer version cannot be installed and keeping Plugin Market usable when an image fails to load, in `v0.0.919` supports importing tasks from self-hosted Jira with clear connection error messages and merges a plugin's editor and read-only view into one viewer, and in **`v0.0.923` starts the app right away without waiting for slow MCP servers — tools join when ready**.
+<Callout type="info" title="Unified Plugins Hub & Load Resilience (v0.0.886 – v0.0.928)">
+`Settings > Plugins` splits cleanly into two tabs with guided brand cards (`v0.0.886`), supports **importing connectors with their bundled skills straight from a link** (`v0.0.889`), avoids first-load freezes on source timeout while restoring custom ACP agents over `stdio MCP` (`v0.0.902`), launches a **redesigned Discover page with filters and compact cards**, fixes clicking outside the plugin menu to close it even over a preview, and pairs with the new **official Slack MCP integration guide** alongside Zoom (`v0.0.904`), lets you **connect Google Calendar, Drive, and Gmail in one click** once your Google app is set up (`v0.0.905`), stops plugins opened from Messages from appearing inside hidden sessions (`v0.0.907`), in `v0.0.911` lets **plugins read and follow group messages, and ask you before posting**, in `v0.0.913` adds **multiple personal AWS accounts (set default and switch by alias)** and a **Tencent Meeting space account connector**, plus fixes for large-file plugin saves, built-in preview restoration, real plugin update banner names, and hiding unmatched file plugin buttons, in `v0.0.915` lets you **see what each plugin does before opening its sheet** while keeping your current plugin when a newer version cannot be installed and keeping Plugin Market usable when an image fails to load, in `v0.0.919` supports importing tasks from self-hosted Jira with clear connection error messages and merges a plugin's editor and read-only view into one viewer, in `v0.0.923` starts the app right away without waiting for slow MCP servers — tools join when ready, and in **`v0.0.928` redesigns Plugins with categories on the left and a full-width page on the right, consolidates desktop Plugins exclusively into Settings › Plugins, adds a new Themes category for appearance themes, renames a plugin category to Fun & games with a cleaner filter bar, lets you pick China or International skill editions per assistant in Assistant Settings, toggle Live Data platforms one by one, open a connector's own screen from the reply beside the chat, and fixes Jotform's tools showing up once connected**.
 </Callout>
 
 ## 🎯 Objectives
@@ -32,6 +32,8 @@ level: advanced
 <Steps>
   <Step>
     ### Workspace vs Global `.mirasim/skills` & Syncing
+
+    Starting in **`v0.0.928`**, you can also **pick China or International skill editions per assistant in Assistant Settings**.
 
     ```bash
     "$HOME/.mirasim/bin/mirasim" ui-cli skill list --cwd ~/code/my-app
@@ -58,9 +60,9 @@ level: advanced
     "$HOME/.mirasim/bin/mirasim" ui-cli connectors validate my-connector
     ```
 
-    **Official Slack MCP Integration (new alongside Zoom in the 27 official docs)**: See [`mira.pro/docs/integrations/slack`](https://mira.pro/docs/integrations/slack). Open **`Plugins › Connectors`**, search for the official **Slack** connector, click **Connect** (select *Personal account* if prompted), approve the Slack OAuth screen in your browser, and click **Verify** back in Mira.
+    **Official Slack MCP Integration (new alongside Zoom in the 27 official docs)**: See [`mira.pro/docs/integrations/slack`](https://mira.pro/docs/integrations/slack). Open **`Settings › Plugins › Connectors`**, search for the official **Slack** connector, click **Connect** (select *Personal account* if prompted), approve the Slack OAuth screen in your browser, and click **Verify** back in Mira.
     - **Minimal read-only scopes**: Mira connects via Slack's official MCP server requesting public-channel read scopes (`channels:history`, `channels:read`, `search:read.public`, `search:read.users`, `users:read`) plus optional `chat:write` for sending messages (cancel and update Mira if asked for private channels, DMs, or files).
-    - **Eligibility & revocation**: Until Mira is listed on the Slack Marketplace, MCP access is restricted to the Slack workspace or Enterprise organization where the app was created (admin approval may apply). Disconnect via **`Plugins › Connectors › Added › My accounts`**, or click **Revoke** under `Your authorization` in Slack's app Configuration tab.
+    - **Eligibility & revocation**: Until Mira is listed on the Slack Marketplace, MCP access is restricted to the Slack workspace or Enterprise organization where the app was created (admin approval may apply). Disconnect via **`Settings › Plugins › Connectors › Added › My accounts`**, or click **Revoke** under `Your authorization` in Slack's app Configuration tab.
 
     **1-Click Google Calendar, Drive & Gmail (`v0.0.905`) & Plugin Session Isolation (`v0.0.907`)**: Once your Google app is configured, connect **Google Calendar, Drive, and Gmail in one click** instead of repeating setup per app; and starting in `v0.0.907`, plugins opened from Messages no longer appear inside a hidden session.
 
@@ -73,12 +75,14 @@ level: advanced
     **Self-Hosted Jira Import & Unified Plugin Viewer (`v0.0.919`)**: **Import tasks from self-hosted Jira, with clear connection error messages**; and **a plugin's editor and read-only view now appear in one viewer**.
 
     **Non-Blocking Async MCP Startup (`v0.0.923`)**: **The app starts right away without waiting for slow MCP servers — tools join when ready**, avoiding cold-start delays.
+
+    **Redesigned Plugins, Themes, Unified Entry & Side Connector Screens / Jotform Fix (`v0.0.928`)**: **Plugins now shows categories on the left with a full-width page on the right**, and on desktop **Plugins is now only in Settings › Plugins**; install appearance themes from Mira Plugins under the new **Themes** category, and a plugin category is renamed to **Fun & games** with a cleaner filter bar; **open a connector's own screen from the reply, beside the chat**; and **Jotform's tools now show up once you connect it**.
   </Step>
 
   <Step>
     ### 35-Platform Live Data & Space Vault Secrets
 
-    Skip managing dozens of external analytics, SEO, and social API keys: agents query **35 platforms across 60+ live tools** on one unified credit bill. Move sensitive connector credentials into your Space Vault with `ui-cli connectors vault <id>`.
+    Skip managing dozens of external analytics, SEO, and social API keys: agents query **35 platforms across 60+ live tools** on one unified credit bill. Starting in **`v0.0.928`**, you can **choose which Live Data platforms are on, one by one**. Move sensitive connector credentials into your Space Vault with `ui-cli connectors vault <id>`.
   </Step>
 </Steps>
 
@@ -95,6 +99,8 @@ level: advanced
 - **Failed plugin upgrade disrupting an existing plugin, or broken images affecting Plugin Market**: Upgrade to `v0.0.915+`, which keeps your current plugin version intact and keeps Plugin Market usable when an image fails to load.
 - **Unclear self-hosted Jira connection failures or split plugin edit/read-only views**: Upgrade to `v0.0.919+`, which adds clear Jira error messages and merges both plugin views into one viewer.
 - **Slow MCP servers delaying app startup**: Upgrade to **`v0.0.923+`** — the app starts right away and slow MCP tools join when ready.
+- **Cannot find a standalone Plugins entry on desktop**: Starting in **`v0.0.928`**, desktop Plugins is consolidated exclusively into **Settings › Plugins**.
+- **Jotform tools missing after connecting**: Upgrade to **`v0.0.928+`** so Jotform's tools show up once connected.
 
 ## ✅ Mastery Checklist
 

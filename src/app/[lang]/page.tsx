@@ -108,8 +108,8 @@ export default async function LangLandingPage({
                   <Zap className="size-3.5 shrink-0" />
                   <span className="truncate sm:whitespace-normal">
                     {isZh
-                      ? 'v0.0.924 更新雷达：右栏代码仓与 PR · 文档复制 Markdown · 慢 MCP 异步启动 · Claude 1M 400K 压缩 · Antigravity 一键切模型 · 9 厂商 28 模型（Claude 5.6 + MiMo）→'
-                      : 'v0.0.924 Radar: Right-Panel Repos & PRs · Copy Docs as Markdown · Non-Blocking MCP Startup · Claude 1M 400K Compact · Antigravity Model Switch · 9 Providers / 28 Models (Claude 5.6 + MiMo) →'}
+                      ? 'v0.0.928 更新雷达：助手等回复直答 · 插件页改版/主题分类/收至设置 › 插件 · 完整日语与语言跟随 · Live Data 逐平台开关 · 助手中/国际版技能 · 连接器旁开界面 · 移除勿扰定时/关键词改静音对话 →'
+                      : 'v0.0.928 Radar: Reply to Waiting Assistants · Redesigned Plugins/Themes in Settings › Plugins · Full Japanese & Language Sync · Per-Platform Live Data · China/Intl Skills · Side Connector Screens · Mute Chats Replaces DND/Keywords →'}
                   </span>
                 </Link>
               </div>

@@ -2,8 +2,8 @@
 title: 多账号轮换、BYO Key 与 Mira Credits 控本
 description: 彻底搞懂 Mira 三大互不自动回落的计费源、Claude/Codex/Antigravity 多账号按缓存与重置倒计时轮换、9 厂商 28 模型（含 Claude 5.6 与 Xiaomi MiMo）、2×–5× 实时竞价与「倍率 ×」列口径、个人 Plus 50% 加赠回本点、Mira 礼品卡 3 天未兑换退款规则与 5 维用量账本导出。
 icon: Calculator
-miraVersion: "0.0.924"
-updatedAt: "2026-12-25"
+miraVersion: "0.0.928"
+updatedAt: "2026-12-26"
 readingTime: 8 分钟
 level: beginner
 ---
@@ -52,7 +52,7 @@ Mira 按会话支持三大计费路线：**自有订阅账号**、**自带 BYO A
   <Step>
     ### 路线二：BYO API Key 与本地 Ollama / mlx-lm
 
-    支持 **Anthropic、OpenAI、Google、OpenAI 兼容（含 Magpie `v0.0.856` 自动同步无数量上限）、OpenRouter 与本地 Ollama / `mlx-lm`**，支持跟随 `cc-switch` 或作为团队共享 Key。自 `v0.0.905` 起，**使用自定义账号或 API 密钥时，模型列表只显示其实际支持的模型**，减少选错不可用模型的报错：
+    支持 **Anthropic、OpenAI、Google、OpenAI 兼容（含 Magpie `v0.0.856` 自动同步无数量上限）、OpenRouter 与本地 Ollama / `mlx-lm`**，支持跟随 `cc-switch` 或作为团队共享 Key。自 `v0.0.905` 起，**使用自定义账号或 API 密钥时，模型列表只显示其实际支持的模型**，减少选错不可用模型的报错；自 **`v0.0.928`** 起，**在 OpenCode 中使用自有 API 密钥时，支持带斜杠的模型名称**（如 OpenRouter 或自定义网关中的 `provider/model` 写法）：
 
     ```bash
     # 添加 OpenAI 兼容中转并提供实时握手校验
@@ -103,6 +103,7 @@ Mira 按会话支持三大计费路线：**自有订阅账号**、**自带 BYO A
 
 - **只充了 `$10` Credits 却忘了切换全局或会话路由**：若 `relay.mode` 仍停在 `local`，即使余额充足也不会消耗平台额度。用 `mirasim relay` 检查当前全局路由状态。
 - **混用 OpenAI 兼容接口报错**：`ui-cli provider save` 支持指定 `--wire-api responses|chat|auto` 并运行 `provider validate` 验证端点实际支持 `responses` 还是 `chat` 协议。
+- **在 OpenCode 使用自有 API 密钥时带斜杠的模型名报错**：请升级至 **`v0.0.928+`**，已支持带斜杠的模型名称。
 - **自定义账号/API Key 误显不可用模型、Antigravity 团队用量误报、个人额度模型名难辨认、缺失 Claude Code `Ultra` 选项或切换额度后模型被重置**：请升级至 **`v0.0.923+`**（分别在 `v0.0.905–0.0.907` 修复模型列表过滤与团队/个人额度显示，在 `v0.0.919` 恢复使用自有账号时 Claude Code 的 `Ultra` 选项，并在 `v0.0.923` 确保切换所用额度时若当前模型可用会保持原选择）。
 - **空间存在未共享 API 密钥导致成员受阻或新对话/Mira Bot 异常**：请升级至 `v0.0.915+`，已修复该问题并支持空间成员在共享 API 密钥、本地账号与个人额度间切换。
 - **误以为 Mira 礼品卡也能叠加 `+50%` 加赠或随时可退**：礼品卡按原价发售，**不叠加会员 `+50%` 加赠与优惠码**；**未兑换付款后 3 天内可全额退款**（已兑换不可退），且付款后 **30 天未兑换自动退回购买者账号**；自用买额度请直接在价格页购包以享受会员加赠。
