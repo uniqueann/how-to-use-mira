@@ -1,20 +1,20 @@
 ---
-title: What's New Radar (v0.0.859 → v0.0.928)
-description: "Plain-language changelog radar from the Mirasim → Mira rebrand (v0.0.859 / 863) through v0.0.928—covering v0.0.928 (11 new / 11 fixes: reply to waiting assistants, side connector screens, full Japanese & language sync, redesigned Plugins / Themes / Settings › Plugins, China/Intl skill editions, per-platform Live Data toggles, hover Send shortcut, Jotform / OpenCode slash models, DND/keywords removed for mute chats) plus v0.0.924 / v0.0.923, with the 9-provider / 28-model catalog, pricing, and Gift Cards unchanged."
+title: What's New Radar (v0.0.859 → v0.0.931)
+description: "Plain-language changelog radar from the Mirasim → Mira rebrand (v0.0.859 / 863) through v0.0.931—covering v0.0.931 (4 new / 3 fixes: assistant tasks in always-on inbox replacing old task list, ⋯ task timeline, Start button in Get started, thinner screenshot borders, self-stopped tasks not failed, task @mention routing, latest message previews), v0.0.930 (10 new / 7 fixes: multi-assistant @mentions, Mira Bot global rules, custom categories, same-file edit view, Claude 1M 90% compaction, Plugins back in left sidebar on a single page, etc.), plus v0.0.928 / v0.0.924 / v0.0.923, with the 9-provider / 28-model catalog, pricing, and Gift Cards unchanged."
 icon: Sparkles
-miraVersion: "0.0.928"
-updatedAt: "2026-12-26"
+miraVersion: "0.0.931"
+updatedAt: "2026-12-27"
 readingTime: 6 min
 level: reference
 ---
 
 <Callout type="info" title="Verified Against mira.pro/changelog">
-This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.928`) into practical workflow upgrades for developers.
+This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.931`) into practical workflow upgrades for developers.
 </Callout>
 
 ## 🎯 Objectives
 
-- Catch up on the major UI, Agent, and Git upgrades shipped through `v0.0.928`.
+- Catch up on the major UI, Agent, and Git upgrades shipped through `v0.0.931`.
 - Understand backward compatibility following the Dec 2026 **Mirasim -> Mira** rebrand.
 
 ## 📋 Prerequisites
@@ -25,7 +25,46 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.928`) into p
 
 <Steps>
   <Step>
-    ### `v0.0.928` (Current Stable · 2026-12-25): Reply to Waiting Assistants, Redesigned Plugins & Themes, Full Japanese, Per-Platform Live Data & 11 Fixes
+    ### `v0.0.931` (Current Stable · 2026-12-26): Assistant Tasks in Always-On Inbox, Task Timeline, Get Started Direct Send & 3 Fixes
+
+    - **New (4 New, incl. expandable changelog items)**:
+      - Assistant tasks now live in your always-on inbox, **replacing the older task list** (superseding the `v0.0.930` "Tasks" rename);
+      - Open a task's timeline from the **`⋯` menu** to read who did what, step by step;
+      - In Get started, press **Start** to send the ready-written request;
+      - Screenshots now have a thinner selection border and lighter handles.
+    - **Fixed (3 Fixes)**:
+      - A task you stopped yourself no longer shows as failed;
+      - Mention someone in a task's thread and they reply, not the assistant who owns the task;
+      - Chat lists always preview the latest message instead of an assistant's working steps.
+    - **Official Baseline Check (2026-12-27)**: No separate `v0.0.929` entry was published. [`mira.pro/models`](https://mira.pro/models) remains dated `2026-12-24` (**9 providers / 28 models**, incl. Claude Opus/Sonnet 5.6 & Xiaomi MiMo), and plan pricing (Free `$0`, Personal Plus `$19/mo`, Space Plus from `$19/space/mo`, Cloud Space from `$49/mo`, Enterprise from `$30/seat/mo`), savings multiples (Claude `2×`, GPT promo `5×`), the Gemini 4 top banner (Ends Feb 1, 08:00 UTC), **11 native agents**, Gift Card 3-day unredeemed refund policy, and **27 official doc subpages** remain unchanged.
+  </Step>
+
+  <Step>
+    ### `v0.0.930` (2026-12-26): Multi-Assistant @Mentions, Mira Bot Global Rules, Plugins Back in Left Sidebar, Claude 1M 90% Compaction & 7 Fixes
+
+    - **New (10 New, incl. expandable changelog items)**:
+      - Mention multiple assistants at once — one leads, others assist, and you get a single answer;
+      - Write custom rules on the Mira Bot page for all assistants to follow;
+      - Organize conversations into custom-named categories across desktop and mobile;
+      - See when another session is modifying the same file;
+      - **Claude 1M models now use 90% of their context window before compacting** (raised from `v0.0.923`'s 400K default);
+      - Write multi-line custom answers on choice cards and view them in full after sending;
+      - Space settings now opens with your space ID and an overview on the first screen;
+      - Menus for all file types are shorter and grouped consistently;
+      - Conversations opened from the inbox have a simpler header;
+      - The list of tasks assigned to assistants is now called Tasks (note: same-day **`v0.0.931` subsequently moved assistant tasks into the always-on inbox and removed the older task list**).
+    - **Fixed (7 Fixes, incl. expandable changelog items)**:
+      - **Plugins is back in the left sidebar on a single page** (reverted from `v0.0.928`'s Settings › Plugins-only change);
+      - Searching conversations for common words finishes instead of timing out;
+      - Opening a reply no longer shows the same sentence twice;
+      - Pasting many file paths keeps the composer in view;
+      - Screenshots start the moment you drag, and the screen no longer dims;
+      - Mobile: searching in Sessions no longer opens a blank page;
+      - Mobile: inbox tasks show again when an assistant is working.
+  </Step>
+
+  <Step>
+    ### `v0.0.928` (2026-12-25): Reply to Waiting Assistants, Redesigned Plugins & Themes, Full Japanese, Per-Platform Live Data & 11 Fixes
 
     - **New (11 New, incl. expandable changelog items)**:
       - **Assistants & Language (5 New)**:
@@ -43,7 +82,7 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.928`) into p
         - Desktop prompts you to restart the local service if it stops responding;
         - Hover over Send to see its keyboard shortcut.
     - **Fixed & Entry Changes (11 Fixes, incl. expandable changelog items)**:
-      - **Entry & Feature Removals (2)**: On desktop, Plugins is now only in **Settings › Plugins**; **Do Not Disturb timers and keyword alerts are removed — mute chats instead**.
+      - **Entry & Feature Removals (2)**: On desktop, Plugins is now only in **Settings › Plugins** (reverted in `v0.0.930` — Plugins is back in the left sidebar on a single page); **Do Not Disturb timers and keyword alerts are removed — mute chats instead**.
       - **Sessions, Windows & Stability (5)**: Your session list no longer stalls right after a restart; what you confirm on an interactive page in chat now reaches the assistant; slow mounted network drives no longer freeze workspace size checks; Mira reopens only the windows you still had open when you quit; macOS: Mira opens again automatically after a full update.
       - **Connectors, Models & UI Fixes (4)**: Jotform's tools now show up once you connect it; OpenCode with your own API key now supports model names with slashes; clicking an image in an older message opens that exact image; browser extension dialog now clarifies which computer it connects to.
     - **Official Baseline Check (2026-12-26)**: No separate `v0.0.925–v0.0.927` entries were published. [`mira.pro/models`](https://mira.pro/models) remains dated `2026-12-24` (**9 providers / 28 models**, incl. Claude Opus/Sonnet 5.6 & Xiaomi MiMo), and plan pricing (Free `$0`, Personal Plus `$19/mo`, Space Plus from `$19/space/mo`, Cloud Space from `$49/mo`, Enterprise from `$30/seat/mo`), savings multiples (Claude `2×`, GPT promo `5×`), the Gemini 4 top banner, **11 native agents**, Gift Card 3-day unredeemed refund policy, and **27 official doc subpages** remain unchanged.
@@ -77,7 +116,7 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.928`) into p
       - Long-discussion items open again without crashing;
       - The app starts right away without waiting for slow MCP servers — tools join when ready;
       - Search finds text in older sessions again;
-      - Claude 1M models compact at 400K by default, or keep the limit you chose;
+      - Claude 1M models compact at 400K by default, or keep the limit you chose (raised to 90% of the context window in `v0.0.930`);
       - Switching whose credit you use keeps the same model when it is available;
       - A session you unlink from an item stays unlinked;
       - Full screen is back in a document's top bar;
@@ -243,12 +282,15 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.928`) into p
 
 ## ⚠️ Common Pitfalls
 
-- **Missing standalone Plugins entry or removed Do Not Disturb timers / keyword alerts**: Starting in **`v0.0.928`**, desktop Plugins lives exclusively in **Settings › Plugins**; **Do Not Disturb timers and keyword alerts are removed — mute chats instead**.
+- **Missing the older task list or wondering who completed each step**: Starting in **`v0.0.931`**, assistant tasks live in your **always-on inbox** (replacing the `v0.0.930` "Tasks" list); open a task's timeline from its **`⋯` menu** to see who did what, step by step.
+- **Plugins returned to the left sidebar & Claude 1M raised to 90%**: Starting in **`v0.0.930`**, **Plugins is back in the left sidebar on a single page** (reverting `v0.0.928`'s Settings › Plugins-only change), and **Claude 1M models now use 90% of their context window before compacting** (raised from `v0.0.923`'s 400K default).
+- **Self-stopped tasks marked failed, task `@mentions` answered by the owning assistant, chat lists showing working steps, or common-word search timeouts / duplicate reply sentences / pasted paths pushing composer out / mobile search blank page & missing inbox tasks**: Upgrade to **`v0.0.931+`**, which fixes all of these.
+- **Removed Do Not Disturb timers / keyword alerts (and reverted `v0.0.928` Plugins entry)**: Starting in **`v0.0.928`**, **Do Not Disturb timers and keyword alerts are removed — mute chats instead**; the desktop Plugins entry moved in `v0.0.928` was **reverted in `v0.0.930` — Plugins is back in the left sidebar on a single page**.
 - **Session list stalling after restart, unresponsive desktop, slow mounted network drives freezing workspace size checks, macOS full update not reopening, or older images opening the wrong file**: Upgrade to **`v0.0.928+`** (desktop also prompts to restart the local service when unresponsive, and Mira reopens only the windows still open when you quit).
 - **Interactive page confirmations not reaching assistants, missing Jotform tools, OpenCode BYOK slash model names failing, or unclear browser extension computer target**: Upgrade to **`v0.0.928+`**, which fixes all four.
 - **Broken conversation history getting stuck, slow long-chat opens, or paused mark-all-read**: Upgrade to **`v0.0.924+`**, which continues broken history in a fresh session, loads messages near your current position first, and marks all read right away.
 - **Slow MCP servers delaying startup, search missing older sessions, missing doc full-screen button, or a second macOS Dock icon on relaunch**: Upgrade to **`v0.0.923+`**, which resolves all four (slow MCP tools join when ready).
-- **Claude 1M compaction threshold, Antigravity compaction failures, model resetting on credit switch, or long-discussion crashes / unlinked sessions**: Upgrade to **`v0.0.923+`** (Claude 1M compacts at 400K by default while keeping custom limits, Antigravity explains failures with a 1-click model switch, switching credits keeps the same available model, and long-discussion items open cleanly while unlinked sessions stay unlinked).
+- **Claude 1M compaction threshold, Antigravity compaction failures, model resetting on credit switch, or long-discussion crashes / unlinked sessions**: Upgrade to **`v0.0.923+`** (`v0.0.923` defaulted Claude 1M to 400K while keeping custom limits — **raised to 90% of the context window in `v0.0.930`**; Antigravity explains failures with a 1-click model switch, switching credits keeps the same available model, and long-discussion items open cleanly while unlinked sessions stay unlinked).
 - **Windows first install closing, Linux AppImage not reopening, slow PDF previews, or iPad landscape reloading on keyboard dismiss**: Upgrade to **`v0.0.919+`**, which fixes all four.
 - **Missing Claude Code `Ultra` on own account, long-chat scrolling jumping back hours, sluggish busy session lists, archived conversations leaking into lists, or remote windows losing selection**: Upgrade to **`v0.0.919+`**, which also keeps queued-message actions as icon buttons in narrow panels.
 - **Background-waiting tasks looking finished, duplicated task metadata, inconsistent `⋯`/Share menus, or iPhone assistant typing lag**: Upgrade to **`v0.0.919+`**, alongside clearer self-hosted Jira connection errors and merged plugin edit/read-only viewers.
@@ -274,7 +316,7 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.928`) into p
   docId="whats-new"
   lang="en"
   items={[
-    "Confirmed v0.0.928 is installed and noted Settings › Plugins, Themes category, China/Intl skill editions, per-platform Live Data toggles, and mute chats replacing DND timers / keyword alerts",
+    "Confirmed v0.0.931 is installed and noted assistant tasks in the always-on inbox with ⋯ timeline, multi-assistant @mentions, Mira Bot global rules, Plugins back in the left sidebar, and Claude 1M 90% compaction",
     "Tested 80%–200% desktop UI scaling or right-bar pinning/reordering",
     "Tried paste-to-clone Git URLs or HTML preview element comments",
     "Understood why ~/.mirasim/ and mirasim CLI names remain compatible post-rebrand",

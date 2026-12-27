@@ -2,8 +2,8 @@
 title: Mira Bot Triage, Assistants & Session Handoff
 description: Understand Mira Bot's channel orchestration (Claude Code or Codex engine only), named assistants and Assistant Market packs, T-1… issue drill-down into real underlying sessions, and local assistant group chats (v0.0.859).
 icon: Bot
-miraVersion: "0.0.928"
-updatedAt: "2026-12-26"
+miraVersion: "0.0.931"
+updatedAt: "2026-12-27"
 readingTime: 7 min
 level: advanced
 ---
@@ -42,12 +42,13 @@ While Mira Workbench supports 11 native coding CLIs for direct sessions, the **M
     10. **Stop replies/inline video, voice cancel, single task status & smooth iPhone typing (`v0.0.919`)**: **Stop an in-progress reply or open its session right from the conversation**; shared videos show a **large preview and duration and play inline on desktop**; press **`Esc` to cancel any voice turn, and accidental `Option` presses no longer start one**; Inbox tasks show a **single status** (running work no longer looks finished) and tasks waiting on background work **stay in progress and post results back to the topic**; task pages put **status, owner, and assistant on one line**; and **iPhone typing in assistant chats stays smooth without lag**.
     11. **Japanese assistant localization, long-discussion fixes, right-panel repos/PRs & instant read (`v0.0.923 – v0.0.924`)**: **Ask for an assistant in Japanese to get its card, role, and intro in Japanese**; announcements can open with a picture (starting with a snowy holiday scene); long-discussion items open again without crashing and unlinked sessions stay unlinked (`v0.0.923`). **`v0.0.924`** adds right-panel repositories and PRs for a conversation, instant mark-all-read, and continuing broken conversation history in a fresh session.
     12. **Waiting-assistant replies, side connector screens, full Japanese/language sync & notification changes (`v0.0.928`)**: **See when an assistant is waiting for you in chat, and reply directly to answer**; **open a connector's own screen from the reply, beside the chat**; **interface text follows your app language with full Japanese, and assistants reply in yours**; **Inbox opens the original conversation five earlier messages at a time**; **what you confirm on an interactive page in chat now reaches the assistant**; and **Do Not Disturb timers and keyword alerts are removed — mute chats instead**.
+    13. **Multi-assistant collaboration, Mira Bot global rules, always-on inbox & task timeline (`v0.0.930 – v0.0.931`)**: **`v0.0.930`** lets you **mention multiple assistants at once (one leads, others assist, and you get a single answer)**, **write custom rules on the Mira Bot page for all assistants to follow**, **write multi-line custom answers on choice cards and view them in full after sending**, and briefly renamed assigned assistant tasks to "Tasks"; **`v0.0.931`** then moved **assistant tasks into your always-on inbox, replacing the older task list**, lets you **open a task's timeline from the `⋯` menu to read who did what, step by step**, and fixes **self-stopped tasks no longer showing as failed**, **mentioning someone in a task's thread letting them reply instead of the assistant who owns the task**, **chat lists always previewing the latest message instead of working steps**, and opening a reply no longer showing the same sentence twice.
   </Step>
 
   <Step>
     ### Named Assistants & Assistant Market Packs
 
-    Configure specialized assistants via **Members > Assistants** (`v0.0.873` multi-column settings; starting in **`v0.0.928`**, pick China or International skill editions per assistant in **Assistant Settings**) or script them with `ui-cli chat assistants`:
+    Configure specialized assistants via **Members > Assistants** (`v0.0.873` multi-column settings; starting in **`v0.0.928`**, pick China or International skill editions per assistant in **Assistant Settings**; in **`v0.0.930+`**, write custom rules on the **Mira Bot page** for all assistants to follow) or script them with `ui-cli chat assistants`:
 
     ```bash
     "$HOME/.mirasim/bin/mirasim" ui-cli chat assistants options --agent claude
@@ -89,6 +90,8 @@ While Mira Workbench supports 11 native coding CLIs for direct sessions, the **M
 - **Long-discussion items crashing on open or unlinked sessions re-linking**: Upgrade to **`v0.0.923+`**, which fixes both.
 - **Interactive page confirmations in chat not reaching the assistant**: Upgrade to **`v0.0.928+`** so confirmed actions reach the assistant properly.
 - **Looking for Do Not Disturb timers or keyword alerts**: Removed in **`v0.0.928`** — mute chats instead.
+- **Missing the older task list or checking who completed each step**: Starting in **`v0.0.931`**, the older task list is removed and all assistant tasks live in your **always-on inbox** (superseding the `v0.0.930` "Tasks" rename); open a task's timeline from its **`⋯` menu** to see who did what, step by step.
+- **Self-stopped tasks showing as failed or task `@mentions` answered by the owning assistant**: Upgrade to **`v0.0.931+`**, which fixes both (and chat lists always preview the latest message instead of working steps).
 
 ## ✅ Mastery Checklist
 

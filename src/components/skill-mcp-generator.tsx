@@ -267,8 +267,8 @@ mirasim ui-cli connectors import --scan`,
             </div>
             <p className="text-xs text-fd-muted-foreground">
               {isZh
-                ? '提示（v0.0.928）：支持在「设置 › 插件」中逐个开启或关闭各个 Live Data 平台。'
-                : 'Tip (v0.0.928): Enable or disable Live Data platforms one by one under Settings › Plugins.'}
+                ? '提示（v0.0.930+）：「插件」已回归左侧栏单页展示，支持在插件页中逐个开启或关闭各个 Live Data 平台。'
+                : 'Tip (v0.0.930+): Plugins is back in the left sidebar on a single page — enable or disable Live Data platforms one by one directly from Plugins.'}
             </p>
           </div>
         ) : null}

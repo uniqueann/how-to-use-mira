@@ -108,8 +108,8 @@ export default async function LangLandingPage({
                   <Zap className="size-3.5 shrink-0" />
                   <span className="truncate sm:whitespace-normal">
                     {isZh
-                      ? 'v0.0.928 更新雷达：助手等回复直答 · 插件页改版/主题分类/收至设置 › 插件 · 完整日语与语言跟随 · Live Data 逐平台开关 · 助手中/国际版技能 · 连接器旁开界面 · 移除勿扰定时/关键词改静音对话 →'
-                      : 'v0.0.928 Radar: Reply to Waiting Assistants · Redesigned Plugins/Themes in Settings › Plugins · Full Japanese & Language Sync · Per-Platform Live Data · China/Intl Skills · Side Connector Screens · Mute Chats Replaces DND/Keywords →'}
+                      ? 'v0.0.931 更新雷达：助手任务并入常驻收件箱 · ⋯ 菜单任务时间线 · 同时 @ 多助手汇总单答 · Mira Bot 全局规则 · 插件回归左侧栏单页 · Claude 1M 90% 压缩 · 同文件并发提示 · 自定义对话分组 →'
+                      : 'v0.0.931 Radar: Assistant Tasks in Always-On Inbox · ⋯ Task Timeline · Multi-Assistant @Mention · Mira Bot Global Rules · Plugins Back in Left Sidebar · Claude 1M 90% Compaction · Same-File Conflict View · Custom Chat Categories →'}
                   </span>
                 </Link>
               </div>

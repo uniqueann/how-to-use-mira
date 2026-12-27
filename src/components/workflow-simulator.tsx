@@ -284,6 +284,11 @@ export function WorkflowSimulator({ lang }: WorkflowSimulatorProps) {
             </div>
             <code className="break-all">{detail.cmd}</code>
           </div>
+          <p className="text-[11px] leading-relaxed text-fd-muted-foreground">
+            {isZh
+              ? '并发提示（v0.0.930+）：多会话操作同一仓库时，Mira 会直接提示当前是否有其他会话正在修改同一文件；若需彻底物理隔离请开启 Worktree。'
+              : 'Concurrency tip (v0.0.930+): When multiple sessions touch the same repo, Mira shows if another session is modifying the same file — enable Worktree for full isolation.'}
+          </p>
         </div>
       </div>
     </div>

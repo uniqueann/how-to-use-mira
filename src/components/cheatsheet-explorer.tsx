@@ -167,15 +167,28 @@ const ITEMS: ExplorerItem[] = [
     },
   },
   {
+    id: 'ui-v930-931-inbox-timeline-multi-assistant-rules-categories-plugins-90pct',
+    category: 'shortcuts',
+    title: {
+      zh: '常驻收件箱与 ⋯ 任务时间线、同时 @ 多助手汇总、Mira Bot 全局规则、自定义分组、同文件并发提示、Claude 1M 90% 压缩、插件回归左侧栏单页与快速开始直发',
+      en: 'Always-On Inbox & ⋯ Task Timeline, Multi-Assistant @Mentions, Mira Bot Global Rules, Custom Categories, Same-File Edit View, Claude 1M 90% Compaction, Plugins in Left Sidebar & Get Started Send',
+    },
+    description: {
+      zh: 'v0.0.931：助手任务现均在常驻收件箱中显示（旧版任务列表已移除）；可从 ⋯ 菜单打开任务时间线逐步查看每步由谁完成；点击快速开始中的「开始」按钮即可直接发送预设请求；截图时的选区边框更细、控制点颜色更浅。v0.0.930：可同时 @ 多位助手协作（一位主导、其余协助，汇总为一条回复）；可在 Mira Bot 页面自定义全局规则供所有助手执行；桌面端与手机端支持自定义分组名称整理对话；可查看当前是否有其他会话正在修改同一文件；Claude 1M 模型现可使用 90% 上下文后再压缩；选项卡片自定义回答支持多行输入且发送后可完整查看；空间设置首屏显示空间 ID 与概览信息；各类文件菜单更精简统一、收件箱打开对话顶部栏更简洁；「插件」回到左侧栏且所有内容集中在一页显示。',
+      en: 'v0.0.931: Assistant tasks now live in your always-on inbox (replacing the older task list); open a task’s timeline from the ⋯ menu to read who did what step by step; in Get started press Start to send the ready-written request; screenshots have a thinner selection border and lighter handles. v0.0.930: Mention multiple assistants at once (one leads, others assist, single answer); write custom rules on the Mira Bot page for all assistants to follow; organize conversations into custom-named categories across desktop and mobile; see when another session is modifying the same file; Claude 1M models now use 90% of their context window before compacting; write multi-line custom answers on choice cards viewable in full after sending; Space settings opens with your space ID and overview on the first screen; shorter, consistent file menus and simpler inbox-opened headers; Plugins is back in the left sidebar on a single page.',
+    },
+    badge: { zh: 'v0.0.930–931', en: 'v0.0.930–931' },
+  },
+  {
     id: 'ui-v928-assistants-plugins-themes-japanese-livedata-send-hover',
     category: 'shortcuts',
     title: {
-      zh: '助手等回复直答、连接器旁开界面、完整日语/语言跟随、插件改版与主题分类、助手中/国际版技能、Live Data 逐平台开关、悬停发送快捷键与设置 › 插件统一入口',
-      en: 'Waiting-Assistant Replies, Side Connector Screens, Full Japanese/Language Sync, Redesigned Plugins & Themes, China/Intl Skills, Per-Platform Live Data, Hover Send Shortcut & Settings › Plugins',
+      zh: '助手等回复直答、连接器旁开界面、完整日语/语言跟随、插件改版与主题分类、助手中/国际版技能、Live Data 逐平台开关与悬停发送快捷键（插件入口已于 v0.0.930 回调左侧栏）',
+      en: 'Waiting-Assistant Replies, Side Connector Screens, Full Japanese/Language Sync, Redesigned Plugins & Themes, China/Intl Skills, Per-Platform Live Data & Hover Send Shortcut (Plugins Reverted to Left Sidebar in v0.0.930)',
     },
     description: {
-      zh: '对话中可查看助手是否在等你回复并直接回复作答；助手使用自带界面的连接器时可从回复旁直接打开该界面；界面文字随应用语言切换并完整支持日语，助手也会用你的语言回复；Mira 插件新增「主题」分类支持安装外观主题；可在「助手设置」中为每个助手选择中国版或国际版技能；支持逐个开启或关闭各个 Live Data 平台；桌面端无响应时会提示重启本地服务；从收件箱打开原对话时每次加载 5 条更早的消息；插件页面改版为左侧分类、右侧全宽展示；插件分类更名为「Fun & games」且筛选栏更简洁；鼠标悬停在「发送」按钮上可查看快捷键。桌面端的插件入口统一收至「设置 › 插件」，已移除勿扰定时和关键词提醒，请改用静音对话。',
-      en: 'See when an assistant is waiting for you in chat and reply directly to answer; open a connector’s own screen from the reply beside the chat; interface text follows your app language with full Japanese and assistants reply in yours; install appearance themes from Mira Plugins under the new Themes category; pick China or International skill editions per assistant in Assistant Settings; choose which Live Data platforms are on one by one; desktop prompts you to restart the local service if it stops responding; Inbox opens the original conversation five earlier messages at a time; Plugins shows categories on the left with a full-width page on the right; plugin category is renamed to Fun & games with a cleaner filter bar; hover over Send to see its keyboard shortcut. On desktop, Plugins is now only in Settings › Plugins, and Do Not Disturb timers and keyword alerts are removed — mute chats instead.',
+      zh: '对话中可查看助手是否在等你回复并直接回复作答；助手使用自带界面的连接器时可从回复旁直接打开该界面；界面文字随应用语言切换并完整支持日语，助手也会用你的语言回复；Mira 插件新增「主题」分类支持安装外观主题；可在「助手设置」中为每个助手选择中国版或国际版技能；支持逐个开启或关闭各个 Live Data 平台；桌面端无响应时会提示重启本地服务；从收件箱打开原对话时每次加载 5 条更早的消息；插件页面改版为左侧分类、右侧全宽展示；插件分类更名为「Fun & games」且筛选栏更简洁；鼠标悬停在「发送」按钮上可查看快捷键。原 v0.0.928 曾将桌面端插件入口收至「设置 › 插件」（已于 v0.0.930 回调至左侧栏单页显示），并移除勿扰定时和关键词提醒，请改用静音对话。',
+      en: 'See when an assistant is waiting for you in chat and reply directly to answer; open a connector’s own screen from the reply beside the chat; interface text follows your app language with full Japanese and assistants reply in yours; install appearance themes from Mira Plugins under the new Themes category; pick China or International skill editions per assistant in Assistant Settings; choose which Live Data platforms are on one by one; desktop prompts you to restart the local service if it stops responding; Inbox opens the original conversation five earlier messages at a time; Plugins shows categories on the left with a full-width page on the right; plugin category is renamed to Fun & games with a cleaner filter bar; hover over Send to see its keyboard shortcut. Desktop Plugins was briefly moved to Settings › Plugins only in v0.0.928 (reverted in v0.0.930 — Plugins is back in the left sidebar on a single page); Do Not Disturb timers and keyword alerts remain removed — mute chats instead.',
     },
     badge: { zh: 'v0.0.928', en: 'v0.0.928' },
   },
@@ -361,6 +374,20 @@ const ITEMS: ExplorerItem[] = [
     commands: ['mirasim ui-cli egress', 'which bwrap socat setpriv'],
   },
   {
+    id: 'diag-v930-931-stop-mention-preview-search-reply-paste-screenshot-plugins-mobile-fixes',
+    category: 'privacy',
+    title: {
+      zh: '手动停止不标失败、任务 @ 路由、最新消息预览、常见词搜索不超时、回复去重、路径不挤输入框、截图不暗屏、插件回到左侧栏单页与手机端修复（10 项修复）',
+      en: 'Self-Stopped Tasks, Task @Mention Routing, Latest-Message Previews, Search Timeouts, Reply Dedup, Composer Visibility, Non-Dimming Screenshots, Plugins in Left Sidebar & Mobile Fixes (10 Fixes)',
+    },
+    description: {
+      zh: 'v0.0.931 修复：你手动停止的任务不再显示为失败；在任务中 @ 某人时由对方回复你，不再由负责该任务的助手回复；对话列表始终预览最新消息，不再显示助手的处理步骤。v0.0.930 修复：在对话中搜索常见词时可正常返回结果，不再超时；打开回复时只显示一次内容，不再重复显示同一句话；粘贴大量文件路径后输入框仍保持在视野内，不再被挤出屏幕；截图拖动即可开始，屏幕不再变暗；「插件」回到左侧栏，所有内容集中在一页显示；手机端在「会话」中搜索可正常显示结果，不再打开空白页；手机端助手运行时，收件箱任务恢复正常显示。',
+      en: 'v0.0.931 fixes: a task you stopped yourself no longer shows as failed; mention someone in a task’s thread and they reply, not the assistant who owns the task; chat lists always preview the latest message instead of an assistant’s working steps. v0.0.930 fixes: searching conversations for common words finishes instead of timing out; opening a reply no longer shows the same sentence twice; pasting many file paths keeps the composer in view; screenshots start the moment you drag, and the screen no longer dims; Plugins is back in the left sidebar on a single page; mobile: searching in Sessions no longer opens a blank page; mobile: inbox tasks show again when an assistant is working.',
+    },
+    commands: ['mirasim version', 'mirasim doctor'],
+    badge: { zh: 'v0.0.930–931', en: 'v0.0.930–931' },
+  },
+  {
     id: 'diag-v928-restart-interactive-netdrive-windows-macos-jotform-opencode-image-ext-fixes',
     category: 'privacy',
     title: {
@@ -368,8 +395,8 @@ const ITEMS: ExplorerItem[] = [
       en: 'Instant Session Reload, Interactive Confirm, Slow Network Drives, Window Restore/macOS Auto-Reopen, Jotform/OpenCode Slash Models, Exact Older Image, Extension Dialog & Entry Changes (11 Fixes)',
     },
     description: {
-      zh: 'v0.0.928 修复：重启应用后会话列表立即加载，不再卡住；在对话的交互页面上确认操作后，结果能正常传给助手；挂载较慢的网络驱动器时，检查工作区大小不再卡死；重新打开 Mira 时仅恢复退出前仍开启的窗口；macOS 上完成完整更新后，Mira 会自动重新打开；连接 Jotform 后可正常显示其工具，不再缺失；在 OpenCode 中使用自有 API 密钥时，支持带斜杠的模型名称；点击较早消息中的图片时，会准确打开对应的那一张；浏览器扩展弹窗现会明确显示所连接的电脑；桌面端的插件入口统一收至「设置 › 插件」；已移除勿扰定时和关键词提醒，请改用静音对话。',
-      en: 'v0.0.928 fixes: your session list no longer stalls right after a restart; what you confirm on an interactive page in chat now reaches the assistant; slow mounted network drives no longer freeze workspace size checks; Mira reopens only the windows you still had open when you quit; macOS: Mira opens again automatically after a full update; Jotform’s tools now show up once you connect it; OpenCode with your own API key now supports model names with slashes; clicking an image in an older message opens that exact image; browser extension dialog now clarifies which computer it connects to; on desktop, Plugins is now only in Settings › Plugins; Do Not Disturb timers and keyword alerts are removed — mute chats instead.',
+      zh: 'v0.0.928 修复：重启应用后会话列表立即加载，不再卡住；在对话的交互页面上确认操作后，结果能正常传给助手；挂载较慢的网络驱动器时，检查工作区大小不再卡死；重新打开 Mira 时仅恢复退出前仍开启的窗口；macOS 上完成完整更新后，Mira 会自动重新打开；连接 Jotform 后可正常显示其工具，不再缺失；在 OpenCode 中使用自有 API 密钥时，支持带斜杠的模型名称；点击较早消息中的图片时，会准确打开对应的那一张；浏览器扩展弹窗现会明确显示所连接的电脑；桌面端插件入口曾收至「设置 › 插件」（已于 v0.0.930 回调至左侧栏单页显示）；已移除勿扰定时和关键词提醒，请改用静音对话。',
+      en: 'v0.0.928 fixes: your session list no longer stalls right after a restart; what you confirm on an interactive page in chat now reaches the assistant; slow mounted network drives no longer freeze workspace size checks; Mira reopens only the windows you still had open when you quit; macOS: Mira opens again automatically after a full update; Jotform’s tools now show up once you connect it; OpenCode with your own API key now supports model names with slashes; clicking an image in an older message opens that exact image; browser extension dialog now clarifies which computer it connects to; desktop Plugins was briefly moved to Settings › Plugins only (reverted in v0.0.930 — Plugins is back in the left sidebar on a single page); Do Not Disturb timers and keyword alerts are removed — mute chats instead.',
     },
     commands: ['mirasim version', 'mirasim doctor'],
     badge: { zh: 'v0.0.928', en: 'v0.0.928' },
@@ -378,12 +405,12 @@ const ITEMS: ExplorerItem[] = [
     id: 'diag-v923-924-session-recovery-mcp-compact-credit-search-dock-fixes',
     category: 'privacy',
     title: {
-      zh: '异常历史转新会话、长对话近位加载/全已读即时完成、慢 MCP 异步启动、Claude 1M 400K 压缩与 macOS 单图标等 11 项修复',
-      en: 'Broken-History Recovery, Fast Long Chats, Instant Mark-All-Read, Async MCP Startup, Claude 1M 400K Compact & Single Dock Icon (11 Fixes)',
+      zh: '异常历史转新会话、长对话近位加载/全已读即时完成、慢 MCP 异步启动、Claude 1M 压缩（v0.0.930 已升至 90%）与 macOS 单图标等 11 项修复',
+      en: 'Broken-History Recovery, Fast Long Chats, Instant Mark-All-Read, Async MCP Startup, Claude 1M Compaction (Raised to 90% in v0.0.930) & Single Dock Icon (11 Fixes)',
     },
     description: {
-      zh: 'v0.0.924 修复：对话历史异常时可转到新会话继续对话，不再因此中断；打开长对话时优先加载当前位置附近的消息，不再长时间等待；将全部消息标为已读时立刻完成，不再长时间卡顿。v0.0.923 修复：包含长讨论的条目可正常打开，不再导致崩溃；应用启动时不再等待较慢的 MCP 服务，工具就绪后自动接入；搜索功能可正常检索较早会话中的文本；Claude 1M 模型默认在 400K 时压缩对话，已自定义的上限保持不变；切换所用额度时，若当前模型可用会保持原选择；从条目中取消关联的会话会保持解除状态；文档顶部栏重新显示全屏按钮；macOS 上重新启动应用时不再出现第二个程序坞图标。',
-      en: 'v0.0.924 fixes: continue chatting in a fresh session when conversation history breaks instead of getting stuck; open long conversations faster by loading messages near your current position; mark all messages as read right away without a long pause. v0.0.923 fixes: long-discussion items open again without crashing; the app starts right away without waiting for slow MCP servers — tools join when ready; search finds text in older sessions again; Claude 1M models compact at 400K by default, or keep the limit you chose; switching whose credit you use keeps the same model when it is available; a session you unlink from an item stays unlinked; full screen is back in a document’s top bar; macOS no longer shows a second Dock icon on relaunch.',
+      zh: 'v0.0.924 修复：对话历史异常时可转到新会话继续对话，不再因此中断；打开长对话时优先加载当前位置附近的消息，不再长时间等待；将全部消息标为已读时立刻完成，不再长时间卡顿。v0.0.923 修复：包含长讨论的条目可正常打开，不再导致崩溃；应用启动时不再等待较慢的 MCP 服务，工具就绪后自动接入；搜索功能可正常检索较早会话中的文本；Claude 1M 模型默认在 400K 时压缩对话，已自定义的上限保持不变（已于 v0.0.930 调整为使用 90% 上下文后再压缩）；切换所用额度时，若当前模型可用会保持原选择；从条目中取消关联的会话会保持解除状态；文档顶部栏重新显示全屏按钮；macOS 上重新启动应用时不再出现第二个程序坞图标。',
+      en: 'v0.0.924 fixes: continue chatting in a fresh session when conversation history breaks instead of getting stuck; open long conversations faster by loading messages near your current position; mark all messages as read right away without a long pause. v0.0.923 fixes: long-discussion items open again without crashing; the app starts right away without waiting for slow MCP servers — tools join when ready; search finds text in older sessions again; Claude 1M models compact at 400K by default, or keep the limit you chose (raised to 90% of the context window in v0.0.930); switching whose credit you use keeps the same model when it is available; a session you unlink from an item stays unlinked; full screen is back in a document’s top bar; macOS no longer shows a second Dock icon on relaunch.',
     },
     commands: ['mirasim version', 'mirasim ui-cli mcp health'],
     badge: { zh: 'v0.0.923–924', en: 'v0.0.923–924' },
