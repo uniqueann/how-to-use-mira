@@ -108,8 +108,8 @@ export default async function LangLandingPage({
                   <Zap className="size-3.5 shrink-0" />
                   <span className="truncate sm:whitespace-normal">
                     {isZh
-                      ? 'v0.0.931 更新雷达：助手任务并入常驻收件箱 · ⋯ 菜单任务时间线 · 同时 @ 多助手汇总单答 · Mira Bot 全局规则 · 插件回归左侧栏单页 · Claude 1M 90% 压缩 · 同文件并发提示 · 自定义对话分组 →'
-                      : 'v0.0.931 Radar: Assistant Tasks in Always-On Inbox · ⋯ Task Timeline · Multi-Assistant @Mention · Mira Bot Global Rules · Plugins Back in Left Sidebar · Claude 1M 90% Compaction · Same-File Conflict View · Custom Chat Categories →'}
+                      ? 'v0.0.936 更新雷达：同时向多智能体提问汇总 · 收件箱待回复与晨报直达 · 默认原对话+关 AI 排序/整页滚动 · 手机删对话联动关桌面标签 · OpenCode 3 分钟宽限 · Codex 副本续跑 · Open again 重开空间登录 →'
+                      : 'v0.0.936 Radar: Ask Several Agents at Once · Inbox Reply Tasks & Morning Brief · Original Thread + AI Sort Off/Single-Page Scroll · Mobile Delete Closes Desktop Tab · OpenCode 3-Min Grace · Codex Copy Resume · Open Again Space Sign-In →'}
                   </span>
                 </Link>
               </div>

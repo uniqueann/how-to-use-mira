@@ -2,13 +2,13 @@
 title: 全端安装与 Orca / Conductor / CC Switch 迁移
 description: 覆盖 macOS、Windows、Linux、无头服务器 install.sh（含 SHA-256 校验与 install.md），强制登录引导奖励，以及 Orca / Conductor / T3 Code / OpenCode / CC Switch 无损迁移步骤。
 icon: Download
-miraVersion: "0.0.931"
-updatedAt: "2026-12-27"
+miraVersion: "0.0.936"
+updatedAt: "2026-12-28"
 readingTime: 8 分钟
 level: beginner
 ---
 
-<Callout type="info" title="依据 mira.pro/install.md（v0.0.931）实测整理">
+<Callout type="info" title="依据 mira.pro/install.md（v0.0.936）实测整理">
 所有安装包均提供官方短链重定向与 `https://mira.pro/d/SHA256SUMS` 校验文件；无头服务器命令也可直接交给现有编码 Agent 照 `https://mira.pro/install.md` 自动探测环境安装。
 </Callout>
 
@@ -63,7 +63,7 @@ level: beginner
     2. **选择额度来源**：直连已有账号/API Key、一键跟随 `CC Switch`，或绑定 Mira Credits。
     3. **勾选常用用途并选择起步界面**：从「会话」（开发者主力）或「消息」（协作派活）进入工作台。
 
-    完成 3 步引导后官方赠送 **5 额度**，填写邀请码可额外获赠 **10 额度**。自 `v0.0.915` 起，**引导设置中选择「稍后」时，已选配置会保留，不再丢失**；自 **`v0.0.931`** 起，**点击快速开始中的「开始」按钮，即可直接发送预设请求**。
+    完成 3 步引导后官方赠送 **5 额度**，填写邀请码可额外获赠 **10 额度**。自 `v0.0.915` 起，**引导设置中选择「稍后」时，已选配置会保留，不再丢失**；自 **`v0.0.931`** 起，**点击快速开始中的「开始」按钮，即可直接发送预设请求**；自 **`v0.0.935`** 起，**登录时可一键完成，不再需要先勾选确认框**；自 **`v0.0.936`** 起，**点击「Open again」可在电脑上重新打开空间账号的登录页**。
   </Step>
 
   <Step>
@@ -85,6 +85,7 @@ level: beginner
 
 ## ⚠️ 常见错误与避坑
 
+- **macOS 启动反复弹文件夹访问权限提示、登录需勾选确认框或空间账号登录页误关**：请升级至 **`v0.0.935–v0.0.936+`**——macOS 上启动 Mira 不再反复弹出文件夹访问权限提示，登录一键完成免先勾选确认框，点击 **「Open again」** 可在电脑上重新打开空间账号的登录页。
 - **Windows 首次安装后自行关闭或 Linux AppImage 更新后未自动重开**：请升级至 `v0.0.919+`，已修复 Windows 首次安装后不再自行关闭，以及 Linux AppImage 更新后自动重新打开。
 - **macOS 重启出现第二个程序坞图标或慢 MCP 拖慢启动**：请升级至 `v0.0.923+`，macOS 重新启动应用不再出现第二个程序坞图标，且应用启动不再等待较慢的 MCP 服务（工具就绪后自动接入）。
 - **macOS 完整更新后未自动重新打开、重启恢复多余窗口或桌面端无响应**：请升级至 **`v0.0.928+`**——macOS 上完成完整更新后 Mira 会自动重新打开，重新打开时仅恢复退出前仍开启的窗口，且桌面端无响应时会提示重启本地服务。

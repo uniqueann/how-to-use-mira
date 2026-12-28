@@ -2,13 +2,13 @@
 title: Install Everywhere & Migrate from Orca / Conductor
 description: Verified macOS, Windows, Linux, and headless install.sh setups with SHA-256 checksums, onboarding credit rewards, and lossless migration from Orca, Conductor, T3 Code, OpenCode, and CC Switch.
 icon: Download
-miraVersion: "0.0.931"
-updatedAt: "2026-12-27"
+miraVersion: "0.0.936"
+updatedAt: "2026-12-28"
 readingTime: 8 min
 level: beginner
 ---
 
-<Callout type="info" title="Verified Against mira.pro/install.md (v0.0.931)">
+<Callout type="info" title="Verified Against mira.pro/install.md (v0.0.936)">
 Every official installer path redirects to the active stable binary and can be checked against `https://mira.pro/d/SHA256SUMS`. Coding agents can also install autonomously using `https://mira.pro/install.md`.
 </Callout>
 
@@ -57,7 +57,7 @@ Every official installer path redirects to the active stable binary and can be c
     2. Pick your initial billing route (own accounts, `CC Switch`, or Mira Credits).
     3. Choose your workspace mode (`Sessions` for developers or `Messages` for team channels).
 
-    Completing onboarding grants **5 starter credits**, plus **10 additional credits** if you enter an invite code. Starting in `v0.0.915`, **your setup choices are kept when you choose "Later" during onboarding**; starting in **`v0.0.931`**, **in Get started, press Start to send the ready-written request**.
+    Completing onboarding grants **5 starter credits**, plus **10 additional credits** if you enter an invite code. Starting in `v0.0.915`, **your setup choices are kept when you choose "Later" during onboarding**; starting in **`v0.0.931`**, **in Get started, press Start to send the ready-written request**; starting in **`v0.0.935`**, **sign in with one click — no checkbox to tick first**; and starting in **`v0.0.936`**, **click “Open again” to reopen the sign-in page for a space account on your computer**.
   </Step>
 
   <Step>
@@ -76,6 +76,7 @@ Every official installer path redirects to the active stable binary and can be c
 
 ## ⚠️ Common Pitfalls
 
+- **Repeated macOS folder access prompts on launch, sign-in checkbox, or closed space sign-in tab**: Upgrade to **`v0.0.935–v0.0.936+`** — macOS no longer triggers repeated folder access prompts on launch, sign-in works with one click (no checkbox to tick first), and clicking **“Open again”** reopens a space account's sign-in page on your computer.
 - **Windows first install closing by itself or Linux AppImage not reopening after update**: Upgrade to `v0.0.919+`, which fixes both Windows first installs closing by themselves and Linux AppImages reopening automatically after an update.
 - **Second macOS Dock icon on relaunch or slow MCP servers delaying startup**: Upgrade to `v0.0.923+` — macOS no longer shows a second Dock icon on relaunch, and the app starts right away without waiting for slow MCP servers (tools join when ready).
 - **macOS full update not reopening automatically, reopening closed windows, or unresponsive desktop**: Upgrade to **`v0.0.928+`** — macOS opens Mira again automatically after a full update, Mira reopens only the windows you still had open when you quit, and desktop prompts you to restart the local service if it stops responding.

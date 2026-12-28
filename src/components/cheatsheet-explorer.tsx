@@ -167,6 +167,19 @@ const ITEMS: ExplorerItem[] = [
     },
   },
   {
+    id: 'ui-v935-936-multi-agent-inbox-morning-brief-open-again-unarchive',
+    category: 'shortcuts',
+    title: {
+      zh: '同时向多个智能体提问、收件箱待回复与晨报直达、回合消息按对话分组、手机 ⋯ 取消归档、默认原对话+关 AI 排序与「Open again」重开空间登录',
+      en: 'Ask Several Agents at Once, Inbox Tasks & Morning Brief, Grouped Turn Messages, Mobile Unarchive, Original Thread + AI Sort Off & “Open again” Space Sign-In',
+    },
+    description: {
+      zh: 'v0.0.936：点击「Open again」可在你的电脑上重新打开空间账号的登录页。v0.0.935：可同时向多个智能体提问（一起开始并在全部完成后回复）；可在收件箱中查看等待你回复的任务；可直接从晨报中打开收件箱的待处理项；回合进行中发送的消息会按对话分组，悬停或点击即可查看全部；手机端可在 ⋯ 菜单中找到「取消归档」；收件箱现在默认打开原对话并关闭 AI 排序、支持整页滚动且回复表单位于最后一条消息下方、任务标题移至顶部栏、列表不再显示代码仓和分支信息，视图切换提示每台设备仅显示一次。',
+      en: 'v0.0.936: Click “Open again” to reopen the sign-in page for a space account on your computer. v0.0.935: Ask several agents at once — they start together and report back when all are done; find tasks waiting for your reply in the Inbox; open pending Inbox items directly from your Morning brief; messages sent during a turn are grouped by conversation — hover or tap to read them all; mobile: find Unarchive in the ⋯ menu; Inbox now opens the original thread by default with AI sorting off, scrolls as one page with the reply form right under the last message, moves the task title into the Inbox bar, drops repository and branch rows, and shows the view-switch tip only once per device.',
+    },
+    badge: { zh: 'v0.0.935–936', en: 'v0.0.935–936' },
+  },
+  {
     id: 'ui-v930-931-inbox-timeline-multi-assistant-rules-categories-plugins-90pct',
     category: 'shortcuts',
     title: {
@@ -372,6 +385,20 @@ const ITEMS: ExplorerItem[] = [
       en: 'Probe host connectivity to relay edge and verify Linux bubblewrap/socat/setpriv.',
     },
     commands: ['mirasim ui-cli egress', 'which bwrap socat setpriv'],
+  },
+  {
+    id: 'diag-v935-936-mobile-tab-close-antigravity-codex-opencode-login-macos-fixes',
+    category: 'privacy',
+    title: {
+      zh: '手机删对话联动关桌面标签、Windows Antigravity、Codex 副本续跑、OpenCode 3 分钟宽限、一键登录免勾选、收件箱新默认布局与 macOS 权限弹窗修复（13 项修复）',
+      en: 'Mobile Delete Desktop Tab Close, Windows Antigravity, Codex Copy Resume, OpenCode 3-Min Grace, One-Click Sign-In, Inbox Layout & macOS Folder Prompts (13 Fixes)',
+    },
+    description: {
+      zh: 'v0.0.936 修复：手机端删除对话后，桌面端对应的标签页也会关闭，不再继续保留。v0.0.935 修复：Windows 上用 Antigravity 发消息不再持续失败直到重启；Codex 对话已在其他应用中打开时，发送消息会在副本中继续，不再直接失败；OpenCode 等启动较慢的智能体最多可等待 3 分钟，不再过早启动失败；登录时可一键完成，不再需要先勾选确认框；Mira 自动生成标题的对话不再堆积在侧栏中；收件箱现在默认打开原对话并关闭 AI 排序；收件箱内容支持整页滚动，回复表单位于最后一条消息下方；任务标题已移至收件箱顶部栏中，界面减少一行信息；收件箱列表不再显示代码仓和分支信息；切换收件箱视图的提示每台设备只显示一次，不再反复弹出；macOS 上启动 Mira 时不再反复弹出文件夹访问权限提示；通话图标大小已与相邻图标保持一致。',
+      en: 'v0.0.936 fix: deleting a conversation on your phone closes its tab on your desktop instead of leaving it open. v0.0.935 fixes: Windows: Antigravity no longer fails every message until a restart; messages continue in a copy instead of failing when a Codex conversation is open in another app; slow-starting agents like OpenCode now get 3 minutes to start; sign in with one click — no checkbox to tick first; Mira’s automatic title-generating conversations no longer pile up in the sidebar; Inbox now opens the original thread by default with AI sorting off; Inbox items scroll as one page — the reply form sits right under the last message; the task title now sits in the Inbox bar, leaving one row less to scan; Inbox rows no longer show the repository and branch; the tip for switching Inbox views now appears only once per device; macOS: starting Mira no longer triggers repeated folder access prompts; the call icon now matches the size of adjacent icons.',
+    },
+    commands: ['mirasim version', 'mirasim doctor'],
+    badge: { zh: 'v0.0.935–936', en: 'v0.0.935–936' },
   },
   {
     id: 'diag-v930-931-stop-mention-preview-search-reply-paste-screenshot-plugins-mobile-fixes',

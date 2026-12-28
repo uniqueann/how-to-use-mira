@@ -1,20 +1,20 @@
 ---
-title: What's New Radar (v0.0.859 → v0.0.931)
-description: "Plain-language changelog radar from the Mirasim → Mira rebrand (v0.0.859 / 863) through v0.0.931—covering v0.0.931 (4 new / 3 fixes: assistant tasks in always-on inbox replacing old task list, ⋯ task timeline, Start button in Get started, thinner screenshot borders, self-stopped tasks not failed, task @mention routing, latest message previews), v0.0.930 (10 new / 7 fixes: multi-assistant @mentions, Mira Bot global rules, custom categories, same-file edit view, Claude 1M 90% compaction, Plugins back in left sidebar on a single page, etc.), plus v0.0.928 / v0.0.924 / v0.0.923, with the 9-provider / 28-model catalog, pricing, and Gift Cards unchanged."
+title: What's New Radar (v0.0.859 → v0.0.936)
+description: "Plain-language changelog radar from the Mirasim → Mira rebrand (v0.0.859 / 863) through v0.0.936—covering v0.0.936 (1 new / 1 fix: “Open again” space account sign-in, mobile delete closing desktop tab), v0.0.935 (5 new / 12 fixes: ask several agents at once, Inbox tasks & Morning brief links, turn messages grouped by conversation, mobile Unarchive in ⋯, Windows Antigravity fix, Codex copy resume, OpenCode 3-min start grace, one-click sign-in, Inbox original thread + AI sort off & single-page scroll, macOS folder prompts fix, etc.), plus v0.0.931 / v0.0.930 / v0.0.928 / v0.0.924 / v0.0.923, with the 9-provider / 28-model catalog, pricing, and Gift Cards unchanged."
 icon: Sparkles
-miraVersion: "0.0.931"
-updatedAt: "2026-12-27"
+miraVersion: "0.0.936"
+updatedAt: "2026-12-28"
 readingTime: 6 min
 level: reference
 ---
 
 <Callout type="info" title="Verified Against mira.pro/changelog">
-This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.931`) into practical workflow upgrades for developers.
+This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.936`) into practical workflow upgrades for developers.
 </Callout>
 
 ## 🎯 Objectives
 
-- Catch up on the major UI, Agent, and Git upgrades shipped through `v0.0.931`.
+- Catch up on the major UI, Agent, and Git upgrades shipped through `v0.0.936`.
 - Understand backward compatibility following the Dec 2026 **Mirasim -> Mira** rebrand.
 
 ## 📋 Prerequisites
@@ -25,7 +25,46 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.931`) into p
 
 <Steps>
   <Step>
-    ### `v0.0.931` (Current Stable · 2026-12-26): Assistant Tasks in Always-On Inbox, Task Timeline, Get Started Direct Send & 3 Fixes
+    ### `v0.0.936` (Current Stable · 2026-12-27): Reopen Space Sign-In & Mobile Delete Sync
+
+    - **New (1 New)**:
+      - Click **“Open again”** to reopen the sign-in page for a space account on your computer.
+    - **Fixed (1 Fix)**:
+      - Deleting a conversation on your phone closes its tab on your desktop instead of leaving it open.
+    - **Official Baseline Check (2026-12-28)**: No separate `v0.0.932–v0.0.934` entries were published. Both local `$HOME/.mirasim/bin/mirasim version` and [`mira.pro/install.md`](https://mira.pro/install.md) report **`0.0.936`**. [`mira.pro/models`](https://mira.pro/models) remains dated `2026-12-24` (**9 providers / 28 models**, incl. Claude Opus/Sonnet 5.6 & Xiaomi MiMo), and plan pricing (Free `$0`, Personal Plus `$19/mo`, Space Plus from `$19/space/mo`, Cloud Space from `$49/mo`, Enterprise from `$30/seat/mo`), savings multiples (Claude `2×`, GPT promo `5×`), the Gemini 4 top banner (Ends Feb 1, 08:00 UTC), **11 native agents**, Gift Card 3-day unredeemed refund policy, and **27 official doc subpages** remain unchanged.
+  </Step>
+
+  <Step>
+    ### `v0.0.935` (2026-12-27): Ask Several Agents at Once, Inbox Tasks & Morning Brief, Original Thread + AI Sort Off & 12 Fixes
+
+    - **New (5 New, incl. expandable changelog items)**:
+      - **Multi-Agent & Message Grouping (2 New)**:
+        - Ask several agents at once — they start together and report back when all are done;
+        - Messages sent during a turn are grouped by conversation — hover or tap to read them all.
+      - **Inbox, Morning Brief & Mobile (3 New)**:
+        - Find tasks waiting for your reply in the Inbox;
+        - Open pending Inbox items directly from your Morning brief;
+        - Mobile: find **Unarchive** in the `⋯` menu.
+    - **Fixed (12 Fixes, incl. expandable changelog items)**:
+      - **Agent Reliability (3 Fixes)**:
+        - Windows: Antigravity no longer fails every message until a restart;
+        - Messages continue in a copy instead of failing when a Codex conversation is open in another app;
+        - Slow-starting agents like OpenCode now get **3 minutes** to start.
+      - **Inbox Defaults & Layout (5 Fixes)**:
+        - Inbox now **opens the original thread by default with AI sorting off**;
+        - Inbox items **scroll as one page** — the reply form sits right under the last message;
+        - The task title now sits in the Inbox bar, leaving one row less to scan;
+        - Inbox rows no longer show the repository and branch;
+        - The tip for switching Inbox views now appears only once per device.
+      - **Sign-In, Sidebar, macOS Prompts & Icon Alignment (4 Fixes)**:
+        - Sign in with one click — no checkbox to tick first;
+        - Mira's automatic title-generating conversations no longer pile up in the sidebar;
+        - macOS: starting Mira no longer triggers repeated folder access prompts;
+        - The call icon now matches the size of adjacent icons.
+  </Step>
+
+  <Step>
+    ### `v0.0.931` (2026-12-26): Assistant Tasks in Always-On Inbox, Task Timeline, Get Started Direct Send & 3 Fixes
 
     - **New (4 New, incl. expandable changelog items)**:
       - Assistant tasks now live in your always-on inbox, **replacing the older task list** (superseding the `v0.0.930` "Tasks" rename);
@@ -282,6 +321,9 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.931`) into p
 
 ## ⚠️ Common Pitfalls
 
+- **New Inbox defaults & missing repository/branch row**: Starting in **`v0.0.935`**, Inbox opens the original thread by default with AI sorting off, scrolls as one page (reply form right under the last message), moves the task title into the Inbox bar, drops repository/branch text from rows, and shows the view-switch tip only once per device; find tasks waiting for your reply in Inbox or open pending items straight from your Morning brief.
+- **Codex open in another app, slow OpenCode startups, or Windows Antigravity failing until restart**: Upgrade to **`v0.0.935+`** — messages continue in a copy for cross-app Codex chats, slow-starting agents like OpenCode get **3 minutes** to start, and Windows Antigravity no longer fails every message until a restart.
+- **Closed space sign-in tab, sign-in checkbox, macOS folder prompts, title-gen sidebar clutter, or stale desktop tab after mobile delete**: Upgrade to **`v0.0.935–v0.0.936+`** — click **“Open again”** to reopen a space account sign-in page, sign in with one click (no checkbox), stop repeated macOS folder access prompts on launch, keep automatic title-generating conversations out of the sidebar, and automatically close desktop tabs when deleted on mobile (mobile `⋯` menu also adds **Unarchive**).
 - **Missing the older task list or wondering who completed each step**: Starting in **`v0.0.931`**, assistant tasks live in your **always-on inbox** (replacing the `v0.0.930` "Tasks" list); open a task's timeline from its **`⋯` menu** to see who did what, step by step.
 - **Plugins returned to the left sidebar & Claude 1M raised to 90%**: Starting in **`v0.0.930`**, **Plugins is back in the left sidebar on a single page** (reverting `v0.0.928`'s Settings › Plugins-only change), and **Claude 1M models now use 90% of their context window before compacting** (raised from `v0.0.923`'s 400K default).
 - **Self-stopped tasks marked failed, task `@mentions` answered by the owning assistant, chat lists showing working steps, or common-word search timeouts / duplicate reply sentences / pasted paths pushing composer out / mobile search blank page & missing inbox tasks**: Upgrade to **`v0.0.931+`**, which fixes all of these.
@@ -316,7 +358,7 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.931`) into p
   docId="whats-new"
   lang="en"
   items={[
-    "Confirmed v0.0.931 is installed and noted assistant tasks in the always-on inbox with ⋯ timeline, multi-assistant @mentions, Mira Bot global rules, Plugins back in the left sidebar, and Claude 1M 90% compaction",
+    "Confirmed v0.0.936 is installed and noted asking several agents at once, Inbox waiting tasks & Morning brief links, original-thread + AI-sort-off single-page Inbox, OpenCode 3-min start grace, Codex copy resume, and “Open again” space sign-in",
     "Tested 80%–200% desktop UI scaling or right-bar pinning/reordering",
     "Tried paste-to-clone Git URLs or HTML preview element comments",
     "Understood why ~/.mirasim/ and mirasim CLI names remain compatible post-rebrand",

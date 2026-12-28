@@ -2,8 +2,8 @@
 title: Spaces Tiering & Seatbelt / bubblewrap Sandboxes
 description: Compare free local E2EE spaces (1+3+100), Spaces Plus ($19+/mo with 10-machine Space Network and sandboxing), and Managed Cloud Spaces ($49+/mo Linux/Apple Silicon), plus macOS Seatbelt, Linux bubblewrap deps, and Windows limits.
 icon: Shield
-miraVersion: "0.0.931"
-updatedAt: "2026-12-27"
+miraVersion: "0.0.936"
+updatedAt: "2026-12-28"
 readingTime: 7 min
 level: daily
 ---
@@ -46,6 +46,8 @@ level: daily
 
     **`v0.0.930` Space Settings Overview**: **Space settings now opens with your space ID and an overview on the first screen**, making it quicker to copy your space ID and check status.
 
+    **`v0.0.936` Reopen Space Account Sign-In**: Click **“Open again”** to reopen the sign-in page for a space account on your computer.
+
     ```bash
     "$HOME/.mirasim/bin/mirasim" ui-cli machines list
     "$HOME/.mirasim/bin/mirasim" ui-cli machines seats
@@ -86,6 +88,7 @@ level: daily
 - **Missing `socat` on Linux**: Having `bwrap` without `socat` breaks sandboxed network bridging—verify all three binaries (`bwrap`, `socat`, `setpriv`).
 - **Unrestricted invite links**: Configure `--approval required` and `--max-joins` with `ui-cli machines link` before sharing space invites.
 - **Unshared API keys in a space locking out members or breaking new chats / Mira Bot**: Upgrade to `v0.0.915+`, which resolves that issue.
+- **Closed space account sign-in page before completing auth**: Starting in **`v0.0.936`**, click **“Open again”** to reopen the sign-in page for a space account on your computer.
 
 ## ✅ Mastery Checklist
 
