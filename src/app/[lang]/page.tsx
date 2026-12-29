@@ -108,8 +108,8 @@ export default async function LangLandingPage({
                   <Zap className="size-3.5 shrink-0" />
                   <span className="truncate sm:whitespace-normal">
                     {isZh
-                      ? 'v0.0.936 更新雷达：同时向多智能体提问汇总 · 收件箱待回复与晨报直达 · 默认原对话+关 AI 排序/整页滚动 · 手机删对话联动关桌面标签 · OpenCode 3 分钟宽限 · Codex 副本续跑 · Open again 重开空间登录 →'
-                      : 'v0.0.936 Radar: Ask Several Agents at Once · Inbox Reply Tasks & Morning Brief · Original Thread + AI Sort Off/Single-Page Scroll · Mobile Delete Closes Desktop Tab · OpenCode 3-Min Grace · Codex Copy Resume · Open Again Space Sign-In →'}
+                      ? 'v0.0.937 更新雷达：对话旁直接编辑文档（批注入输入框）· 左侧栏默认 Plugins 与三分组浏览 · 定时任务直开结果且成功不入收件箱 · 精简投票卡片/「⋯」管理 · 多图方向键切换 · 手机端 4 项修复 →'
+                      : 'v0.0.937 Radar: Edit Docs Beside Chat · Default Sidebar Plugins & Grouped All · Scheduled Runs Direct Output Out of Inbox · Cleaner Poll Cards · Multi-Image Arrow Keys · 4 Mobile Fixes →'}
                   </span>
                 </Link>
               </div>

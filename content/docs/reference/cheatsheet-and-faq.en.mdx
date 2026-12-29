@@ -2,14 +2,14 @@
 title: CLI & Shortcut Cheat Sheet + FAQ
 description: Filter every mirasim and ui-cli command, macOS/Windows-Linux shortcuts, local telemetry opt-out switches, and troubleshooting FAQs covering no-fallback billing, Mira Bot engine limits, dirty worktrees, Windows Goal/sandbox limits, and Linux bubblewrap.
 icon: Terminal
-miraVersion: "0.0.936"
-updatedAt: "2026-12-28"
+miraVersion: "0.0.937"
+updatedAt: "2026-12-29"
 readingTime: 8 min
 level: reference
 ---
 
-<Callout type="info" title="Instant Search Across Verified v0.0.936 Commands">
-Use the interactive explorer below to filter verified `mirasim` (official baseline and local host CLI `v0.0.936`) and `ui-cli` commands, keyboard shortcuts, and privacy toggles with one-click copy.
+<Callout type="info" title="Instant Search Across Verified v0.0.937 Commands">
+Use the interactive explorer below to filter verified `mirasim` (official baseline and local host CLI `v0.0.937`) and `ui-cli` commands, keyboard shortcuts, and privacy toggles with one-click copy.
 </Callout>
 
 ## 🎯 Objectives
@@ -59,7 +59,7 @@ Apply all three:
 2. Run `touch "$HOME/.mirasim/capture.off"`.
 3. Toggle off **"Help improve Mira"** in desktop Settings.
 
-### 8. What changed across `v0.0.896–0.0.936` (default permissions, model inspection, Inbox overhaul, Discover plugins & fixes)?
+### 8. What changed across `v0.0.896–0.0.937` (default permissions, model inspection, Inbox overhaul, Discover plugins & fixes)?
 - **Default permissions moved**: Starting in `v0.0.896`, the default permissions switch was removed from the model picker and consolidated into **Settings › Agents** (`mirasim ui-cli --port 4970 ui settings.open --value agents`).
 - **Verify answering model**: Since `v0.0.898`, **hover or long-press any assistant reply** to inspect which model produced it.
 - **Codex startup hangs or Windows `Ctrl+C` exits**: Upgrade to `v0.0.898+`, which fixes Codex startup hangs on long session histories and prevents `Ctrl+C` on a running command from quitting the Windows agent.
@@ -79,6 +79,7 @@ Apply all three:
 - **Assistant tasks in always-on inbox, task timeline, Get started Start button & 3 fixes (`v0.0.931`)**: 4 new features (**assistant tasks now live in your always-on inbox, replacing the older task list**; **open a task's timeline from the `⋯` menu** to read who did what step by step; in Get started press **Start** to send the ready-written request; screenshots have a thinner selection border and lighter handles) and 3 fixes (a task you stopped yourself no longer shows as failed, mentioning someone in a task's thread lets them reply instead of the assistant who owns the task, and chat lists always preview the latest message instead of an assistant's working steps).
 - **Ask several agents at once, Inbox tasks & Morning brief, original-thread + AI-sort-off single-page Inbox & 12 fixes (`v0.0.935`)**: 5 new features (**ask several agents at once — they start together and report back when all are done**; **find tasks waiting for your reply in the Inbox**; **open pending Inbox items directly from your Morning brief**; **messages sent during a turn are grouped by conversation — hover or tap to read them all**; **mobile: find Unarchive in the `⋯` menu**) and 12 fixes (Windows: Antigravity no longer fails every message until a restart; messages continue in a copy instead of failing when a Codex conversation is open in another app; slow-starting agents like OpenCode now get 3 minutes to start; sign in with one click — no checkbox to tick first; Mira's automatic title-generating conversations no longer pile up in the sidebar; Inbox now opens the original thread by default with AI sorting off; Inbox items scroll as one page — the reply form sits right under the last message; the task title now sits in the Inbox bar, leaving one row less to scan; Inbox rows no longer show the repository and branch; the tip for switching Inbox views now appears only once per device; macOS: starting Mira no longer triggers repeated folder access prompts; the call icon now matches the size of adjacent icons).
 - **Reopen space account sign-in & mobile delete closing desktop tab (`v0.0.936`)**: 1 new feature (click **“Open again”** to reopen the sign-in page for a space account on your computer) and 1 fix (deleting a conversation on your phone closes its tab on your desktop instead of leaving it open).
+- **Edit docs beside chat, default sidebar Plugins & grouped All, scheduled runs out of Inbox, cleaner poll cards, multi-image arrow keys & 4 mobile fixes (`v0.0.937`)**: 6 new features (**edit documents beside a conversation — comments flow straight into the composer**; **Plugins now sits in the left sidebar by default**; **browse `Plugins › All` grouped by `Connectors`, `Skills`, and `Mira plugins`**; **open scheduled runs straight to their output — successful ones stay out of Inbox**; **vote directly on cleaner poll cards, with Change vote and poll controls in `⋯`**; **step through multi-image previews with the arrow keys `←` / `→`**) and 4 mobile fixes (Android: typing in a conversation with Accessibility on no longer crashes the app; Mobile: voice messages play smoothly without stuttering; Mobile: Chinese PDFs without embedded fonts now render; Android: "Take photo / video" now opens the camera directly).
 
 ## ✅ Mastery Checklist
 

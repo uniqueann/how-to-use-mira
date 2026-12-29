@@ -167,6 +167,20 @@ const ITEMS: ExplorerItem[] = [
     },
   },
   {
+    id: 'ui-v937-side-doc-edit-plugins-all-schedule-polls-arrows',
+    category: 'shortcuts',
+    title: {
+      zh: '对话旁直接编辑文档、Plugins 默认左侧栏与三分组浏览、定时任务直开不入收件箱、精简投票卡片与多图方向键切换',
+      en: 'Edit Docs Beside Chat, Default Sidebar Plugins & Grouped All, Scheduled Runs Out of Inbox, Cleaner Poll Cards & Multi-Image Arrow Keys',
+    },
+    description: {
+      zh: 'v0.0.937：可在对话旁直接编辑文档，批注会直接进入输入框；左侧栏默认显示 Plugins 入口；Plugins › All 按 Connectors、Skills 与 Mira plugins 分组浏览；定时任务可直接打开查看结果，成功运行不再进入收件箱；投票卡片更简洁，支持直接投票并在「⋯」中修改或管理投票；预览多张图片时，可用方向键切换。',
+      en: 'v0.0.937: Edit documents beside a conversation — comments flow straight into the composer; Plugins now sits in the left sidebar by default; browse Plugins › All grouped by Connectors, Skills, and Mira plugins; open scheduled runs straight to their output — successful ones stay out of Inbox; vote directly on cleaner poll cards, with Change vote and poll controls in ⋯; step through multi-image previews with the arrow keys.',
+    },
+    shortcut: { mac: ['←', '→'], win: ['←', '→'] },
+    badge: { zh: 'v0.0.937', en: 'v0.0.937' },
+  },
+  {
     id: 'ui-v935-936-multi-agent-inbox-morning-brief-open-again-unarchive',
     category: 'shortcuts',
     title: {
@@ -385,6 +399,20 @@ const ITEMS: ExplorerItem[] = [
       en: 'Probe host connectivity to relay edge and verify Linux bubblewrap/socat/setpriv.',
     },
     commands: ['mirasim ui-cli egress', 'which bwrap socat setpriv'],
+  },
+  {
+    id: 'diag-v937-mobile-android-accessibility-voice-pdf-camera-fixes',
+    category: 'privacy',
+    title: {
+      zh: 'Android 无障碍输入不闪退、手机端语音流畅播放、无内嵌字体中文 PDF 渲染与 Android 直开相机修复（4 项移动端修复）',
+      en: 'Android Accessibility Typing Crash, Smooth Mobile Voice Playback, Chinese PDF Rendering Without Embedded Fonts & Direct Camera Open (4 Mobile Fixes)',
+    },
+    description: {
+      zh: 'v0.0.937 修复：Android 上开启无障碍功能时可在对话中正常输入，不再闪退；手机端语音消息可流畅播放，不再卡顿；手机端可正常显示未内嵌字体的中文 PDF，不再渲染失败；Android 上点击「Take photo / video」可直接打开相机。',
+      en: 'v0.0.937 fixes: Android: typing in a conversation with Accessibility on no longer crashes the app; Mobile: voice messages play smoothly without stuttering; Mobile: Chinese PDFs without embedded fonts now render; Android: "Take photo / video" now opens the camera directly.',
+    },
+    commands: ['mirasim version', 'mirasim doctor'],
+    badge: { zh: 'v0.0.937', en: 'v0.0.937' },
   },
   {
     id: 'diag-v935-936-mobile-tab-close-antigravity-codex-opencode-login-macos-fixes',

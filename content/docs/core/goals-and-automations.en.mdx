@@ -2,8 +2,8 @@
 title: /goal Orchestration & Cron Automations
 description: Run controlled 4-stage /goal task graphs (Align, Confirm, Task Graph, Evidence Acceptance), navigate Windows Goal limitations, and automate workflows with >=10-minute Cron prompts and zero-token command jobs.
 icon: Workflow
-miraVersion: "0.0.936"
-updatedAt: "2026-12-28"
+miraVersion: "0.0.937"
+updatedAt: "2026-12-29"
 readingTime: 7 min
 level: daily
 ---
@@ -40,7 +40,7 @@ The `/goal` visual task graph is currently unsupported on native Windows clients
   <Step>
     ### Cron Prompts vs Zero-Token `--command` Jobs
 
-    In `v0.0.913`, **Desktop Automations is redesigned with sidebar filters, grouped lists, and split details** alongside the CLI below:
+    In `v0.0.913`, **Desktop Automations is redesigned with sidebar filters, grouped lists, and split details**; and starting in **`v0.0.937`**, **open scheduled runs straight to their output — successful ones stay out of Inbox**:
 
     ```bash
     # 1. Agent cron (reuses one session, >=10m cadence)
@@ -71,12 +71,13 @@ The `/goal` visual task graph is currently unsupported on native Windows clients
     "$HOME/.mirasim/bin/mirasim" ui-cli schedule archive --id sched_xxx
     ```
 
-    From `v0.0.856+`, tapping an automation row on iOS or Android jumps straight into its underlying session transcript.
+    From `v0.0.856+`, tapping an automation row on iOS or Android jumps straight into its underlying session transcript; and from **`v0.0.937+`**, opening a scheduled run jumps straight to its output while routine successful runs stay out of Inbox.
   </Step>
 </Steps>
 
 ## ⚠️ Common Pitfalls
 
+- **Successful scheduled runs missing from Inbox**: Starting in **`v0.0.937`**, scheduled runs **open straight to their output and successful ones stay out of Inbox** to reduce Inbox noise—open the scheduled run directly from Automations to inspect its result.
 - **Spending LLM tokens on deterministic checks**: Use `--command` for `git fetch`, `npm audit`, or disk alerts.
 - **Unbounded session clutter**: Pass `--reuse-session` on recurring prompts instead of spawning dozens of one-off threads.
 

@@ -1,20 +1,20 @@
 ---
-title: What's New Radar (v0.0.859 → v0.0.936)
-description: "Plain-language changelog radar from the Mirasim → Mira rebrand (v0.0.859 / 863) through v0.0.936—covering v0.0.936 (1 new / 1 fix: “Open again” space account sign-in, mobile delete closing desktop tab), v0.0.935 (5 new / 12 fixes: ask several agents at once, Inbox tasks & Morning brief links, turn messages grouped by conversation, mobile Unarchive in ⋯, Windows Antigravity fix, Codex copy resume, OpenCode 3-min start grace, one-click sign-in, Inbox original thread + AI sort off & single-page scroll, macOS folder prompts fix, etc.), plus v0.0.931 / v0.0.930 / v0.0.928 / v0.0.924 / v0.0.923, with the 9-provider / 28-model catalog, pricing, and Gift Cards unchanged."
+title: What's New Radar (v0.0.859 → v0.0.937)
+description: "Plain-language changelog radar from the Mirasim → Mira rebrand (v0.0.859 / 863) through v0.0.937—covering v0.0.937 (6 new / 4 fixes: edit documents beside a conversation with comments flowing into the composer, Plugins in the left sidebar by default, Plugins › All grouped by Connectors / Skills / Mira plugins, scheduled runs opening straight to output and staying out of Inbox on success, cleaner poll cards with ⋯ controls, multi-image arrow keys, and 4 mobile/Android fixes), plus v0.0.936 / v0.0.935 / v0.0.931 / v0.0.930 / v0.0.928 / v0.0.924 / v0.0.923, with the 9-provider / 28-model catalog, pricing, and Gift Cards unchanged."
 icon: Sparkles
-miraVersion: "0.0.936"
-updatedAt: "2026-12-28"
+miraVersion: "0.0.937"
+updatedAt: "2026-12-29"
 readingTime: 6 min
 level: reference
 ---
 
 <Callout type="info" title="Verified Against mira.pro/changelog">
-This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.936`) into practical workflow upgrades for developers.
+This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.937`) into practical workflow upgrades for developers.
 </Callout>
 
 ## 🎯 Objectives
 
-- Catch up on the major UI, Agent, and Git upgrades shipped through `v0.0.936`.
+- Catch up on the major UI, Agent, and Git upgrades shipped through `v0.0.937`.
 - Understand backward compatibility following the Dec 2026 **Mirasim -> Mira** rebrand.
 
 ## 📋 Prerequisites
@@ -25,7 +25,25 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.936`) into p
 
 <Steps>
   <Step>
-    ### `v0.0.936` (Current Stable · 2026-12-27): Reopen Space Sign-In & Mobile Delete Sync
+    ### `v0.0.937` (Current Stable · 2026-12-28): Edit Docs Beside Chat, Default Sidebar Plugins & Grouped All, Scheduled Runs Out of Inbox, Cleaner Poll Cards, Multi-Image Arrow Keys & 4 Mobile Fixes
+
+    - **New (6 New, incl. expandable changelog items)**:
+      - Edit documents beside a conversation — comments flow straight into the composer;
+      - Plugins now sits in the left sidebar by default;
+      - Browse `Plugins › All` grouped by `Connectors`, `Skills`, and `Mira plugins`;
+      - Open scheduled runs straight to their output — successful ones stay out of Inbox;
+      - Vote directly on cleaner poll cards, with Change vote and poll controls in `⋯`;
+      - Step through multi-image previews with the arrow keys.
+    - **Fixed (4 Fixes, incl. expandable changelog items)**:
+      - Android: typing in a conversation with Accessibility on no longer crashes the app;
+      - Mobile: voice messages play smoothly without stuttering;
+      - Mobile: Chinese PDFs without embedded fonts now render;
+      - Android: "Take photo / video" now opens the camera directly.
+    - **Official Baseline Check (2026-12-29)**: Both local `$HOME/.mirasim/bin/mirasim version` and [`mira.pro/install.md`](https://mira.pro/install.md) report **`0.0.937`**. [`mira.pro/models`](https://mira.pro/models) remains dated `2026-12-24` (**9 providers / 28 models**, incl. Claude Opus/Sonnet 5.6 & Xiaomi MiMo), and plan pricing (Free `$0`, Personal Plus `$19/mo`, Space Plus from `$19/space/mo`, Cloud Space from `$49/mo`, Enterprise from `$30/seat/mo`), savings multiples (Claude `2×`, GPT promo `5×`), the Gemini 4 top banner (Ends Feb 1, 08:00 UTC), **11 native agents**, Gift Card rules (full refund within 3 days of payment if unredeemed; auto-redeems to the buyer's account after 30 days), and **27 official doc subpages** remain unchanged.
+  </Step>
+
+  <Step>
+    ### `v0.0.936` (2026-12-27): Reopen Space Sign-In & Mobile Delete Sync
 
     - **New (1 New)**:
       - Click **“Open again”** to reopen the sign-in page for a space account on your computer.
@@ -321,6 +339,9 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.936`) into p
 
 ## ⚠️ Common Pitfalls
 
+- **Successful scheduled runs no longer show up in Inbox**: Starting in **`v0.0.937`**, scheduled runs open straight to their output and **successful runs stay out of Inbox** by design to keep your Inbox focused—open the scheduled run directly to inspect its output.
+- **Finding side-by-side doc editing, grouped Plugins, poll controls & multi-image arrow keys**: Starting in **`v0.0.937`**, edit documents beside a conversation so comments flow straight into the composer; Plugins sits in the left sidebar by default with **`Plugins › All`** grouped by `Connectors`, `Skills`, and `Mira plugins`; vote directly on cleaner poll cards with Change vote and poll controls in `⋯`; and step through multi-image previews with the arrow keys.
+- **Android Accessibility typing crashes, stuttering mobile voice playback, Chinese PDFs without embedded fonts failing to render, or Android "Take photo / video" not opening the camera**: Upgrade to **`v0.0.937+`**, which fixes all four mobile issues.
 - **New Inbox defaults & missing repository/branch row**: Starting in **`v0.0.935`**, Inbox opens the original thread by default with AI sorting off, scrolls as one page (reply form right under the last message), moves the task title into the Inbox bar, drops repository/branch text from rows, and shows the view-switch tip only once per device; find tasks waiting for your reply in Inbox or open pending items straight from your Morning brief.
 - **Codex open in another app, slow OpenCode startups, or Windows Antigravity failing until restart**: Upgrade to **`v0.0.935+`** — messages continue in a copy for cross-app Codex chats, slow-starting agents like OpenCode get **3 minutes** to start, and Windows Antigravity no longer fails every message until a restart.
 - **Closed space sign-in tab, sign-in checkbox, macOS folder prompts, title-gen sidebar clutter, or stale desktop tab after mobile delete**: Upgrade to **`v0.0.935–v0.0.936+`** — click **“Open again”** to reopen a space account sign-in page, sign in with one click (no checkbox), stop repeated macOS folder access prompts on launch, keep automatic title-generating conversations out of the sidebar, and automatically close desktop tabs when deleted on mobile (mobile `⋯` menu also adds **Unarchive**).
@@ -358,7 +379,7 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.936`) into p
   docId="whats-new"
   lang="en"
   items={[
-    "Confirmed v0.0.936 is installed and noted asking several agents at once, Inbox waiting tasks & Morning brief links, original-thread + AI-sort-off single-page Inbox, OpenCode 3-min start grace, Codex copy resume, and “Open again” space sign-in",
+    "Confirmed v0.0.937 is installed and noted side-by-side doc editing (comments into composer), default sidebar Plugins & Plugins › All grouping, scheduled runs direct output out of Inbox, cleaner poll cards / ⋯ controls, multi-image arrow keys, and 4 mobile fixes",
     "Tested 80%–200% desktop UI scaling or right-bar pinning/reordering",
     "Tried paste-to-clone Git URLs or HTML preview element comments",
     "Understood why ~/.mirasim/ and mirasim CLI names remain compatible post-rebrand",
