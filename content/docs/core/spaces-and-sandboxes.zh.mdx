@@ -2,8 +2,8 @@
 title: 三种空间选型与 Seatbelt / bubblewrap 沙盒
 description: 对比本机免费 E2EE 协作空间（1+3+100）、空间 Plus（$19+/月，10 台组网与沙盒权限）和托管云空间（$49+/月 Linux/Apple Silicon 规格），详解 macOS Seatbelt、Linux bubblewrap 依赖与 Windows 限制。
 icon: Shield
-miraVersion: "0.0.937"
-updatedAt: "2026-12-29"
+miraVersion: "0.0.940"
+updatedAt: "2026-12-31"
 readingTime: 7 分钟
 level: daily
 ---
@@ -88,6 +88,20 @@ level: daily
     ```
 
     - **Windows**：目前客户端暂不支持工作区沙盒隔离；若团队需要强文件权限边界，建议把实际代码运行放到 Linux 宿主机或托管云空间上。
+  </Step>
+
+  <Step>
+    ### 团队迁移到 Mira：官方 7 篇 `team-guides` 子指南
+
+    官方文档现共 **34 篇**（主侧栏 **27 篇** + [`/docs/zh/best-practices`](https://mira.pro/docs/zh/best-practices) 下挂 **7 篇「团队迁移到 Mira」子指南**）。若你的团队正准备从个人试用升级到多人协作空间，建议直接对照官方这 7 步指南逐项落地：
+
+    1. [搭建协作空间](https://mira.pro/docs/zh/team-guides/set-up-your-space) — 确定空间位置、成员权限和费用方式，并配置两到三个助手；
+    2. [邀请同事，并行开发](https://mira.pro/docs/zh/team-guides/work-side-by-side) — 每位同事连接自己的代码账号，分别处理不同任务并支持交接续跑；
+    3. [导入现有需求](https://mira.pro/docs/zh/team-guides/import-issues) — 从 GitHub、GitLab、Jira 或 Gitea 导入未关闭的 Issue 并按规则分配；
+    4. [发布结果自动通知](https://mira.pro/docs/zh/team-guides/release-updates) — 保留现有流水线，线上验证通过后将版本号发送到频道；
+    5. [接入用户反馈](https://mira.pro/docs/zh/team-guides/customer-feedback) — 接入反馈渠道，重复反馈自动归并；
+    6. [告警自动转为事项](https://mira.pro/docs/zh/team-guides/production-alerts) — 同一故障多次告警仅建一个事项，恢复后自动完成；
+    7. [发版前测试](https://mira.pro/docs/zh/team-guides/test-before-release) — 分别测试并记录本地通过、CI 通过与真机通过三项结果。
   </Step>
 </Steps>
 

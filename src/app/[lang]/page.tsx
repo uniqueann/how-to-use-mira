@@ -108,8 +108,8 @@ export default async function LangLandingPage({
                   <Zap className="size-3.5 shrink-0" />
                   <span className="truncate sm:whitespace-normal">
                     {isZh
-                      ? 'v0.0.937 更新雷达：对话旁直接编辑文档（批注入输入框）· 左侧栏默认 Plugins 与三分组浏览 · 定时任务直开结果且成功不入收件箱 · 精简投票卡片/「⋯」管理 · 多图方向键切换 · 手机端 4 项修复 →'
-                      : 'v0.0.937 Radar: Edit Docs Beside Chat · Default Sidebar Plugins & Grouped All · Scheduled Runs Direct Output Out of Inbox · Cleaner Poll Cards · Multi-Image Arrow Keys · 4 Mobile Fixes →'}
+                      ? 'v0.0.940 更新雷达：话题内直停助手（手机/桌面）· 决策卡片运行中立显 · Codex 全场景统一上下文 · 对话内直装缺省智能体 · 新增 Kimi K3.2 Flash（9 厂商 29 模型）· 10 项核心修复 →'
+                      : 'v0.0.940 Radar: Stop Assistant in Topic · Live Decision Cards · Unified Codex Context Window · Install Missing Agent in Chat · Kimi K3.2 Flash (9 Providers / 29 Models) · 10 Core Fixes →'}
                   </span>
                 </Link>
               </div>

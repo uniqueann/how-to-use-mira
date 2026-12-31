@@ -1,20 +1,20 @@
 ---
-title: What's New Radar (v0.0.859 → v0.0.937)
-description: "Plain-language changelog radar from the Mirasim → Mira rebrand (v0.0.859 / 863) through v0.0.937—covering v0.0.937 (6 new / 4 fixes: edit documents beside a conversation with comments flowing into the composer, Plugins in the left sidebar by default, Plugins › All grouped by Connectors / Skills / Mira plugins, scheduled runs opening straight to output and staying out of Inbox on success, cleaner poll cards with ⋯ controls, multi-image arrow keys, and 4 mobile/Android fixes), plus v0.0.936 / v0.0.935 / v0.0.931 / v0.0.930 / v0.0.928 / v0.0.924 / v0.0.923, with the 9-provider / 28-model catalog, pricing, and Gift Cards unchanged."
+title: What's New Radar (v0.0.859 → v0.0.940)
+description: "Plain-language changelog radar from the Mirasim → Mira rebrand (v0.0.859 / 863) through v0.0.940—covering v0.0.940 (1 new / 5 fixes: stop an assistant right from its topic on mobile/desktop, GitHub/GitLab stall fix, live decision cards, unified Codex Context window incl. Mira credit, open comments while picking a workspace or viewing images, and more reliable iOS sign-in), v0.0.939 (3 new / 5 fixes: install a missing agent in chat or let another assistant answer, see interrupted tasks on quit, rename tasks in any Inbox section, week-old archived tasks stay archived, right-column Files/Git, web text retention, notification jump, and mobile photo resume), plus v0.0.937 / v0.0.936 / v0.0.935 / v0.0.931 / v0.0.930 / v0.0.928 / v0.0.924 / v0.0.923; the 2026-12-29 model catalog expands to 9 providers / 29 models (adding Kimi K3.2 Flash at 0.127×), and official docs span 27 sidebar docs + 7 team-guides (34 total)."
 icon: Sparkles
-miraVersion: "0.0.937"
-updatedAt: "2026-12-29"
+miraVersion: "0.0.940"
+updatedAt: "2026-12-31"
 readingTime: 6 min
 level: reference
 ---
 
 <Callout type="info" title="Verified Against mira.pro/changelog">
-This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.937`) into practical workflow upgrades for developers.
+This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.940`) into practical workflow upgrades for developers.
 </Callout>
 
 ## 🎯 Objectives
 
-- Catch up on the major UI, Agent, and Git upgrades shipped through `v0.0.937`.
+- Catch up on the major UI, Agent, and Git upgrades shipped through `v0.0.940`.
 - Understand backward compatibility following the Dec 2026 **Mirasim -> Mira** rebrand.
 
 ## 📋 Prerequisites
@@ -25,7 +25,36 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.937`) into p
 
 <Steps>
   <Step>
-    ### `v0.0.937` (Current Stable · 2026-12-28): Edit Docs Beside Chat, Default Sidebar Plugins & Grouped All, Scheduled Runs Out of Inbox, Cleaner Poll Cards, Multi-Image Arrow Keys & 4 Mobile Fixes
+    ### `v0.0.940` (Current Stable · 2026-12-30): Stop Assistant in Topic, GitHub/GitLab Fix, Live Decision Cards, Unified Codex Context Window, Open Comments & Reliable iOS Sign-In
+
+    - **New (1 New)**:
+      - Stop an assistant right from its topic on mobile or desktop.
+    - **Fixed (5 Fixes, incl. expandable changelog items)**:
+      - Assistants no longer stall when using a connected GitHub or GitLab account;
+      - Cards that need your decision appear right away, even while work is still running;
+      - Codex uses one Context window setting everywhere, including with Mira credit;
+      - Comments stay open while you pick a workspace or view an image;
+      - iOS: your sign-in stays active more reliably with fewer unexpected sign-outs.
+    - **Official Baseline & Model Catalog Check (2026-12-31)**: No separate `v0.0.938` entry was published. Local `$HOME/.mirasim/bin/mirasim version`, [`mira.pro/install.md`](https://mira.pro/install.md), [`mira.pro/download`](https://mira.pro/download), and [`mira.pro/d/SHA256SUMS`](https://mira.pro/d/SHA256SUMS) all report **`0.0.940`**. On `2026-12-29`, [`mira.pro/models`](https://mira.pro/models) expanded from **9 providers / 28 models** to **9 providers / 29 models** (Claude 7 / OpenAI 7 / **Kimi 2** / Gemini 7 / GLM 1 / DeepSeek 1 / Grok 1 / Xiaomi MiMo 2 / MiniMax 1): **Kimi** adds **`Kimi K3.2 Flash`** (`0.127×`, **`0.15 / 0.6 / 0.003`** per 1M tokens for input / output / cache reads, matching `DeepSeek V4.1 Flash`), while `Kimi K3.1 Pro` (`1.65×`, `1 / 5 / 0.1`) and the other 27 models stay unchanged. Official docs total **34 pages**: **27 main sidebar docs** (chapters 01–25 + Zoom / Slack integrations) plus **7 "Teams Moving to Mira" sub-guides** (`/docs/team-guides/*`) under [`/docs/best-practices`](https://mira.pro/docs/best-practices). Plan pricing (Free `$0`, Personal Plus `$19/mo`, Space Plus from `$19/space/mo`, Cloud Space from `$49/mo`, Enterprise from `$30/seat/mo`), savings multiples (Claude `2×`, GPT promo `5×`), the Gemini 4 top banner (Ends Feb 1, 08:00 UTC; table still omits promo tag on Gemini), **11 native agents**, and Gift Card rules (full refund within 3 days of payment if unredeemed; auto-redeems to the buyer's account after 30 days) remain unchanged.
+  </Step>
+
+  <Step>
+    ### `v0.0.939` (2026-12-29): Install Missing Agent in Chat, Quit Interrupted Tasks, Rename Inbox Tasks & 5 Fixes
+
+    - **New (3 New)**:
+      - Install a missing agent right in the conversation, or let another assistant answer;
+      - See which tasks were interrupted when you quit Mirasim;
+      - Rename tasks in any section of your Inbox.
+    - **Fixed (5 Fixes, incl. expandable changelog items)**:
+      - Tasks you archived over a week ago stay archived after a restart;
+      - Files and Git stay in the right column however you open a conversation;
+      - Switch sections without losing text you typed on a web page;
+      - Assistant notifications open the message in the conversation you have open;
+      - Mobile: resume sending photos as soon as your phone reconnects.
+  </Step>
+
+  <Step>
+    ### `v0.0.937` (2026-12-28): Edit Docs Beside Chat, Default Sidebar Plugins & Grouped All, Scheduled Runs Out of Inbox, Cleaner Poll Cards, Multi-Image Arrow Keys & 4 Mobile Fixes
 
     - **New (6 New, incl. expandable changelog items)**:
       - Edit documents beside a conversation — comments flow straight into the composer;
@@ -339,6 +368,10 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.937`) into p
 
 ## ⚠️ Common Pitfalls
 
+- **Stopping an assistant in its topic, missing agents, or checking interrupted tasks on quit (`v0.0.939–v0.0.940+`)**: Upgrade to **`v0.0.940+`** to stop an assistant right from its topic on mobile or desktop, install a missing agent right in the conversation (or let another assistant answer), see which tasks were interrupted when you quit Mirasim, and rename tasks in any section of your Inbox.
+- **GitHub/GitLab stalls, delayed decision cards, mismatched Codex Context window, or auto-closing comments**: Upgrade to **`v0.0.940+`** — assistants no longer stall with a connected GitHub or GitLab account, decision cards appear right away while work is still running, Codex uses one Context window setting everywhere (including with Mira credit), and comments stay open while picking a workspace or viewing an image.
+- **Week-old archived tasks returning after restart, misplaced Files/Git column, lost web input, notification jump, iOS sign-outs, or interrupted mobile photo uploads**: Upgrade to **`v0.0.939–v0.0.940+`**, which fixes all of these.
+- **New low-cost model `Kimi K3.2 Flash` (`2026-12-29`)**: [`mira.pro/models`](https://mira.pro/models) now lists **9 providers / 29 models**, adding `Kimi K3.2 Flash` (`0.127×`, `0.15 / 0.6 / 0.003` per 1M tokens, matching `DeepSeek V4.1 Flash`).
 - **Successful scheduled runs no longer show up in Inbox**: Starting in **`v0.0.937`**, scheduled runs open straight to their output and **successful runs stay out of Inbox** by design to keep your Inbox focused—open the scheduled run directly to inspect its output.
 - **Finding side-by-side doc editing, grouped Plugins, poll controls & multi-image arrow keys**: Starting in **`v0.0.937`**, edit documents beside a conversation so comments flow straight into the composer; Plugins sits in the left sidebar by default with **`Plugins › All`** grouped by `Connectors`, `Skills`, and `Mira plugins`; vote directly on cleaner poll cards with Change vote and poll controls in `⋯`; and step through multi-image previews with the arrow keys.
 - **Android Accessibility typing crashes, stuttering mobile voice playback, Chinese PDFs without embedded fonts failing to render, or Android "Take photo / video" not opening the camera**: Upgrade to **`v0.0.937+`**, which fixes all four mobile issues.
@@ -379,7 +412,7 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.937`) into p
   docId="whats-new"
   lang="en"
   items={[
-    "Confirmed v0.0.937 is installed and noted side-by-side doc editing (comments into composer), default sidebar Plugins & Plugins › All grouping, scheduled runs direct output out of Inbox, cleaner poll cards / ⋯ controls, multi-image arrow keys, and 4 mobile fixes",
+    "Confirmed v0.0.940 is installed and noted v0.0.939–v0.0.940 topic stop, in-chat missing-agent install, unified Codex Context window (incl. Mira credit), 10 core fixes, Kimi K3.2 Flash (9 providers / 29 models), and 7 official team-guides",
     "Tested 80%–200% desktop UI scaling or right-bar pinning/reordering",
     "Tried paste-to-clone Git URLs or HTML preview element comments",
     "Understood why ~/.mirasim/ and mirasim CLI names remain compatible post-rebrand",

@@ -167,6 +167,19 @@ const ITEMS: ExplorerItem[] = [
     },
   },
   {
+    id: 'ui-v939-940-stop-topic-install-agent-quit-interrupted-rename-inbox',
+    category: 'shortcuts',
+    title: {
+      zh: '话题内直停助手（手机/桌面）、对话内安装缺失智能体或改由其他助手回复、退出查看被中断任务、收件箱各分组重命名与 29 模型目录',
+      en: 'Stop Assistant in Topic (Mobile/Desktop), Install Missing Agent in Chat, Quit Interrupted Tasks, Rename Inbox Tasks & 29-Model Catalog',
+    },
+    description: {
+      zh: 'v0.0.940：在手机或桌面端均可直接从话题中停止助手。v0.0.939：缺少智能体时，可直接在对话中安装或改由其他助手回复；退出 Mirasim 时可查看哪些任务被中断；收件箱的各个分组均支持重命名任务。2026-12-29 模型目录扩充至 9 厂商 29 个模型（Kimi 新增 Kimi K3.2 Flash，倍率 0.127×，0.15 / 0.6 / 0.003）。',
+      en: 'v0.0.940: Stop an assistant right from its topic on mobile or desktop. v0.0.939: Install a missing agent right in the conversation, or let another assistant answer; see which tasks were interrupted when you quit Mirasim; rename tasks in any section of your Inbox. The 2026-12-29 catalog expands to 9 providers / 29 models (adding Kimi K3.2 Flash at 0.127×, 0.15 / 0.6 / 0.003).',
+    },
+    badge: { zh: 'v0.0.939–940', en: 'v0.0.939–940' },
+  },
+  {
     id: 'ui-v937-side-doc-edit-plugins-all-schedule-polls-arrows',
     category: 'shortcuts',
     title: {
@@ -399,6 +412,20 @@ const ITEMS: ExplorerItem[] = [
       en: 'Probe host connectivity to relay edge and verify Linux bubblewrap/socat/setpriv.',
     },
     commands: ['mirasim ui-cli egress', 'which bwrap socat setpriv'],
+  },
+  {
+    id: 'diag-v939-940-github-decision-codex-comments-ios-archive-rightcol-web-notif-mobile-fixes',
+    category: 'privacy',
+    title: {
+      zh: 'GitHub/GitLab 不卡住、决策卡片运行中立显、Codex 统一上下文窗口、评论区保持打开、iOS 登录稳定、超一周归档、文件/Git 栏固定右侧、网页输入保留、助手通知定位与手机重连发图（10 项修复）',
+      en: 'GitHub/GitLab Stall, Live Decision Cards, Unified Codex Context Window, Open Comments, iOS Sign-In, Week-Old Archive, Right-Column Files/Git, Web Text Retention, Notification Jump & Mobile Photo Resume (10 Fixes)',
+    },
+    description: {
+      zh: 'v0.0.940 修复：助手在使用已连接的 GitHub 或 GitLab 账号时不再卡住；需要你决定的卡片会在任务仍在运行时立即显示，不再等待结束；Codex 在所有场景下使用统一的上下文窗口设置，包括使用 Mira 额度时；选择工作区或查看图片时，评论区会保持打开，不再自动关闭；iOS 上登录状态更稳定，不再频繁意外退出登录。v0.0.939 修复：重启后，归档超过一周的任务会保持归档状态，不再恢复显示；无论以何种方式打开对话，文件和 Git 栏都会保留在右侧；切换界面区域时，网页上已输入的内容会保留，不再丢失；点击助手通知会打开当前对话中的对应消息；手机端重连后可继续发送图片，不再中断。',
+      en: 'v0.0.940 fixes: Assistants no longer stall when using a connected GitHub or GitLab account; cards that need your decision appear right away, even while work is still running; Codex uses one Context window setting everywhere, including with Mira credit; comments stay open while you pick a workspace or view an image; iOS: your sign-in stays active more reliably with fewer unexpected sign-outs. v0.0.939 fixes: Tasks you archived over a week ago stay archived after a restart; Files and Git stay in the right column however you open a conversation; switch sections without losing text you typed on a web page; assistant notifications open the message in the conversation you have open; Mobile: resume sending photos as soon as your phone reconnects.',
+    },
+    commands: ['mirasim version', 'mirasim doctor'],
+    badge: { zh: 'v0.0.939–940', en: 'v0.0.939–940' },
   },
   {
     id: 'diag-v937-mobile-android-accessibility-voice-pdf-camera-fixes',
