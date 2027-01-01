@@ -108,8 +108,8 @@ export default async function LangLandingPage({
                   <Zap className="size-3.5 shrink-0" />
                   <span className="truncate sm:whitespace-normal">
                     {isZh
-                      ? 'v0.0.940 更新雷达：话题内直停助手（手机/桌面）· 决策卡片运行中立显 · Codex 全场景统一上下文 · 对话内直装缺省智能体 · 新增 Kimi K3.2 Flash（9 厂商 29 模型）· 10 项核心修复 →'
-                      : 'v0.0.940 Radar: Stop Assistant in Topic · Live Decision Cards · Unified Codex Context Window · Install Missing Agent in Chat · Kimi K3.2 Flash (9 Providers / 29 Models) · 10 Core Fixes →'}
+                      ? 'v0.1.2 更新雷达：智能体用量耗尽自动切换续跑 · 跨设备同步切换模型 · 消息自定义视图与表格拖选统计 · 文档「Handle now」评论处理 · 手机同步工作区分组与底栏常用应用 · 11 项核心修复 →'
+                      : 'v0.1.2 Radar: Auto-Switch Agent When Usage Runs Out · Cross-Device Model Sync · Custom Message Views & Table Cell Stats · Document “Handle now” Comments · Mobile Workspace Sections & Bottom Bar · 11 Core Fixes →'}
                   </span>
                 </Link>
               </div>

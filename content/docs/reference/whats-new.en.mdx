@@ -1,20 +1,20 @@
 ---
-title: What's New Radar (v0.0.859 → v0.0.940)
-description: "Plain-language changelog radar from the Mirasim → Mira rebrand (v0.0.859 / 863) through v0.0.940—covering v0.0.940 (1 new / 5 fixes: stop an assistant right from its topic on mobile/desktop, GitHub/GitLab stall fix, live decision cards, unified Codex Context window incl. Mira credit, open comments while picking a workspace or viewing images, and more reliable iOS sign-in), v0.0.939 (3 new / 5 fixes: install a missing agent in chat or let another assistant answer, see interrupted tasks on quit, rename tasks in any Inbox section, week-old archived tasks stay archived, right-column Files/Git, web text retention, notification jump, and mobile photo resume), plus v0.0.937 / v0.0.936 / v0.0.935 / v0.0.931 / v0.0.930 / v0.0.928 / v0.0.924 / v0.0.923; the 2026-12-29 model catalog expands to 9 providers / 29 models (adding Kimi K3.2 Flash at 0.127×), and official docs span 27 sidebar docs + 7 team-guides (34 total)."
+title: What's New Radar (v0.0.859 → v0.1.2)
+description: "Plain-language changelog radar from the Mirasim → Mira rebrand (v0.0.859 / 863) through v0.1.2—covering v0.1.2 (2026-12-31, 5 new / 2 fixes: custom views in Messages, table cell sum/average/count, document “Handle now” comments and new-session/fast-return, Inbox pane divider resize, tabs staying open on archive/delete, and photo close leaving floating chat open), v0.1.1 (2026-12-31, 9 new / 9 fixes: auto-switch agent when usage runs out, cross-device model sync, taller composer formatting bar/spellcheck/context-first right-click menus, followed & ongoing threads, mobile workspace sections & bottom bar, plus macOS Documents/Desktop freeze, Antigravity Google sign-in, auto-resume previews/downloads, instant session links, scheduled git pulls, Grok/Pi dedup, mobile group chats, and Android copy fixes), and v0.0.940–v0.0.923; models verified 2026-12-31 (9 providers / 29 models unchanged) and 34 official docs (27 sidebar + 7 team-guides)."
 icon: Sparkles
-miraVersion: "0.0.940"
-updatedAt: "2026-12-31"
+miraVersion: "0.1.2"
+updatedAt: "2027-01-01"
 readingTime: 6 min
 level: reference
 ---
 
 <Callout type="info" title="Verified Against mira.pro/changelog">
-This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.940`) into practical workflow upgrades for developers.
+This radar distills two weeks of rapid releases (`v0.0.859 → v0.1.2`) into practical workflow upgrades for developers.
 </Callout>
 
 ## 🎯 Objectives
 
-- Catch up on the major UI, Agent, and Git upgrades shipped through `v0.0.940`.
+- Catch up on the major UI, Agent, and Git upgrades shipped through `v0.1.2`.
 - Understand backward compatibility following the Dec 2026 **Mirasim -> Mira** rebrand.
 
 ## 📋 Prerequisites
@@ -25,7 +25,47 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.940`) into p
 
 <Steps>
   <Step>
-    ### `v0.0.940` (Current Stable · 2026-12-30): Stop Assistant in Topic, GitHub/GitLab Fix, Live Decision Cards, Unified Codex Context Window, Open Comments & Reliable iOS Sign-In
+    ### `v0.1.2` (Current Stable · 2026-12-31): Custom Message Views, Table Cell Stats, Document “Handle now” Comments, Inbox Pane Resize & 2 Tab/Window Fixes
+
+    - **New (5 New, incl. expandable changelog items)**:
+      - Create custom views in Messages to filter by sender, unread status, and more;
+      - Drag across table cells to see their sum, average, and count;
+      - Choose “Handle now” to let an agent work on comments while you stay in the document;
+      - Open comments in a new session or return to the original one faster;
+      - Drag the divider to resize the panes in your Inbox.
+    - **Fixed (2 Fixes)**:
+      - Other tabs now stay open when you archive or delete a session;
+      - Closing a photo now leaves the floating chat window open instead of closing it.
+    - **Official Baseline & Unchanged Check (2027-01-01)**: No standalone `v0.1.0` entry was published; `v0.1.1` and `v0.1.2` both shipped on `2026-12-31`. Local `$HOME/.mirasim/bin/mirasim version`, [`mira.pro/install.md`](https://mira.pro/install.md), [`mira.pro/download`](https://mira.pro/download), and [`mira.pro/d/SHA256SUMS`](https://mira.pro/d/SHA256SUMS) all report **`0.1.2`**. [`mira.pro/models`](https://mira.pro/models) refreshed its updated date to `2026-12-31`, while remaining **9 providers / 29 models** with unchanged names, burn multipliers, and unit prices. Plan pricing (Free `$0`, Personal Plus `$19/mo`, Space Plus from `$19/space/mo`, Cloud Space from `$49/mo`, Enterprise from `$30/seat/mo`), savings multiples (Claude `2×`, GPT promo `5×`), the Gemini 4 top banner (Ends Feb 1, 08:00 UTC; table still omits promo tag on Gemini), **11 native agents**, **35 Live Data platforms**, Gift Card rules (full refund within 3 days of payment if unredeemed; auto-redeems to the buyer's account after 30 days), and official docs (**34 pages**: 27 main sidebar + 7 `team-guides`) remain unchanged.
+  </Step>
+
+  <Step>
+    ### `v0.1.1` (2026-12-31): Auto-Switch Agent on Usage Exhaustion, Cross-Device Model Sync, Composer/Menu/Thread/Mobile Upgrades & 9 Fixes
+
+    - **New (9 New, incl. expandable changelog items)**:
+      - When one agent's usage runs out, Mira switches to another and continues your work (**distinction**: this is agent-level task continuity/handoff, not silent cross-source billing fallback across Own Subscriptions, BYO API Keys, and Mira Credits);
+      - Change the model on another device and your computer follows;
+      - Drag the top edge of the composer to make it taller and reveal formatting options;
+      - Right-click a misspelled word in the composer to fix it;
+      - Right-click menus lead with actions for what you clicked and hide inapplicable options;
+      - Followed threads with new replies now appear under All in your chat list;
+      - Threads with ongoing replies move up to the newest spot in their channel;
+      - Your phone shows the same workspace sections as your computer and lets you edit them;
+      - Put your favorite apps in your phone's bottom bar.
+    - **Fixed (9 Fixes, incl. expandable changelog items)**:
+      - macOS: your first message no longer freezes Mira when projects are in Documents or Desktop;
+      - Adding an Antigravity account opens Google sign-in again;
+      - File previews and downloads resume automatically after a dropped connection;
+      - Session links open their pane right away;
+      - Scheduled git pulls no longer pause to ask about deleted files;
+      - Grok: messages with images no longer appear twice;
+      - Pi: replies no longer repeat the model's thinking;
+      - Group chats on your phone open at the latest message;
+      - Copy buttons work on Android phones instead of doing nothing.
+  </Step>
+
+  <Step>
+    ### `v0.0.940` (2026-12-30): Stop Assistant in Topic, GitHub/GitLab Fix, Live Decision Cards, Unified Codex Context Window, Open Comments & Reliable iOS Sign-In
 
     - **New (1 New)**:
       - Stop an assistant right from its topic on mobile or desktop.
@@ -368,6 +408,9 @@ This radar distills two weeks of rapid releases (`v0.0.859 → v0.0.940`) into p
 
 ## ⚠️ Common Pitfalls
 
+- **Distinguishing `v0.1.1` agent auto-switch from cross-source billing fallback**: When one agent's usage runs out, `v0.1.1` switches to another agent to continue your work—that is **agent-level task continuity**, distinct from the strict **no-auto-fallback rule across Own Subscriptions, BYO API Keys, and Mira Credits**.
+- **Custom message views, table cell stats, document “Handle now” comments & Inbox pane resize (`v0.1.2+`)**: Upgrade to **`v0.1.2+`** to filter Messages with custom views, drag across table cells for sum/average/count, choose “Handle now” to work on comments while staying in the document (or open comments in a new session / return faster), drag the Inbox divider to resize panes, keep other tabs open when archiving or deleting a session, and leave the floating chat window open when closing a photo.
+- **macOS Documents/Desktop freeze, Antigravity Google sign-in, dropped-connection resume, scheduled git pull prompts & Grok/Pi dedup (`v0.1.1+`)**: All 9 fixes landed in **`v0.1.1+`**, alongside cross-device model sync, taller composer formatting options, right-click spellcheck & context-first menus, followed threads in All & active threads moving up, mobile workspace section editing & bottom-bar favorite apps, mobile group chats opening at latest message, and working Android copy buttons.
 - **Stopping an assistant in its topic, missing agents, or checking interrupted tasks on quit (`v0.0.939–v0.0.940+`)**: Upgrade to **`v0.0.940+`** to stop an assistant right from its topic on mobile or desktop, install a missing agent right in the conversation (or let another assistant answer), see which tasks were interrupted when you quit Mirasim, and rename tasks in any section of your Inbox.
 - **GitHub/GitLab stalls, delayed decision cards, mismatched Codex Context window, or auto-closing comments**: Upgrade to **`v0.0.940+`** — assistants no longer stall with a connected GitHub or GitLab account, decision cards appear right away while work is still running, Codex uses one Context window setting everywhere (including with Mira credit), and comments stay open while picking a workspace or viewing an image.
 - **Week-old archived tasks returning after restart, misplaced Files/Git column, lost web input, notification jump, iOS sign-outs, or interrupted mobile photo uploads**: Upgrade to **`v0.0.939–v0.0.940+`**, which fixes all of these.

@@ -2,8 +2,8 @@
 title: /goal Orchestration & Cron Automations
 description: Run controlled 4-stage /goal task graphs (Align, Confirm, Task Graph, Evidence Acceptance), navigate Windows Goal limitations, and automate workflows with >=10-minute Cron prompts and zero-token command jobs.
 icon: Workflow
-miraVersion: "0.0.940"
-updatedAt: "2026-12-31"
+miraVersion: "0.1.2"
+updatedAt: "2027-01-01"
 readingTime: 7 min
 level: daily
 ---
@@ -40,7 +40,7 @@ The `/goal` visual task graph is currently unsupported on native Windows clients
   <Step>
     ### Cron Prompts vs Zero-Token `--command` Jobs
 
-    In `v0.0.913`, **Desktop Automations is redesigned with sidebar filters, grouped lists, and split details**; and starting in **`v0.0.937`**, **open scheduled runs straight to their output — successful ones stay out of Inbox**:
+    In `v0.0.913`, **Desktop Automations is redesigned with sidebar filters, grouped lists, and split details**; and starting in **`v0.0.937`**, **open scheduled runs straight to their output — successful ones stay out of Inbox**; and in **`v0.1.1`**, **scheduled git pulls no longer pause to ask about deleted files**:
 
     ```bash
     # 1. Agent cron (reuses one session, >=10m cadence)
@@ -77,6 +77,7 @@ The `/goal` visual task graph is currently unsupported on native Windows clients
 
 ## ⚠️ Common Pitfalls
 
+- **Scheduled git pulls pausing on deleted files (`v0.1.1+`)**: Upgrade to **`v0.1.1+`** — scheduled git pulls no longer pause to ask about deleted files.
 - **Successful scheduled runs missing from Inbox**: Starting in **`v0.0.937`**, scheduled runs **open straight to their output and successful ones stay out of Inbox** to reduce Inbox noise—open the scheduled run directly from Automations to inspect its result.
 - **Spending LLM tokens on deterministic checks**: Use `--command` for `git fetch`, `npm audit`, or disk alerts.
 - **Unbounded session clutter**: Pass `--reuse-session` on recurring prompts instead of spawning dozens of one-off threads.

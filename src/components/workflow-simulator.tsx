@@ -9,6 +9,7 @@ import {
   MessageSquarePlus,
   RefreshCw,
   RotateCcw,
+  Smartphone,
   Terminal,
   Trash2,
 } from 'lucide-react';
@@ -17,7 +18,7 @@ export interface WorkflowSimulatorProps {
   lang?: 'zh' | 'en';
 }
 
-type SimAction = 'steer' | 'switch-agent' | 'fork' | 'rewind' | 'dirty-worktree';
+type SimAction = 'steer' | 'switch-agent' | 'device-sync' | 'fork' | 'rewind' | 'dirty-worktree';
 
 interface SessionRow {
   key: string;
@@ -90,13 +91,22 @@ export function WorkflowSimulator({ lang }: WorkflowSimulatorProps) {
       cmd: `mirasim ui-cli queue steer --session ${active.key} --ref q_01`,
     },
     'switch-agent': {
-      zhTitle: '对话中途切换 Agent 与备用模型',
-      enTitle: 'Mid-Session Agent Switch & Backup Model',
+      zhTitle: '对话中途切换、备用模型与用量耗尽自动续跑（v0.1.1+）',
+      enTitle: 'Mid-Session Swap, Backup Models & Auto-Handoff on Cap (v0.1.1+)',
       zhDesc:
-        '同一条会话支持随时把主力模型从 Pi/Codex 切到 Claude Code（保留前序对话上下文摘要），并在 Settings > Agents 为每个 Agent 配好备用模型防主路线抖动。',
+        '同一条会话可随时手动切换 Agent 并保留前序上下文摘要，也在 Settings > Agents 配备用模型（v0.0.889）。自 v0.1.1 起，单个智能体用量耗尽时，Mira 可自动切换至其他智能体继续当前任务。注意口径区分：该能力属于智能体层任务接力续跑，并不改变「自有订阅 / BYO Key / Mira Credits 三大计费来源互不自动回落扣款」的红线。',
       enDesc:
-        'Switch agents mid-conversation (carrying prior turns) and configure a per-agent backup model including locally signed-in accounts (v0.0.889).',
+        'Swap agents mid-conversation (carrying prior turns) and assign per-agent backup models in Settings > Agents (v0.0.889). Since v0.1.1, when one agent’s usage runs out, Mira switches to another and continues your work. Note: this is agent-level task continuity and does NOT change the strict no-auto-fallback rule across Own Subscriptions, BYO Keys, and Mira Credits.',
       cmd: `mirasim ui-cli prompt --session ${active.key} --agent claude --text "continue with stricter TS types"`,
+    },
+    'device-sync': {
+      zhTitle: '跨设备同步切换模型（v0.1.1+）',
+      enTitle: 'Cross-Device Model Sync (v0.1.1+)',
+      zhDesc:
+        '自 v0.1.1 起，在手机、平板或其他设备切换模型后，你的电脑端会同步切换至相同模型，保持多端协作上下文一致。可在终端用 catalog --refresh 核对当前可用模型与思考强度档位。',
+      enDesc:
+        'Since v0.1.1, change the model on your phone, tablet, or another device and your computer automatically follows—keeping multi-device sessions aligned. Inspect live models and effort rungs via catalog --refresh.',
+      cmd: `mirasim ui-cli catalog --agent ${active.agent === 'Claude Code' ? 'claude' : active.agent === 'Codex' ? 'codex' : 'pi'} --refresh`,
     },
     fork: {
       zhTitle: '任意轮分叉（Fork Tree 树形对比）',
@@ -219,7 +229,19 @@ export function WorkflowSimulator({ lang }: WorkflowSimulatorProps) {
               }`}
             >
               <RefreshCw className="size-3.5" />
-              <span>{isZh ? '中途切 Agent' : 'Switch Agent'}</span>
+              <span>{isZh ? '中途切 Agent / 自动续跑' : 'Switch / Auto-Handoff'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setAction('device-sync')}
+              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                action === 'device-sync'
+                  ? 'border-fd-primary bg-fd-primary/15 text-fd-primary'
+                  : 'border-fd-border bg-fd-muted/50 text-fd-muted-foreground hover:text-fd-foreground'
+              }`}
+            >
+              <Smartphone className="size-3.5" />
+              <span>{isZh ? '跨设备同步' : 'Device Sync'}</span>
             </button>
             <button
               type="button"

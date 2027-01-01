@@ -2,13 +2,13 @@
 title: Install Everywhere & Migrate from Orca / Conductor
 description: Verified macOS, Windows, Linux, and headless install.sh setups with SHA-256 checksums, onboarding credit rewards, and lossless migration from Orca, Conductor, T3 Code, OpenCode, and CC Switch.
 icon: Download
-miraVersion: "0.0.940"
-updatedAt: "2026-12-31"
+miraVersion: "0.1.2"
+updatedAt: "2027-01-01"
 readingTime: 8 min
 level: beginner
 ---
 
-<Callout type="info" title="Verified Against mira.pro/install.md (v0.0.940)">
+<Callout type="info" title="Verified Against mira.pro/install.md (v0.1.2)">
 Every official installer path redirects to the active stable binary and can be checked against `https://mira.pro/d/SHA256SUMS`. Coding agents can also install autonomously using `https://mira.pro/install.md`.
 </Callout>
 
@@ -76,6 +76,7 @@ Every official installer path redirects to the active stable binary and can be c
 
 ## ⚠️ Common Pitfalls
 
+- **macOS Documents/Desktop first-message freeze, Antigravity Google sign-in, or interrupted previews/downloads (`v0.1.1 – v0.1.2+`)**: Upgrade to **`v0.1.2+`** (local `mirasim version`, `install.md`, `download`, and `SHA256SUMS` all report `0.1.2`, with `v0.1.1` and `v0.1.2` both shipped on `2026-12-31`) — fixes macOS freezes when projects are in Documents or Desktop, adding an Antigravity account reopening Google sign-in, and file previews/downloads auto-resuming after a dropped connection.
 - **Missing agent in chat, interrupted tasks on quit, or unexpected iOS sign-outs (`v0.0.939–v0.0.940+`)**: Upgrade to **`v0.0.940+`** (local `mirasim version`, `install.md`, and `SHA256SUMS` all report `0.0.940`) — install a missing agent right in the conversation or let another assistant answer, see which tasks were interrupted when you quit Mirasim, and enjoy more reliable iOS sign-in with fewer unexpected sign-outs.
 - **Repeated macOS folder access prompts on launch, sign-in checkbox, or closed space sign-in tab**: Upgrade to **`v0.0.935–v0.0.936+`** — macOS no longer triggers repeated folder access prompts on launch, sign-in works with one click (no checkbox to tick first), and clicking **“Open again”** reopens a space account's sign-in page on your computer.
 - **Windows first install closing by itself or Linux AppImage not reopening after update**: Upgrade to `v0.0.919+`, which fixes both Windows first installs closing by themselves and Linux AppImages reopening automatically after an update.

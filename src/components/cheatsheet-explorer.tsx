@@ -167,6 +167,19 @@ const ITEMS: ExplorerItem[] = [
     },
   },
   {
+    id: 'ui-v011-012-custom-views-table-stats-handle-now-auto-switch-sync-composer-mobile',
+    category: 'shortcuts',
+    title: {
+      zh: '消息自定义视图、表格拖选统计、文档「Handle now」评论处理与收件箱拖宽；智能体用量耗尽自动切换续跑、跨设备模型同步、输入框拉高格式工具/拼写纠错/精简右键菜单、关注话题入「全部」与置顶及手机工作区分组/底栏常用应用',
+      en: 'Custom Message Views, Table Cell Stats, Document “Handle now” Comments & Inbox Pane Resize; Usage-Exhausted Agent Auto-Switch, Cross-Device Model Sync, Taller Composer/Spellcheck/Context Menus, Followed & Active Threads, Mobile Workspace Sections & Bottom Bar',
+    },
+    description: {
+      zh: 'v0.1.2 新增（5 项）：消息支持自定义视图（可按发送者、未读状态等条件筛选）；拖选表格单元格即可查看求和、平均值与计数；在文档中选择「Handle now」，可留在当前页面让智能体处理评论；支持在新会话中打开评论，或快速返回原会话；拖动分隔线即可调整收件箱窗格的宽度。v0.1.1 新增（9 项）：单个智能体用量耗尽时，Mira 可自动切换至其他智能体继续当前任务（注：属智能体层任务续跑，并非自有订阅/BYO Key/Mira Credits 三大计费来源互不自动回落红线下的跨源扣款）；在其他设备切换模型后，你的电脑会同步切换；拖动输入框上边缘可调高输入区域，空间足够时将显示格式工具；在输入框中右键点击拼写错误的单词即可直接更正；右键菜单优先显示与点击内容相关的操作，并隐藏不适用选项；已关注的话题有新回复时，会显示在聊天列表的「全部」中；仍有新回复的话题会自动移至频道的最新位置；手机端可查看与你的电脑一致的工作区分组，并支持直接编辑；手机端可将常用应用添加至底部栏。',
+      en: 'v0.1.2 New (5): Create custom views in Messages to filter by sender, unread status, and more; drag across table cells to see their sum, average, and count; choose “Handle now” to let an agent work on comments while you stay in the document; open comments in a new session or return to the original one faster; drag the divider to resize the panes in your Inbox. v0.1.1 New (9): When one agent’s usage runs out, Mira switches to another and continues your work (agent-level task continuity, distinct from the strict no-auto-fallback rule across Own Subscriptions, BYO API Keys, and Mira Credits); change the model on another device and your computer follows; drag the top edge of the composer to make it taller and reveal formatting options; right-click a misspelled word in the composer to fix it; right-click menus lead with actions for what you clicked and hide inapplicable options; followed threads with new replies now appear under All in your chat list; threads with ongoing replies move up to the newest spot in their channel; your phone shows the same workspace sections as your computer and lets you edit them; put your favorite apps in your phone’s bottom bar.',
+    },
+    badge: { zh: 'v0.1.1–0.1.2', en: 'v0.1.1–0.1.2' },
+  },
+  {
     id: 'ui-v939-940-stop-topic-install-agent-quit-interrupted-rename-inbox',
     category: 'shortcuts',
     title: {
@@ -412,6 +425,20 @@ const ITEMS: ExplorerItem[] = [
       en: 'Probe host connectivity to relay edge and verify Linux bubblewrap/socat/setpriv.',
     },
     commands: ['mirasim ui-cli egress', 'which bwrap socat setpriv'],
+  },
+  {
+    id: 'diag-v011-012-tabs-floating-chat-macos-docs-antigravity-resume-gitpull-grok-pi-mobile-fixes',
+    category: 'privacy',
+    title: {
+      zh: '归档/删除保留其他标签、关照不连带关悬浮窗、macOS 文稿/桌面发首条不卡死、Antigravity Google 登录、断网续传、会话链接直开、定时拉取不暂停、Grok 图片/Pi 思考去重、手机群聊直达最新与 Android 复制修复（11 项修复）',
+      en: 'Other Tabs Stay Open, Photo Keeps Floating Chat Open, macOS Documents/Desktop Freeze, Antigravity Google Sign-In, Auto-Resume Preview/Downloads, Instant Session Links, Scheduled Git Pulls, Grok/Pi Dedup, Mobile Group Chats & Android Copy (11 Fixes)',
+    },
+    description: {
+      zh: 'v0.1.2 修复（2 项）：归档或删除会话时，其他标签页会保持打开，不再被一并关闭；关闭照片时仅关闭照片本身，不再连带关闭悬浮聊天窗口。v0.1.1 修复（9 项）：macOS 上项目位于「文稿」或「桌面」时，发送首条消息不再导致 Mira 卡死；添加 Antigravity 账号时可正常打开 Google 登录，不再无响应；网络连接中断后恢复时，文件预览和下载会自动继续，不再需要重新开始；点击会话链接可立即打开对应窗格，不再延迟；定时拉取代码不再因已删除的文件而暂停询问；Grok 中带图片的消息不再重复显示；Pi 的回复不再重复输出模型的思考过程；手机端打开群聊时会直接定位到最新消息；Android 手机端的复制按钮可正常使用，不再点击无效。',
+      en: 'v0.1.2 fixes (2): Other tabs now stay open when you archive or delete a session; closing a photo now leaves the floating chat window open instead of closing it. v0.1.1 fixes (9): macOS: your first message no longer freezes Mira when projects are in Documents or Desktop; adding an Antigravity account opens Google sign-in again; file previews and downloads resume automatically after a dropped connection; session links open their pane right away; scheduled git pulls no longer pause to ask about deleted files; Grok: messages with images no longer appear twice; Pi: replies no longer repeat the model’s thinking; group chats on your phone open at the latest message; copy buttons work on Android phones instead of doing nothing.',
+    },
+    commands: ['mirasim version', 'mirasim doctor'],
+    badge: { zh: 'v0.1.1–0.1.2', en: 'v0.1.1–0.1.2' },
   },
   {
     id: 'diag-v939-940-github-decision-codex-comments-ios-archive-rightcol-web-notif-mobile-fixes',

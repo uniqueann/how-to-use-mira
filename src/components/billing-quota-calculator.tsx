@@ -32,8 +32,8 @@ const MODEL_TIERS: TierMeta[] = [
     zhLabel: 'Claude Opus / Sonnet (2×)',
     enLabel: 'Claude Opus / Sonnet (2x)',
     multiplier: 2,
-    zhNote: '日常代码主力，竞价相对官方约 2× 用量（2026-12-29 价目表倍率示例：Opus 5.6/5.5 为 2.5×、Sonnet 5.6/5.5 为 1.25×）',
-    enNote: 'Core coding tier (~2x usage vs official API; 2026-12-29 pricing table burn multipliers: Opus 5.6/5.5 2.5x, Sonnet 5.6/5.5 1.25x)',
+    zhNote: '日常代码主力，竞价相对官方约 2× 用量（2026-12-31 复核价目表倍率示例：Opus 5.6/5.5 为 2.5×、Sonnet 5.6/5.5 为 1.25×）',
+    enNote: 'Core coding tier (~2x usage vs official API; 2026-12-31 verified models table burn multipliers: Opus 5.6/5.5 2.5x, Sonnet 5.6/5.5 1.25x)',
   },
   {
     id: 'gpt-5x',
@@ -48,8 +48,8 @@ const MODEL_TIERS: TierMeta[] = [
     zhLabel: 'Gemini 4 限时 (2×)',
     enLabel: 'Gemini 4 Promo (2x)',
     multiplier: 2,
-    zhNote: '顶栏限时活动标注同等额度 2×（至 2 月 1 日 08:00 UTC）；2026-12-29 价目表内 Gemini 分组未标限时，请以 mira.pro/models 实时扣费为准',
-    enNote: 'Top banner advertises 2x usage through Feb 1, 08:00 UTC; the 2026-12-29 models table lists Gemini without a promo tag—verify live rates on mira.pro/models',
+    zhNote: '顶栏限时活动标注同等额度 2×（至 2 月 1 日 08:00 UTC）；2026-12-31 复核价目表内 Gemini 分组未标限时，请以 mira.pro/models 实时扣费为准',
+    enNote: 'Top banner advertises 2x usage through Feb 1, 08:00 UTC; the 2026-12-31 verified models table lists Gemini without a promo tag—verify live rates on mira.pro/models',
   },
   {
     id: 'mixed',
@@ -177,8 +177,8 @@ export function BillingQuotaCalculator({ lang }: BillingQuotaCalculatorProps) {
             </p>
             <p className="mt-1 text-[11px] leading-relaxed text-fd-muted-foreground">
               {isZh
-                ? '口径提示：本测算器按「相对官方 API 用量倍数（2×–5×，越高越省）」估算；2026-12-29 起 mira.pro/models 涵盖 9 厂商 29 个模型并显示「倍率 ×」列（按约 95% 缓存每 1000 万 Token 扣减额度，如 Opus 5.6/5.5 为 2.5×、Sonnet 5.6/5.5 为 1.25×、GPT-6.2/6.3 Astra 为 2×、MiMo V2.6 Pro 为 0.143×、Kimi K3.2 Flash 为 0.127×，数值越大扣费越快）。'
-                : 'Note: This calculator uses effective usage vs. official API rates (2x–5x, higher = cheaper). As of 2026-12-29, mira.pro/models covers 9 providers / 29 models with a "Multiplier ×" burn column (credits per 10M tokens at ~95% cache reads: Opus 5.6/5.5 2.5x, Sonnet 5.6/5.5 1.25x, GPT-6.2/6.3 Astra 2x, MiMo V2.6 Pro 0.143x, Kimi K3.2 Flash 0.127x; higher = faster spend).'}
+                ? '口径提示：本测算器按「相对官方 API 用量倍数（2×–5×，越高越省）」估算；2026-12-31 复核 mira.pro/models 仍为 9 厂商 29 个模型并显示「倍率 ×」列（按约 95% 缓存每 1000 万 Token 扣减额度，如 Opus 5.6/5.5 为 2.5×、Sonnet 5.6/5.5 为 1.25×、GPT-6.2/6.3 Astra 为 2×、MiMo V2.6 Pro 为 0.143×、Kimi K3.2 Flash 为 0.127×，数值越大扣费越快，倍率与单价自 2026-12-29 起无变动）。'
+                : 'Note: This calculator uses effective usage vs. official API rates (2x–5x, higher = cheaper). As verified on 2026-12-31, mira.pro/models remains at 9 providers / 29 models with a "Multiplier ×" burn column (credits per 10M tokens at ~95% cache reads: Opus 5.6/5.5 2.5x, Sonnet 5.6/5.5 1.25x, GPT-6.2/6.3 Astra 2x, MiMo V2.6 Pro 0.143x, Kimi K3.2 Flash 0.127x; higher = faster spend, rates unchanged since 2026-12-29).'}
             </p>
           </div>
 
@@ -287,8 +287,8 @@ export function BillingQuotaCalculator({ lang }: BillingQuotaCalculatorProps) {
                     : 'Hard Rule: Billing sources NEVER auto-fallback across each other!'}
                 </strong>{' '}
                 {isZh
-                  ? '自有订阅触限只会等待或在同一订阅池内换号，不会自动切去扣你的 BYO API Key 或 Mira Credits；需按会话手动切换 route（own / platform）。'
-                  : 'Rate-limited own subscriptions wait or rotate within your own pool—they will not silently drain BYO API Keys or Mira Credits. Switch route explicitly per session.'}
+                  ? '自有订阅触限只会等待或在同一订阅池内换号，不会自动切去扣你的 BYO API Key 或 Mira Credits；需按会话手动切换 route（own / platform）。（注：v0.1.1 起「单个智能体用量耗尽时自动切换至其他智能体继续当前任务」属于智能体层任务接力续跑，而非三大计费来源之间的静默回落扣款。）'
+                  : 'Rate-limited own subscriptions wait or rotate within your own pool—they will not silently drain BYO API Keys or Mira Credits. Switch route explicitly per session. (Note: v0.1.1 auto-switching to another agent when one agent’s usage runs out is agent-level task continuity, not silent cross-source billing fallback.)'}
               </div>
             </div>
           </div>

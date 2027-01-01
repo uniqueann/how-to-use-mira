@@ -2,14 +2,14 @@
 title: CLI & Shortcut Cheat Sheet + FAQ
 description: Filter every mirasim and ui-cli command, macOS/Windows-Linux shortcuts, local telemetry opt-out switches, and troubleshooting FAQs covering no-fallback billing, Mira Bot engine limits, dirty worktrees, Windows Goal/sandbox limits, and Linux bubblewrap.
 icon: Terminal
-miraVersion: "0.0.940"
-updatedAt: "2026-12-31"
+miraVersion: "0.1.2"
+updatedAt: "2027-01-01"
 readingTime: 8 min
 level: reference
 ---
 
-<Callout type="info" title="Instant Search Across Verified v0.0.940 Commands">
-Use the interactive explorer below to filter verified `mirasim` (official baseline and local host CLI `v0.0.940`) and `ui-cli` commands, keyboard shortcuts, and privacy toggles with one-click copy.
+<Callout type="info" title="Instant Search Across Verified v0.1.2 Commands">
+Use the interactive explorer below to filter verified `mirasim` (official baseline and local host CLI `v0.1.2`) and `ui-cli` commands, keyboard shortcuts, and privacy toggles with one-click copy.
 </Callout>
 
 ## 🎯 Objectives
@@ -24,7 +24,7 @@ Use the interactive explorer below to filter verified `mirasim` (official baseli
 ## 🩺 High-Frequency Pitfalls & FAQ
 
 ### 1. Why doesn't a rate-limited Claude account fall back to my Mira Credits?
-All three billing routes (**Own Subscriptions / BYO Keys / Mira Credits**) are strictly isolated and **never auto-fallback**. Switch an individual session explicitly when needed:
+All three billing routes (**Own Subscriptions / BYO Keys / Mira Credits**) are strictly isolated and **never auto-fallback**. Switch an individual session explicitly when needed (**distinction**: `v0.1.1`'s auto-switching to another agent when one agent's usage runs out is agent-level task continuity, not silent cross-source billing fallback):
 
 ```bash
 "$HOME/.mirasim/bin/mirasim" ui-cli --port 4970 session route --session sess_xxx --to platform
@@ -59,7 +59,7 @@ Apply all three:
 2. Run `touch "$HOME/.mirasim/capture.off"`.
 3. Toggle off **"Help improve Mira"** in desktop Settings.
 
-### 8. What changed across `v0.0.896–0.0.940` (default permissions, model inspection, Inbox overhaul, Discover plugins & fixes)?
+### 8. What changed across `v0.0.896–0.1.2` (default permissions, model inspection, Inbox overhaul, Discover plugins & fixes)?
 - **Default permissions moved**: Starting in `v0.0.896`, the default permissions switch was removed from the model picker and consolidated into **Settings › Agents** (`mirasim ui-cli --port 4970 ui settings.open --value agents`).
 - **Verify answering model**: Since `v0.0.898`, **hover or long-press any assistant reply** to inspect which model produced it.
 - **Codex startup hangs or Windows `Ctrl+C` exits**: Upgrade to `v0.0.898+`, which fixes Codex startup hangs on long session histories and prevents `Ctrl+C` on a running command from quitting the Windows agent.
@@ -82,6 +82,8 @@ Apply all three:
 - **Edit docs beside chat, default sidebar Plugins & grouped All, scheduled runs out of Inbox, cleaner poll cards, multi-image arrow keys & 4 mobile fixes (`v0.0.937`)**: 6 new features (**edit documents beside a conversation — comments flow straight into the composer**; **Plugins now sits in the left sidebar by default**; **browse `Plugins › All` grouped by `Connectors`, `Skills`, and `Mira plugins`**; **open scheduled runs straight to their output — successful ones stay out of Inbox**; **vote directly on cleaner poll cards, with Change vote and poll controls in `⋯`**; **step through multi-image previews with the arrow keys `←` / `→`**) and 4 mobile fixes (Android: typing in a conversation with Accessibility on no longer crashes the app; Mobile: voice messages play smoothly without stuttering; Mobile: Chinese PDFs without embedded fonts now render; Android: "Take photo / video" now opens the camera directly).
 - **In-chat missing-agent install, quit interrupted tasks, rename Inbox tasks & 5 fixes (`v0.0.939`)**: 3 new features (**install a missing agent right in the conversation, or let another assistant answer**; **see which tasks were interrupted when you quit Mirasim**; **rename tasks in any section of your Inbox**) and 5 fixes (tasks archived over a week ago stay archived after a restart; Files and Git stay in the right column however you open a conversation; switch sections without losing text you typed on a web page; assistant notifications open the message in the conversation you have open; Mobile: resume sending photos as soon as your phone reconnects).
 - **Stop assistant in topic (mobile/desktop), 5 core fixes, 9 providers / 29 models & 7 `team-guides` (`v0.0.940`)**: 1 new feature (**stop an assistant right from its topic on mobile or desktop**) and 5 fixes (assistants no longer stall when using a connected GitHub or GitLab account; cards that need your decision appear right away even while work is still running; Codex uses one Context window setting everywhere including with Mira credit; comments stay open while you pick a workspace or view an image; iOS: your sign-in stays active more reliably with fewer unexpected sign-outs). The `2026-12-29` model catalog expands to **9 providers / 29 models** (adding **`Kimi K3.2 Flash`** at **`0.127×`**, `0.15 / 0.6 / 0.003`), and official docs total **34 pages** (**27 main sidebar docs** + **7 "Teams Moving to Mira" `team-guides`** under `/docs/best-practices`).
+- **Auto-switch agent on usage exhaustion, cross-device model sync, composer/menu/thread/mobile upgrades & 9 fixes (`v0.1.1`, `2026-12-31`)**: 9 new features (**when one agent's usage runs out, Mira switches to another and continues your work** [agent-level continuity, distinct from the strict no-auto-fallback billing boundary]; **change the model on another device and your computer follows**; **drag the top edge of the composer to make it taller and reveal formatting options**; **right-click a misspelled word in the composer to fix it**; **right-click menus lead with actions for what you clicked and hide inapplicable options**; **followed threads with new replies now appear under All in your chat list**; **threads with ongoing replies move up to the newest spot in their channel**; **your phone shows the same workspace sections as your computer and lets you edit them**; **put your favorite apps in your phone's bottom bar**) and 9 fixes (macOS first-message freezes in Documents or Desktop, Antigravity Google sign-in, auto-resuming file previews/downloads after a dropped connection, session links opening their pane right away, scheduled git pulls not pausing on deleted files, Grok duplicate image messages, Pi repeating model thinking, mobile group chats opening at the latest message, and working Android copy buttons).
+- **Custom message views, table cell stats, document “Handle now” comments, Inbox pane resize & 2 tab/window fixes (`v0.1.2`, `2026-12-31`)**: 5 new features (**create custom views in Messages to filter by sender, unread status, and more**; **drag across table cells to see their sum, average, and count**; **choose “Handle now” to let an agent work on comments while you stay in the document**; **open comments in a new session or return to the original one faster**; **drag the divider to resize the panes in your Inbox**) and 2 fixes (other tabs stay open when archiving or deleting a session; closing a photo leaves the floating chat window open instead of closing it). `mira.pro/models` refreshed its date to `2026-12-31` while staying at **9 providers / 29 models** (rates, plans, 11 native agents, 35 Live Data platforms, Gift Cards, and 34 official docs unchanged).
 
 ## ✅ Mastery Checklist
 

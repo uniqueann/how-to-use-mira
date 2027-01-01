@@ -200,8 +200,8 @@ export function getPitfallCards(lang: LandingLocale): PitfallCardItem[] {
         ? '自有订阅、BYO API Key 与 Mira Credits 互不自动回落'
         : 'Own Subscriptions, BYO Keys & Mira Credits Never Auto-Fallback',
       description: isZh
-        ? '很多开发者误以为 Claude 订阅触发限流后会自动切去扣 Mira 额度或备用 API Key——实际上三源严格隔离：自有账号触限只会在同池轮换或等待重置后自动续跑。'
-        : 'Teams often assume a rate-limited Claude subscription falls back to Mira Credits or a BYO Key. In fact, all three routes are strictly isolated and require explicit per-session switching.',
+        ? '很多开发者误以为 Claude 订阅触发限流后会自动切去扣 Mira 额度或备用 API Key——实际上三源严格隔离：自有账号触限只会在同池轮换或等待重置后自动续跑。（注：v0.1.1 起「单个智能体用量耗尽时自动切换至其他智能体继续任务」属于智能体层任务接力续跑，并非三大计费来源之间的静默回落扣款。）'
+        : 'Teams often assume a rate-limited Claude subscription falls back to Mira Credits or a BYO Key. In fact, all three routes are strictly isolated and require explicit per-session switching. (Note: v0.1.1 auto-switching to another agent when usage runs out is agent-level task continuity, not silent cross-source billing fallback.)',
       fixSummary: isZh
         ? '解法：先给 Claude/Codex 配 2+ 账号自动轮换，急单再手动切换 session route --to platform；用 ui-cli traffic 导出 5 维单次调用账本。'
         : 'Fix: Pool 2+ accounts for rotation, manually switch urgent runs with ui-cli session route --to platform, and audit via ui-cli traffic.',
@@ -272,7 +272,7 @@ export function getPitfallCards(lang: LandingLocale): PitfallCardItem[] {
           href: `/${lang}/docs/core/spaces-and-sandboxes/`,
         },
         {
-          label: isZh ? 'v0.0.859–940 更新雷达' : 'v0.0.859–940 Release Radar',
+          label: isZh ? 'v0.0.859–0.1.2 更新雷达' : 'v0.0.859–0.1.2 Release Radar',
           href: `/${lang}/docs/reference/whats-new/`,
         },
       ],
